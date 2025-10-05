@@ -1,0 +1,89 @@
+img {border: 0px;}
+img.caries{
+    z-index: 1;
+    opacity: 0.5;
+    filter: alpha(opacity=50);
+    position:absolute;
+    display:none;
+}
+img.restauraciones{
+    z-index: 2;
+    opacity: 0.5;
+    filter: alpha(opacity=50);
+    position:absolute;
+    display:none;
+}
+img.coronas{
+    z-index: 1;
+    opacity: 0.5;
+    filter: alpha(opacity=50);
+    position:absolute;
+    display:none;
+}
+img.ausencias{
+    z-index: 1;
+    opacity: 0.5;
+    filter: alpha(opacity=50);
+    position:absolute;
+    display:none;
+    width:100%;
+    height:100%;
+}
+img.notas{
+    z-index: 1;
+    opacity: 0.5;
+    filter: alpha(opacity=50);
+    position:absolute;
+    display:none;
+    width:100%;
+    height:100%;
+}
+#toothinfo{
+    position: absolute;
+    left:500px;
+    top:300px;
+    z-index:10000;
+    width:250px;
+    height:300px;
+    border: 2px #666666 solid;
+    -moz-border-radius: 10px;
+    -webkit-border-radius: 10px;
+    border-radius: 10px;
+    padding:5px;
+    background-color:#ffffff;
+    display:none;
+    
+}
+div.tooth{
+    position:absolute;
+}
+#odontograma{
+    width:905px;
+    height: 626px;        
+    border:1px solid black;
+    left:10px;
+    position:relative;
+    background-color:#009999;
+    z-index:10000;  
+}
+button.pinturas, button.subpinturas{
+    /*background-color:#6699cc;
+    border:1px #336699 solid;*/
+}
+button.isSelected, button.isSubSelected {/*background-color:#99ccff;*/}
+
+img.toverlay{
+    opacity:0;
+    filter:alpha(opacity=0);
+    position: absolute;
+    z-index:999;
+    left: 0px;
+    top:0px; 
+}
+div.cariesdiv, div.coronasdiv, div.restauracionesdiv, div.ausenciasdiv, div.notasdiv {
+    position:absolute;
+    top:0px;
+    left:0px;
+    width:100%;
+    height:100%;
+}
