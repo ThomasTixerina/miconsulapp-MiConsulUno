@@ -1,0 +1,2228 @@
+id,practica_id,categoria
+2,1,Operatoria
+3,1,Rehabilitaci
+4,1,Cirug
+5,1,Anestesiolog
+6,1,Preventiva
+7,1,Radiolog
+8,1,Impresiones y yesos
+9,1,Endodoncia
+10,1,Control de infecciones
+82,36,Operatoria
+83,36,Rehabilitaci
+84,36,Cirug
+85,36,Anestesiolog
+86,36,Preventiva
+87,36,Radiolog
+88,36,Impresiones y yesos
+89,36,Endodoncia
+90,36,Control de infecciones
+92,37,Operatoria
+93,37,Rehabilitaci
+94,37,Cirug
+95,37,Anestesiolog
+96,37,Preventiva
+97,37,Radiolog
+98,37,Impresiones y yesos
+99,37,Endodoncia
+100,37,Control de infecciones
+101,38,B
+102,38,Operatoria
+103,38,Rehabilitaci
+104,38,Cirug
+105,38,Anestesiolog
+106,38,Preventiva
+107,38,Radiolog
+108,38,Impresiones y yesos
+109,38,Endodoncia
+110,38,Control de infecciones
+111,39,B
+112,39,Operatoria
+113,39,Rehabilitaci
+114,39,Cirug
+115,39,Anestesiolog
+116,39,Preventiva
+117,39,Radiolog
+118,39,Impresiones y yesos
+119,39,Endodoncia
+120,39,Control de infecciones
+121,40,B
+122,40,Operatoria
+123,40,Rehabilitaci
+124,40,Cirug
+125,40,Anestesiolog
+126,40,Preventiva
+127,40,Radiolog
+128,40,Impresiones y yesos
+129,40,Endodoncia
+130,40,Control de infecciones
+131,41,B
+132,41,Operatoria
+133,41,Rehabilitaci
+134,41,Cirug
+135,41,Anestesiolog
+136,41,Preventiva
+137,41,Radiolog
+138,41,Impresiones y yesos
+139,41,Endodoncia
+140,41,Control de infecciones
+141,42,B
+142,42,Operatoria
+143,42,Rehabilitaci
+144,42,Cirug
+145,42,Anestesiolog
+146,42,Preventiva
+147,42,Radiolog
+148,42,Impresiones y yesos
+149,42,Endodoncia
+150,42,Control de infecciones
+151,43,B
+152,43,Operatoria
+153,43,Rehabilitaci
+154,43,Cirug
+155,43,Anestesiolog
+156,43,Preventiva
+157,43,Radiolog
+158,43,Impresiones y yesos
+159,43,Endodoncia
+160,43,Control de infecciones
+161,44,B
+162,44,Operatoria
+163,44,Rehabilitaci
+164,44,Cirug
+165,44,Anestesiolog
+166,44,Preventiva
+167,44,Radiolog
+168,44,Impresiones y yesos
+169,44,Endodoncia
+170,44,Control de infecciones
+181,1,Ortodoncia
+182,41,Ortodoncia
+183,1,Ortopedia
+184,41,Ortopedia
+185,1,Odontopediatr
+186,41,OdontopediatriÂ­a
+187,1,Periodoncia
+188,41,Periodoncia
+189,45,B
+190,45,Operatoria
+191,45,Rehabilitaci
+192,45,Cirug
+193,45,Anestesiolog
+194,45,Preventiva
+195,45,Radiolog
+196,45,Impresiones y yesos
+197,45,Endodoncia
+198,45,Control de infecciones
+199,45,Ortodoncia
+200,45,Ortopedia
+201,45,Odontopediatr
+202,45,Periodoncia
+203,46,B
+204,46,Operatoria
+205,46,Rehabilitaci
+206,46,Cirug
+207,46,Anestesiolog
+208,46,Preventiva
+209,46,Radiolog
+210,46,Impresiones y yesos
+211,46,Endodoncia
+212,46,Control de infecciones
+213,46,Ortodoncia
+214,46,Ortopedia
+215,46,Odontopediatr
+216,46,Periodoncia
+231,48,B
+232,48,Operatoria
+233,48,Rehabilitaci
+234,48,Cirug
+235,48,Anestesiolog
+236,48,Preventiva
+237,48,Radiolog
+238,48,Impresiones y yesos
+239,48,Endodoncia
+240,48,Control de infecciones
+241,48,Ortodoncia
+242,48,Ortopedia
+243,48,Odontopediatr
+244,48,Periodoncia
+245,49,B
+246,49,Operatoria
+247,49,Rehabilitaci
+248,49,Cirug
+249,49,Anestesiolog
+250,49,Preventiva
+251,49,Radiolog
+252,49,Impresiones y yesos
+253,49,Endodoncia
+254,49,Control de infecciones
+255,49,Ortodoncia
+256,49,Ortopedia
+257,49,Odontopediatr
+258,49,Periodoncia
+259,50,B
+260,50,Operatoria
+261,50,Rehabilitaci
+262,50,Cirug
+263,50,Anestesiolog
+264,50,Preventiva
+265,50,Radiolog
+266,50,Impresiones y yesos
+267,50,Endodoncia
+268,50,Control de infecciones
+269,50,Ortodoncia
+270,50,Ortopedia
+271,50,Odontopediatr
+272,50,Periodoncia
+273,51,B
+274,51,Operatoria
+275,51,Rehabilitaci
+276,51,Cirug
+277,51,Anestesiolog
+278,51,Preventiva
+279,51,Radiolog
+280,51,Impresiones y yesos
+281,51,Endodoncia
+282,51,Control de infecciones
+283,51,Ortodoncia
+284,51,Ortopedia
+285,51,Odontopediatr
+286,51,Periodoncia
+287,52,B
+288,52,Operatoria
+289,52,Rehabilitaci
+290,52,Cirug
+291,52,Anestesiolog
+292,52,Preventiva
+293,52,Radiolog
+294,52,Impresiones y yesos
+295,52,Endodoncia
+296,52,Control de infecciones
+297,52,Ortodoncia
+298,52,Ortopedia
+299,52,Odontopediatr
+300,52,Periodoncia
+301,53,B
+302,53,Operatoria
+303,53,Rehabilitaci
+304,53,Cirug
+305,53,Anestesiolog
+306,53,Preventiva
+307,53,Radiolog
+308,53,Impresiones y yesos
+309,53,Endodoncia
+310,53,Control de infecciones
+311,53,Ortodoncia
+312,53,Ortopedia
+313,53,Odontopediatr
+314,53,Periodoncia
+315,54,B
+316,54,Operatoria
+317,54,Rehabilitaci
+318,54,Cirug
+319,54,Anestesiolog
+320,54,Preventiva
+321,54,Radiolog
+322,54,Impresiones y yesos
+323,54,Endodoncia
+324,54,Control de infecciones
+325,54,Ortodoncia
+326,54,Ortopedia
+327,54,Odontopediatr
+328,54,Periodoncia
+371,58,B
+372,58,Operatoria
+373,58,Rehabilitaci
+374,58,Cirug
+375,58,Anestesiolog
+376,58,Preventiva
+377,58,Radiolog
+378,58,Impresiones y yesos
+379,58,Endodoncia
+380,58,Control de infecciones
+381,58,Ortodoncia
+382,58,Ortopedia
+383,58,Odontopediatr
+384,58,Periodoncia
+455,64,B
+456,64,Operatoria
+457,64,Rehabilitaci
+458,64,Cirug
+459,64,Anestesiolog
+460,64,Preventiva
+461,64,Radiolog
+462,64,Impresiones y yesos
+463,64,Endodoncia
+464,64,Control de infecciones
+465,64,Ortodoncia
+466,64,Ortopedia
+467,64,Odontopediatr
+468,64,Periodoncia
+469,65,B
+470,65,Operatoria
+471,65,Rehabilitaci
+472,65,Cirug
+473,65,Anestesiolog
+474,65,Preventiva
+475,65,Radiolog
+476,65,Impresiones y yesos
+477,65,Endodoncia
+478,65,Control de infecciones
+479,65,Ortodoncia
+480,65,Ortopedia
+481,65,Odontopediatr
+482,65,Periodoncia
+483,66,B
+484,66,Operatoria
+485,66,Rehabilitaci
+486,66,Cirug
+487,66,Anestesiolog
+488,66,Preventiva
+489,66,Radiolog
+490,66,Impresiones y yesos
+491,66,Endodoncia
+492,66,Control de infecciones
+493,66,Ortodoncia
+494,66,Ortopedia
+495,66,Odontopediatr
+496,66,Periodoncia
+497,67,B
+498,67,Operatoria
+499,67,Rehabilitaci
+500,67,Cirug
+501,67,Anestesiolog
+502,67,Preventiva
+503,67,Radiolog
+504,67,Impresiones y yesos
+505,67,Endodoncia
+506,67,Control de infecciones
+507,67,Ortodoncia
+508,67,Ortopedia
+509,67,Odontopediatr
+510,67,Periodoncia
+511,68,B
+512,68,Operatoria
+513,68,Rehabilitaci
+514,68,Cirug
+515,68,Anestesiolog
+516,68,Preventiva
+517,68,Radiolog
+518,68,Impresiones y yesos
+519,68,Endodoncia
+520,68,Control de infecciones
+521,68,Ortodoncia
+522,68,Ortopedia
+523,68,Odontopediatr
+524,68,Periodoncia
+525,69,B
+526,69,Operatoria
+527,69,Rehabilitaci
+528,69,Cirug
+529,69,Anestesiolog
+530,69,Preventiva
+531,69,Radiolog
+532,69,Impresiones y yesos
+533,69,Endodoncia
+534,69,Control de infecciones
+535,69,Ortodoncia
+536,69,Ortopedia
+537,69,Odontopediatr
+538,69,Periodoncia
+553,71,B
+554,71,Operatoria
+555,71,Rehabilitaci
+556,71,Cirug
+557,71,Anestesiolog
+558,71,Preventiva
+559,71,Radiolog
+560,71,Impresiones y yesos
+561,71,Endodoncia
+562,71,Control de infecciones
+563,71,Ortodoncia
+564,71,Ortopedia
+565,71,Odontopediatr
+566,71,Periodoncia
+595,74,B
+596,74,Operatoria
+597,74,Rehabilitaci
+598,74,Cirug
+599,74,Anestesiolog
+600,74,Preventiva
+601,74,Radiolog
+602,74,Impresiones y yesos
+603,74,Endodoncia
+604,74,Control de infecciones
+605,74,Ortodoncia
+606,74,Ortopedia
+607,74,Odontopediatr
+608,74,Periodoncia
+609,75,B
+610,75,Operatoria
+611,75,Rehabilitaci
+612,75,Cirug
+613,75,Anestesiolog
+614,75,Preventiva
+615,75,Radiolog
+616,75,Impresiones y yesos
+617,75,Endodoncia
+618,75,Control de infecciones
+619,75,Ortodoncia
+620,75,Ortopedia
+621,75,Odontopediatr
+622,75,Periodoncia
+623,76,B
+624,76,Operatoria
+625,76,Rehabilitaci
+626,76,Cirug
+627,76,Anestesiolog
+628,76,Preventiva
+629,76,Radiolog
+630,76,Impresiones y yesos
+631,76,Endodoncia
+632,76,Control de infecciones
+633,76,Ortodoncia
+634,76,Ortopedia
+635,76,Odontopediatr
+636,76,Periodoncia
+651,78,B
+652,78,Operatoria
+653,78,Rehabilitaci
+654,78,Cirug
+655,78,Anestesiolog
+656,78,Preventiva
+657,78,Radiolog
+658,78,Impresiones y yesos
+659,78,Endodoncia
+660,78,Control de infecciones
+661,78,Ortodoncia
+662,78,Ortopedia
+663,78,Odontopediatr
+664,78,Periodoncia
+665,79,B
+666,79,Operatoria
+667,79,Rehabilitaci
+668,79,Cirug
+669,79,Anestesiolog
+670,79,Preventiva
+671,79,Radiolog
+672,79,Impresiones y yesos
+673,79,Endodoncia
+674,79,Control de infecciones
+675,79,Ortodoncia
+676,79,Ortopedia
+677,79,Odontopediatr
+678,79,Periodoncia
+679,80,B
+680,80,Operatoria
+681,80,Rehabilitaci
+682,80,Cirug
+683,80,Anestesiolog
+684,80,Preventiva
+685,80,Radiolog
+686,80,Impresiones y yesos
+687,80,Endodoncia
+688,80,Control de infecciones
+689,80,Ortodoncia
+690,80,Ortopedia
+691,80,Odontopediatr
+692,80,Periodoncia
+693,81,B
+694,81,Operatoria
+695,81,Rehabilitaci
+696,81,Cirug
+697,81,Anestesiolog
+698,81,Preventiva
+699,81,Radiolog
+700,81,Impresiones y yesos
+701,81,Endodoncia
+702,81,Control de infecciones
+703,81,Ortodoncia
+704,81,Ortopedia
+705,81,Odontopediatr
+706,81,Periodoncia
+707,82,B
+708,82,Operatoria
+709,82,Rehabilitaci
+710,82,Cirug
+711,82,Anestesiolog
+712,82,Preventiva
+713,82,Radiolog
+714,82,Impresiones y yesos
+715,82,Endodoncia
+716,82,Control de infecciones
+717,82,Ortodoncia
+718,82,Ortopedia
+719,82,Odontopediatr
+720,82,Periodoncia
+721,83,B
+722,83,Operatoria
+723,83,Rehabilitaci
+724,83,Cirug
+725,83,Anestesiolog
+726,83,Preventiva
+727,83,Radiolog
+728,83,Impresiones y yesos
+729,83,Endodoncia
+730,83,Control de infecciones
+731,83,Ortodoncia
+732,83,Ortopedia
+733,83,Odontopediatr
+734,83,Periodoncia
+735,84,B
+736,84,Operatoria
+737,84,Rehabilitaci
+738,84,Cirug
+739,84,Anestesiolog
+740,84,Preventiva
+741,84,Radiolog
+742,84,Impresiones y yesos
+743,84,Endodoncia
+744,84,Control de infecciones
+745,84,Ortodoncia
+746,84,Ortopedia
+747,84,Odontopediatr
+748,84,Periodoncia
+749,85,B
+750,85,Operatoria
+751,85,Rehabilitaci
+752,85,Cirug
+753,85,Anestesiolog
+754,85,Preventiva
+755,85,Radiolog
+756,85,Impresiones y yesos
+757,85,Endodoncia
+758,85,Control de infecciones
+759,85,Ortodoncia
+760,85,Ortopedia
+761,85,Odontopediatr
+762,85,Periodoncia
+777,87,B
+778,87,Operatoria
+779,87,Rehabilitaci
+780,87,Cirug
+781,87,Anestesiolog
+782,87,Preventiva
+783,87,Radiolog
+784,87,Impresiones y yesos
+785,87,Endodoncia
+786,87,Control de infecciones
+787,87,Ortodoncia
+788,87,Ortopedia
+789,87,Odontopediatr
+790,87,Periodoncia
+791,88,B
+792,88,Operatoria
+793,88,Rehabilitaci
+794,88,Cirug
+795,88,Anestesiolog
+796,88,Preventiva
+797,88,Radiolog
+798,88,Impresiones y yesos
+799,88,Endodoncia
+800,88,Control de infecciones
+801,88,Ortodoncia
+802,88,Ortopedia
+803,88,Odontopediatr
+804,88,Periodoncia
+805,89,B
+806,89,Operatoria
+807,89,Rehabilitaci
+808,89,Cirug
+809,89,Anestesiolog
+810,89,Preventiva
+811,89,Radiolog
+812,89,Impresiones y yesos
+813,89,Endodoncia
+814,89,Control de infecciones
+815,89,Ortodoncia
+816,89,Ortopedia
+817,89,Odontopediatr
+818,89,Periodoncia
+833,91,B
+834,91,Operatoria
+835,91,Rehabilitaci
+836,91,Cirug
+837,91,Anestesiolog
+838,91,Preventiva
+839,91,Radiolog
+840,91,Impresiones y yesos
+841,91,Endodoncia
+842,91,Control de infecciones
+843,91,Ortodoncia
+844,91,Ortopedia
+845,91,Odontopediatr
+846,91,Periodoncia
+847,92,B
+848,92,Operatoria
+849,92,Rehabilitaci
+850,92,Cirug
+851,92,Anestesiolog
+852,92,Preventiva
+853,92,Radiolog
+854,92,Impresiones y yesos
+855,92,Endodoncia
+856,92,Control de infecciones
+857,92,Ortodoncia
+858,92,Ortopedia
+859,92,Odontopediatr
+860,92,Periodoncia
+889,95,B
+890,95,Operatoria
+891,95,Rehabilitaci
+892,95,Cirug
+893,95,Anestesiolog
+894,95,Preventiva
+895,95,Radiolog
+896,95,Impresiones y yesos
+897,95,Endodoncia
+898,95,Control de infecciones
+899,95,Ortodoncia
+900,95,Ortopedia
+901,95,Odontopediatr
+902,95,Periodoncia
+903,96,B
+904,96,Operatoria
+905,96,Rehabilitaci
+906,96,Cirug
+907,96,Anestesiolog
+908,96,Preventiva
+909,96,Radiolog
+910,96,Impresiones y yesos
+911,96,Endodoncia
+912,96,Control de infecciones
+913,96,Ortodoncia
+914,96,Ortopedia
+915,96,Odontopediatr
+916,96,Periodoncia
+917,97,B
+918,97,Operatoria
+919,97,Rehabilitaci
+920,97,Cirug
+921,97,Anestesiolog
+922,97,Preventiva
+923,97,Radiolog
+924,97,Impresiones y yesos
+925,97,Endodoncia
+926,97,Control de infecciones
+927,97,Ortodoncia
+928,97,Ortopedia
+929,97,Odontopediatr
+930,97,Periodoncia
+931,98,B
+932,98,Operatoria
+933,98,Rehabilitaci
+934,98,Cirug
+935,98,Anestesiolog
+936,98,Preventiva
+937,98,Radiolog
+938,98,Impresiones y yesos
+939,98,Endodoncia
+940,98,Control de infecciones
+941,98,Ortodoncia
+942,98,Ortopedia
+943,98,Odontopediatr
+944,98,Periodoncia
+945,99,B
+946,99,Operatoria
+947,99,Rehabilitaci
+948,99,Cirug
+949,99,Anestesiolog
+950,99,Preventiva
+951,99,Radiolog
+952,99,Impresiones y yesos
+953,99,Endodoncia
+954,99,Control de infecciones
+955,99,Ortodoncia
+956,99,Ortopedia
+957,99,Odontopediatr
+958,99,Periodoncia
+959,100,B
+960,100,Operatoria
+961,100,Rehabilitaci
+962,100,Cirug
+963,100,Anestesiolog
+964,100,Preventiva
+965,100,Radiolog
+966,100,Impresiones y yesos
+967,100,Endodoncia
+968,100,Control de infecciones
+969,100,Ortodoncia
+970,100,Ortopedia
+971,100,Odontopediatr
+972,100,Periodoncia
+973,101,B
+974,101,Operatoria
+975,101,Rehabilitaci
+976,101,Cirug
+977,101,Anestesiolog
+978,101,Preventiva
+979,101,Radiolog
+980,101,Impresiones y yesos
+981,101,Endodoncia
+982,101,Control de infecciones
+983,101,Ortodoncia
+984,101,Ortopedia
+985,101,Odontopediatr
+986,101,Periodoncia
+1029,16,B
+1030,16,Operatoria
+1031,16,Rehabilitaci
+1032,16,Cirug
+1033,16,Anestesiolog
+1035,16,Preventiva
+1036,16,Radiolog
+1037,16,Impresiones y yesos
+1038,16,Endodoncia
+1039,16,Control de infecciones
+1040,16,Ortodoncia
+1041,16,Ortopedia
+1042,16,Odontopediatr
+1043,16,Periodoncia
+1044,105,B
+1045,105,Operatoria
+1046,105,Rehabilitaci
+1047,105,Cirug
+1048,105,Anestesiolog
+1049,105,Preventiva
+1050,105,Radiolog
+1051,105,Impresiones y yesos
+1052,105,Endodoncia
+1053,105,Control de infecciones
+1054,105,Ortodoncia
+1055,105,Ortopedia
+1056,105,Odontopediatr
+1057,105,Periodoncia
+1058,106,B
+1059,106,Operatoria
+1060,106,Rehabilitaci
+1061,106,Cirug
+1062,106,Anestesiolog
+1063,106,Preventiva
+1064,106,Radiolog
+1065,106,Impresiones y yesos
+1066,106,Endodoncia
+1067,106,Control de infecciones
+1068,106,Ortodoncia
+1069,106,Ortopedia
+1070,106,Odontopediatr
+1071,106,Periodoncia
+1072,107,B
+1073,107,Operatoria
+1074,107,Rehabilitaci
+1075,107,Cirug
+1076,107,Anestesiolog
+1077,107,Preventiva
+1078,107,Radiolog
+1079,107,Impresiones y yesos
+1080,107,Endodoncia
+1081,107,Control de infecciones
+1082,107,Ortodoncia
+1083,107,Ortopedia
+1084,107,Odontopediatr
+1085,107,Periodoncia
+1086,108,B
+1087,108,Operatoria
+1088,108,Rehabilitaci
+1089,108,Cirug
+1090,108,Anestesiolog
+1091,108,Preventiva
+1092,108,Radiolog
+1093,108,Impresiones y yesos
+1094,108,Endodoncia
+1095,108,Control de infecciones
+1096,108,Ortodoncia
+1097,108,Ortopedia
+1098,108,Odontopediatr
+1099,108,Periodoncia
+1100,109,B
+1101,109,Operatoria
+1102,109,Rehabilitaci
+1103,109,Cirug
+1104,109,Anestesiolog
+1105,109,Preventiva
+1106,109,Radiolog
+1107,109,Impresiones y yesos
+1108,109,Endodoncia
+1109,109,Control de infecciones
+1110,109,Ortodoncia
+1111,109,Ortopedia
+1112,109,Odontopediatr
+1113,109,Periodoncia
+1114,110,B
+1115,110,Operatoria
+1116,110,Rehabilitaci
+1117,110,Cirug
+1118,110,Anestesiolog
+1119,110,Preventiva
+1120,110,Radiolog
+1121,110,Impresiones y yesos
+1122,110,Endodoncia
+1123,110,Control de infecciones
+1124,110,Ortodoncia
+1125,110,Ortopedia
+1126,110,Odontopediatr
+1127,110,Periodoncia
+1128,111,B
+1129,111,Operatoria
+1130,111,Rehabilitaci
+1131,111,Cirug
+1132,111,Anestesiolog
+1133,111,Preventiva
+1134,111,Radiolog
+1135,111,Impresiones y yesos
+1136,111,Endodoncia
+1137,111,Control de infecciones
+1138,111,Ortodoncia
+1139,111,Ortopedia
+1140,111,Odontopediatr
+1141,111,Periodoncia
+1142,112,B
+1143,112,Operatoria
+1144,112,Rehabilitaci
+1145,112,Cirug
+1146,112,Anestesiolog
+1147,112,Preventiva
+1148,112,Radiolog
+1149,112,Impresiones y yesos
+1150,112,Endodoncia
+1151,112,Control de infecciones
+1152,112,Ortodoncia
+1153,112,Ortopedia
+1154,112,Odontopediatr
+1155,112,Periodoncia
+1156,113,B
+1157,113,Operatoria
+1158,113,Rehabilitaci
+1159,113,Cirug
+1160,113,Anestesiolog
+1161,113,Preventiva
+1162,113,Radiolog
+1163,113,Impresiones y yesos
+1164,113,Endodoncia
+1165,113,Control de infecciones
+1166,113,Ortodoncia
+1167,113,Ortopedia
+1168,113,Odontopediatr
+1169,113,Periodoncia
+1170,114,B
+1171,114,Operatoria
+1172,114,Rehabilitaci
+1173,114,Cirug
+1174,114,Anestesiolog
+1175,114,Preventiva
+1176,114,Radiolog
+1177,114,Impresiones y yesos
+1178,114,Endodoncia
+1179,114,Control de infecciones
+1180,114,Ortodoncia
+1181,114,Ortopedia
+1182,114,Odontopediatr
+1183,114,Periodoncia
+1184,115,B
+1185,115,Operatoria
+1186,115,Rehabilitaci
+1187,115,Cirug
+1188,115,Anestesiolog
+1189,115,Preventiva
+1190,115,Radiolog
+1191,115,Impresiones y yesos
+1192,115,Endodoncia
+1193,115,Control de infecciones
+1194,115,Ortodoncia
+1195,115,Ortopedia
+1196,115,Odontopediatr
+1197,115,Periodoncia
+1198,116,B
+1199,116,Operatoria
+1200,116,Rehabilitaci
+1201,116,Cirug
+1202,116,Anestesiolog
+1203,116,Preventiva
+1204,116,Radiolog
+1205,116,Impresiones y yesos
+1206,116,Endodoncia
+1207,116,Control de infecciones
+1208,116,Ortodoncia
+1209,116,Ortopedia
+1210,116,Odontopediatr
+1211,116,Periodoncia
+1212,117,B
+1213,117,Operatoria
+1214,117,Rehabilitaci
+1215,117,Cirug
+1216,117,Anestesiolog
+1217,117,Preventiva
+1218,117,Radiolog
+1219,117,Impresiones y yesos
+1220,117,Endodoncia
+1221,117,Control de infecciones
+1222,117,Ortodoncia
+1223,117,Ortopedia
+1224,117,Odontopediatr
+1225,117,Periodoncia
+1226,118,B
+1227,118,Operatoria
+1228,118,Rehabilitaci
+1229,118,Cirug
+1230,118,Anestesiolog
+1231,118,Preventiva
+1232,118,Radiolog
+1233,118,Impresiones y yesos
+1234,118,Endodoncia
+1235,118,Control de infecciones
+1236,118,Ortodoncia
+1237,118,Ortopedia
+1238,118,Odontopediatr
+1239,118,Periodoncia
+1240,41,MEDICA
+1241,41,Ginecologia
+1242,41,Estudios Especiales
+1243,41,Pediatria
+1244,41,Hospital
+1245,119,B
+1246,119,Operatoria
+1247,119,Rehabilitaci
+1248,119,Cirug
+1249,119,Anestesiolog
+1250,119,Preventiva
+1251,119,Radiolog
+1252,119,Impresiones y yesos
+1253,119,Endodoncia
+1254,119,Control de infecciones
+1255,119,Ortodoncia
+1256,119,Ortopedia
+1257,119,Odontopediatr
+1258,119,Periodoncia
+1259,41,Oftalmologia
+1260,120,B
+1261,120,Operatoria
+1262,120,Rehabilitaci
+1263,120,Cirug
+1264,120,Anestesiolog
+1265,120,Preventiva
+1266,120,Radiolog
+1267,120,Impresiones y yesos
+1268,120,Endodoncia
+1269,120,Control de infecciones
+1270,120,Ortodoncia
+1271,120,Ortopedia
+1272,120,Odontopediatr
+1273,120,Periodoncia
+1274,121,B
+1275,121,Operatoria
+1276,121,Rehabilitaci
+1277,121,Cirug
+1278,121,Anestesiolog
+1279,121,Preventiva
+1280,121,Radiolog
+1281,121,Impresiones y yesos
+1282,121,Endodoncia
+1283,121,Control de infecciones
+1284,121,Ortodoncia
+1285,121,Ortopedia
+1286,121,Odontopediatr
+1287,121,Periodoncia
+1288,122,B
+1289,122,Operatoria
+1290,122,Rehabilitaci
+1291,122,Cirug
+1292,122,Anestesiolog
+1293,122,Preventiva
+1294,122,Radiolog
+1295,122,Impresiones y yesos
+1296,122,Endodoncia
+1297,122,Control de infecciones
+1298,122,Ortodoncia
+1299,122,Ortopedia
+1300,122,Odontopediatr
+1301,122,Periodoncia
+1302,123,B
+1303,123,Operatoria
+1304,123,Rehabilitaci
+1305,123,Cirug
+1306,123,Anestesiolog
+1307,123,Preventiva
+1308,123,Radiolog
+1309,123,Impresiones y yesos
+1310,123,Endodoncia
+1311,123,Control de infecciones
+1312,123,Ortodoncia
+1313,123,Ortopedia
+1314,123,Odontopediatr
+1315,123,Periodoncia
+1316,124,B
+1317,124,Operatoria
+1318,124,Rehabilitaci
+1319,124,Cirug
+1320,124,Anestesiolog
+1321,124,Preventiva
+1322,124,Radiolog
+1323,124,Impresiones y yesos
+1324,124,Endodoncia
+1325,124,Control de infecciones
+1326,124,Ortodoncia
+1327,124,Ortopedia
+1328,124,Odontopediatr
+1329,124,Periodoncia
+1330,125,B
+1331,125,Operatoria
+1332,125,Rehabilitaci
+1333,125,Cirug
+1334,125,Anestesiolog
+1335,125,Preventiva
+1336,125,Radiolog
+1337,125,Impresiones y yesos
+1338,125,Endodoncia
+1339,125,Control de infecciones
+1340,125,Ortodoncia
+1341,125,Ortopedia
+1342,125,Odontopediatr
+1343,125,Periodoncia
+1344,126,B
+1345,126,Operatoria
+1346,126,Rehabilitaci
+1347,126,Cirug
+1348,126,Anestesiolog
+1349,126,Preventiva
+1350,126,Radiolog
+1351,126,Impresiones y yesos
+1352,126,Endodoncia
+1353,126,Control de infecciones
+1354,126,Ortodoncia
+1355,126,Ortopedia
+1356,126,Odontopediatr
+1357,126,Periodoncia
+1358,127,B
+1359,127,Operatoria
+1360,127,Rehabilitaci
+1361,127,Cirug
+1362,127,Anestesiolog
+1363,127,Preventiva
+1364,127,Radiolog
+1365,127,Impresiones y yesos
+1366,127,Endodoncia
+1367,127,Control de infecciones
+1368,127,Ortodoncia
+1369,127,Ortopedia
+1370,127,Odontopediatr
+1371,127,Periodoncia
+1372,128,B
+1373,128,Operatoria
+1374,128,Rehabilitaci
+1375,128,Cirug
+1376,128,Anestesiolog
+1377,128,Preventiva
+1378,128,Radiolog
+1379,128,Impresiones y yesos
+1380,128,Endodoncia
+1381,128,Control de infecciones
+1382,128,Ortodoncia
+1383,128,Ortopedia
+1384,128,Odontopediatr
+1385,128,Periodoncia
+1386,129,B
+1387,129,Operatoria
+1388,129,Rehabilitaci
+1389,129,Cirug
+1390,129,Anestesiolog
+1391,129,Preventiva
+1392,129,Radiolog
+1393,129,Impresiones y yesos
+1394,129,Endodoncia
+1395,129,Control de infecciones
+1396,129,Ortodoncia
+1397,129,Ortopedia
+1398,129,Odontopediatr
+1399,129,Periodoncia
+1400,130,B
+1401,130,Operatoria
+1402,130,Rehabilitaci
+1403,130,Cirug
+1404,130,Anestesiolog
+1405,130,Preventiva
+1406,130,Radiolog
+1407,130,Impresiones y yesos
+1408,130,Endodoncia
+1409,130,Control de infecciones
+1410,130,Ortodoncia
+1411,130,Ortopedia
+1412,130,Odontopediatr
+1413,130,Periodoncia
+1414,131,B
+1415,131,Operatoria
+1416,131,Rehabilitaci
+1417,131,Cirug
+1418,131,Anestesiolog
+1419,131,Preventiva
+1420,131,Radiolog
+1421,131,Impresiones y yesos
+1422,131,Endodoncia
+1423,131,Control de infecciones
+1424,131,Ortodoncia
+1425,131,Ortopedia
+1426,131,Odontopediatr
+1427,131,Periodoncia
+1428,132,B
+1429,132,Operatoria
+1430,132,Rehabilitaci
+1431,132,Cirug
+1432,132,Anestesiolog
+1433,132,Preventiva
+1434,132,Radiolog
+1435,132,Impresiones y yesos
+1436,132,Endodoncia
+1437,132,Control de infecciones
+1438,132,Ortodoncia
+1439,132,Ortopedia
+1440,132,Odontopediatr
+1441,132,Periodoncia
+1442,41,Optica
+1443,41,IMPLANTES
+1444,133,B
+1445,133,Operatoria
+1446,133,Rehabilitaci
+1447,133,Cirug
+1448,133,Anestesiolog
+1449,133,Preventiva
+1450,133,Radiolog
+1451,133,Impresiones y yesos
+1452,133,Endodoncia
+1453,133,Control de infecciones
+1454,133,Ortodoncia
+1455,133,Ortopedia
+1456,133,Odontopediatr
+1457,133,Periodoncia
+1458,134,B
+1459,134,Operatoria
+1460,134,Rehabilitaci
+1461,134,Cirug
+1462,134,Anestesiolog
+1463,134,Preventiva
+1464,134,Radiolog
+1465,134,Impresiones y yesos
+1466,134,Endodoncia
+1467,134,Control de infecciones
+1468,134,Ortodoncia
+1469,134,Ortopedia
+1470,134,Odontopediatr
+1471,134,Periodoncia
+1472,135,B
+1473,135,Operatoria
+1474,135,Rehabilitaci
+1475,135,Cirug
+1476,135,Anestesiolog
+1477,135,Preventiva
+1478,135,Radiolog
+1479,135,Impresiones y yesos
+1480,135,Endodoncia
+1481,135,Control de infecciones
+1482,135,Ortodoncia
+1483,135,Ortopedia
+1484,135,Odontopediatr
+1485,135,Periodoncia
+1486,41,Articulos
+1487,136,B
+1488,136,Operatoria
+1489,136,Rehabilitaci
+1490,136,Cirug
+1491,136,Anestesiolog
+1492,136,Preventiva
+1493,136,Radiolog
+1494,136,Impresiones y yesos
+1495,136,Endodoncia
+1496,136,Control de infecciones
+1497,136,Ortodoncia
+1498,136,Ortopedia
+1499,136,Odontopediatr
+1500,136,Periodoncia
+1501,137,B
+1502,137,Operatoria
+1503,137,Rehabilitaci
+1504,137,Cirug
+1505,137,Anestesiolog
+1506,137,Preventiva
+1507,137,Radiolog
+1508,137,Impresiones y yesos
+1509,137,Endodoncia
+1510,137,Control de infecciones
+1511,137,Ortodoncia
+1512,137,Ortopedia
+1513,137,Odontopediatr
+1514,137,Periodoncia
+1515,41,Farmacia
+1516,138,B
+1517,138,Operatoria
+1518,138,Rehabilitaci
+1519,138,Cirug
+1520,138,Anestesiolog
+1521,138,Preventiva
+1522,138,Radiolog
+1523,138,Impresiones y yesos
+1524,138,Endodoncia
+1525,138,Control de infecciones
+1526,138,Ortodoncia
+1527,138,Ortopedia
+1528,138,Odontopediatr
+1529,138,Periodoncia
+1530,139,B
+1531,139,Operatoria
+1532,139,Rehabilitaci
+1533,139,Cirug
+1534,139,Anestesiolog
+1535,139,Preventiva
+1536,139,Radiolog
+1537,139,Impresiones y yesos
+1538,139,Endodoncia
+1539,139,Control de infecciones
+1540,139,Ortodoncia
+1541,139,Ortopedia
+1542,139,Odontopediatr
+1543,139,Periodoncia
+1544,140,B
+1545,140,Operatoria
+1546,140,Rehabilitaci
+1547,140,Cirug
+1548,140,Anestesiolog
+1549,140,Preventiva
+1550,140,Radiolog
+1551,140,Impresiones y yesos
+1552,140,Endodoncia
+1553,140,Control de infecciones
+1554,140,Ortodoncia
+1555,140,Ortopedia
+1556,140,Odontopediatr
+1557,140,Periodoncia
+1558,141,B
+1559,141,Operatoria
+1560,141,Rehabilitaci
+1561,141,Cirug
+1562,141,Anestesiolog
+1563,141,Preventiva
+1564,141,Radiolog
+1565,141,Impresiones y yesos
+1566,141,Endodoncia
+1567,141,Control de infecciones
+1568,141,Ortodoncia
+1569,141,Ortopedia
+1570,141,Odontopediatr
+1571,141,Periodoncia
+1572,142,B
+1573,142,Operatoria
+1574,142,Rehabilitaci
+1575,142,Cirug
+1576,142,Anestesiolog
+1577,142,Preventiva
+1578,142,Radiolog
+1579,142,Impresiones y yesos
+1580,142,Endodoncia
+1581,142,Control de infecciones
+1582,142,Ortodoncia
+1583,142,Ortopedia
+1584,142,Odontopediatr
+1585,142,Periodoncia
+1586,41,ECOS
+1587,143,B
+1588,143,Operatoria
+1589,143,Rehabilitaci
+1590,143,Cirug
+1591,143,Anestesiolog
+1592,143,Preventiva
+1593,143,Radiolog
+1594,143,Impresiones y yesos
+1595,143,Endodoncia
+1596,143,Control de infecciones
+1597,143,Ortodoncia
+1598,143,Ortopedia
+1599,143,Odontopediatr
+1600,143,Periodoncia
+1601,41,REFERIDOS
+1602,144,B
+1603,144,Operatoria
+1604,144,Rehabilitaci
+1605,144,Cirug
+1606,144,Anestesiolog
+1607,144,Preventiva
+1608,144,Radiolog
+1609,144,Impresiones y yesos
+1610,144,Endodoncia
+1611,144,Control de infecciones
+1612,144,Ortodoncia
+1613,144,Ortopedia
+1614,144,Odontopediatr
+1615,144,Periodoncia
+1616,145,B
+1617,145,Operatoria
+1618,145,Rehabilitaci
+1619,145,Cirug
+1620,145,Anestesiolog
+1621,145,Preventiva
+1622,145,Radiolog
+1623,145,Impresiones y yesos
+1624,145,Endodoncia
+1625,145,Control de infecciones
+1626,145,Ortodoncia
+1627,145,Ortopedia
+1628,145,Odontopediatr
+1629,145,Periodoncia
+1630,146,B
+1631,146,Operatoria
+1632,146,Rehabilitaci
+1633,146,Cirug
+1634,146,Anestesiolog
+1635,146,Preventiva
+1636,146,Radiolog
+1637,146,Impresiones y yesos
+1638,146,Endodoncia
+1639,146,Control de infecciones
+1640,146,Ortodoncia
+1641,146,Ortopedia
+1642,146,Odontopediatr
+1643,146,Periodoncia
+1644,147,B
+1645,147,Operatoria
+1646,147,Rehabilitaci
+1647,147,Cirug
+1648,147,Anestesiolog
+1649,147,Preventiva
+1650,147,Radiolog
+1651,147,Impresiones y yesos
+1652,147,Endodoncia
+1653,147,Control de infecciones
+1654,147,Ortodoncia
+1655,147,Ortopedia
+1656,147,Odontopediatr
+1657,147,Periodoncia
+1658,148,B
+1659,148,Operatoria
+1660,148,Rehabilitaci
+1661,148,Cirug
+1662,148,Anestesiolog
+1663,148,Preventiva
+1664,148,Radiolog
+1665,148,Impresiones y yesos
+1666,148,Endodoncia
+1667,148,Control de infecciones
+1668,148,Ortodoncia
+1669,148,Ortopedia
+1670,148,Odontopediatr
+1671,148,Periodoncia
+1672,149,B
+1673,149,Operatoria
+1674,149,Rehabilitaci
+1675,149,Cirug
+1676,149,Anestesiolog
+1677,149,Preventiva
+1678,149,Radiolog
+1679,149,Impresiones y yesos
+1680,149,Endodoncia
+1681,149,Control de infecciones
+1682,149,Ortodoncia
+1683,149,Ortopedia
+1684,149,Odontopediatr
+1685,149,Periodoncia
+1686,150,B
+1687,150,Operatoria
+1688,150,Rehabilitaci
+1689,150,Cirug
+1690,150,Anestesiolog
+1691,150,Preventiva
+1692,150,Radiolog
+1693,150,Impresiones y yesos
+1694,150,Endodoncia
+1695,150,Control de infecciones
+1696,150,Ortodoncia
+1697,150,Ortopedia
+1698,150,Odontopediatr
+1699,150,Periodoncia
+1700,151,B
+1701,151,Operatoria
+1702,151,Rehabilitaci
+1703,151,Cirug
+1704,151,Anestesiolog
+1705,151,Preventiva
+1706,151,Radiolog
+1707,151,Impresiones y yesos
+1708,151,Endodoncia
+1709,151,Control de infecciones
+1710,151,Ortodoncia
+1711,151,Ortopedia
+1712,151,Odontopediatr
+1713,151,Periodoncia
+1714,152,B
+1715,152,Operatoria
+1716,152,Rehabilitaci
+1717,152,Cirug
+1718,152,Anestesiolog
+1719,152,Preventiva
+1720,152,Radiolog
+1721,152,Impresiones y yesos
+1722,152,Endodoncia
+1723,152,Control de infecciones
+1724,152,Ortodoncia
+1725,152,Ortopedia
+1726,152,Odontopediatr
+1727,152,Periodoncia
+1728,153,B
+1729,153,Operatoria
+1730,153,Rehabilitaci
+1731,153,Cirug
+1732,153,Anestesiolog
+1733,153,Preventiva
+1734,153,Radiolog
+1735,153,Impresiones y yesos
+1736,153,Endodoncia
+1737,153,Control de infecciones
+1738,153,Ortodoncia
+1739,153,Ortopedia
+1740,153,Odontopediatr
+1741,153,Periodoncia
+1742,154,B
+1743,154,Operatoria
+1744,154,Rehabilitaci
+1745,154,Cirug
+1746,154,Anestesiolog
+1747,154,Preventiva
+1748,154,Radiolog
+1749,154,Impresiones y yesos
+1750,154,Endodoncia
+1751,154,Control de infecciones
+1752,154,Ortodoncia
+1753,154,Ortopedia
+1754,154,Odontopediatr
+1755,154,Periodoncia
+1756,155,B
+1757,155,Operatoria
+1758,155,Rehabilitaci
+1759,155,Cirug
+1760,155,Anestesiolog
+1761,155,Preventiva
+1762,155,Radiolog
+1763,155,Impresiones y yesos
+1764,155,Endodoncia
+1765,155,Control de infecciones
+1766,155,Ortodoncia
+1767,155,Ortopedia
+1768,155,Odontopediatr
+1769,155,Periodoncia
+1770,156,B
+1771,156,Operatoria
+1772,156,Rehabilitaci
+1773,156,Cirug
+1774,156,Anestesiolog
+1775,156,Preventiva
+1776,156,Radiolog
+1777,156,Impresiones y yesos
+1778,156,Endodoncia
+1779,156,Control de infecciones
+1780,156,Ortodoncia
+1781,156,Ortopedia
+1782,156,Odontopediatr
+1783,156,Periodoncia
+1784,157,B
+1785,157,Operatoria
+1786,157,Rehabilitaci
+1787,157,Cirug
+1788,157,Anestesiolog
+1789,157,Preventiva
+1790,157,Radiolog
+1791,157,Impresiones y yesos
+1792,157,Endodoncia
+1793,157,Control de infecciones
+1794,157,Ortodoncia
+1795,157,Ortopedia
+1796,157,Odontopediatr
+1797,157,Periodoncia
+1798,41,ESTETICA
+1799,158,B
+1800,158,Operatoria
+1801,158,Rehabilitaci
+1802,158,Cirug
+1803,158,Anestesiolog
+1804,158,Preventiva
+1805,158,Radiolog
+1806,158,Impresiones y yesos
+1807,158,Endodoncia
+1808,158,Control de infecciones
+1809,158,Ortodoncia
+1810,158,Ortopedia
+1811,158,Odontopediatr
+1812,158,Periodoncia
+1813,159,B
+1814,159,Operatoria
+1815,159,Rehabilitaci
+1816,159,Cirug
+1817,159,Anestesiolog
+1818,159,Preventiva
+1819,159,Radiolog
+1820,159,Impresiones y yesos
+1821,159,Endodoncia
+1822,159,Control de infecciones
+1823,159,Ortodoncia
+1824,159,Ortopedia
+1825,159,Odontopediatr
+1826,159,Periodoncia
+1827,41,URGENCIAS
+1828,160,B
+1829,160,Operatoria
+1830,160,Rehabilitaci
+1831,160,Cirug
+1832,160,Anestesiolog
+1833,160,Preventiva
+1834,160,Radiolog
+1835,160,Impresiones y yesos
+1836,160,Endodoncia
+1837,160,Control de infecciones
+1838,160,Ortodoncia
+1839,160,Ortopedia
+1840,160,Odontopediatr
+1841,160,Periodoncia
+1842,161,B
+1843,161,Operatoria
+1844,161,Rehabilitaci
+1845,161,Cirug
+1846,161,Anestesiolog
+1847,161,Preventiva
+1848,161,Radiolog
+1849,161,Impresiones y yesos
+1850,161,Endodoncia
+1851,161,Control de infecciones
+1852,161,Ortodoncia
+1853,161,Ortopedia
+1854,161,Odontopediatr
+1855,161,Periodoncia
+1856,162,B
+1857,162,Operatoria
+1858,162,Rehabilitaci
+1859,162,Cirug
+1860,162,Anestesiolog
+1861,162,Preventiva
+1862,162,Radiolog
+1863,162,Impresiones y yesos
+1864,162,Endodoncia
+1865,162,Control de infecciones
+1866,162,Ortodoncia
+1867,162,Ortopedia
+1868,162,Odontopediatr
+1869,162,Periodoncia
+1870,41,Bacteriologia
+1871,163,B
+1872,163,Operatoria
+1873,163,Rehabilitaci
+1874,163,Cirug
+1875,163,Anestesiolog
+1876,163,Preventiva
+1877,163,Radiolog
+1878,163,Impresiones y yesos
+1879,163,Endodoncia
+1880,163,Control de infecciones
+1881,163,Ortodoncia
+1882,163,Ortopedia
+1883,163,Odontopediatr
+1884,163,Periodoncia
+1885,164,B
+1886,164,Operatoria
+1887,164,Rehabilitaci
+1888,164,Cirug
+1889,164,Anestesiolog
+1890,164,Preventiva
+1891,164,Radiolog
+1892,164,Impresiones y yesos
+1893,164,Endodoncia
+1894,164,Control de infecciones
+1895,164,Ortodoncia
+1896,164,Ortopedia
+1897,164,Odontopediatr
+1898,164,Periodoncia
+1899,165,B
+1900,165,Operatoria
+1901,165,Rehabilitaci
+1902,165,Cirug
+1903,165,Anestesiolog
+1904,165,Preventiva
+1905,165,Radiolog
+1906,165,Impresiones y yesos
+1907,165,Endodoncia
+1908,165,Control de infecciones
+1909,165,Ortodoncia
+1910,165,Ortopedia
+1911,165,Odontopediatr
+1912,165,Periodoncia
+1913,166,B
+1914,166,Operatoria
+1915,166,Rehabilitaci
+1916,166,Cirug
+1917,166,Anestesiolog
+1918,166,Preventiva
+1919,166,Radiolog
+1920,166,Impresiones y yesos
+1921,166,Endodoncia
+1922,166,Control de infecciones
+1923,166,Ortodoncia
+1924,166,Ortopedia
+1925,166,Odontopediatr
+1926,166,Periodoncia
+1927,167,B
+1928,167,Operatoria
+1929,167,Rehabilitaci
+1930,167,Cirug
+1931,167,Anestesiolog
+1932,167,Preventiva
+1933,167,Radiolog
+1934,167,Impresiones y yesos
+1935,167,Endodoncia
+1936,167,Control de infecciones
+1937,167,Ortodoncia
+1938,167,Ortopedia
+1939,167,Odontopediatr
+1940,167,Periodoncia
+1941,168,B
+1942,168,Operatoria
+1943,168,Rehabilitaci
+1944,168,Cirug
+1945,168,Anestesiolog
+1946,168,Preventiva
+1947,168,Radiolog
+1948,168,Impresiones y yesos
+1949,168,Endodoncia
+1950,168,Control de infecciones
+1951,168,Ortodoncia
+1952,168,Ortopedia
+1953,168,Odontopediatr
+1954,168,Periodoncia
+1955,169,B
+1956,169,Operatoria
+1957,169,Rehabilitaci
+1958,169,Cirug
+1959,169,Anestesiolog
+1960,169,Preventiva
+1961,169,Radiolog
+1962,169,Impresiones y yesos
+1963,169,Endodoncia
+1964,169,Control de infecciones
+1965,169,Ortodoncia
+1966,169,Ortopedia
+1967,169,Odontopediatr
+1968,169,Periodoncia
+1969,170,B
+1970,170,Operatoria
+1971,170,Rehabilitaci
+1972,170,Cirug
+1973,170,Anestesiolog
+1974,170,Preventiva
+1975,170,Radiolog
+1976,170,Impresiones y yesos
+1977,170,Endodoncia
+1978,170,Control de infecciones
+1979,170,Ortodoncia
+1980,170,Ortopedia
+1981,170,Odontopediatr
+1982,170,Periodoncia
+1983,171,B
+1984,171,Operatoria
+1985,171,Rehabilitaci
+1986,171,Cirug
+1987,171,Anestesiolog
+1988,171,Preventiva
+1989,171,Radiolog
+1990,171,Impresiones y yesos
+1991,171,Endodoncia
+1992,171,Control de infecciones
+1993,171,Ortodoncia
+1994,171,Ortopedia
+1995,171,Odontopediatr
+1996,171,Periodoncia
+1997,172,B
+1998,172,Operatoria
+1999,172,Rehabilitaci
+2000,172,Cirug
+2001,172,Anestesiolog
+2002,172,Preventiva
+2003,172,Radiolog
+2004,172,Impresiones y yesos
+2005,172,Endodoncia
+2006,172,Control de infecciones
+2007,172,Ortodoncia
+2008,172,Ortopedia
+2009,172,Odontopediatr
+2010,172,Periodoncia
+2011,173,B
+2012,173,Operatoria
+2013,173,Rehabilitaci
+2014,173,Cirug
+2015,173,Anestesiolog
+2016,173,Preventiva
+2017,173,Radiolog
+2018,173,Impresiones y yesos
+2019,173,Endodoncia
+2020,173,Control de infecciones
+2021,173,Ortodoncia
+2022,173,Ortopedia
+2023,173,Odontopediatr
+2024,173,Periodoncia
+2025,174,B
+2026,174,Operatoria
+2027,174,Rehabilitaci
+2028,174,Cirug
+2029,174,Anestesiolog
+2030,174,Preventiva
+2031,174,Radiolog
+2032,174,Impresiones y yesos
+2033,174,Endodoncia
+2034,174,Control de infecciones
+2035,174,Ortodoncia
+2036,174,Ortopedia
+2037,174,Odontopediatr
+2038,174,Periodoncia
+2039,175,B
+2040,175,Operatoria
+2041,175,Rehabilitaci
+2042,175,Cirug
+2043,175,Anestesiolog
+2044,175,Preventiva
+2045,175,Radiolog
+2046,175,Impresiones y yesos
+2047,175,Endodoncia
+2048,175,Control de infecciones
+2049,175,Ortodoncia
+2050,175,Ortopedia
+2051,175,Odontopediatr
+2052,175,Periodoncia
+2053,176,B
+2054,176,Operatoria
+2055,176,Rehabilitaci
+2056,176,Cirug
+2057,176,Anestesiolog
+2058,176,Preventiva
+2059,176,Radiolog
+2060,176,Impresiones y yesos
+2061,176,Endodoncia
+2062,176,Control de infecciones
+2063,176,Ortodoncia
+2064,176,Ortopedia
+2065,176,Odontopediatr
+2066,176,Periodoncia
+2067,177,B
+2068,177,Operatoria
+2069,177,Rehabilitaci
+2070,177,Cirug
+2071,177,Anestesiolog
+2072,177,Preventiva
+2073,177,Radiolog
+2074,177,Impresiones y yesos
+2075,177,Endodoncia
+2076,177,Control de infecciones
+2077,177,Ortodoncia
+2078,177,Ortopedia
+2079,177,Odontopediatr
+2080,177,Periodoncia
+2081,178,B
+2082,178,Operatoria
+2083,178,Rehabilitaci
+2084,178,Cirug
+2085,178,Anestesiolog
+2086,178,Preventiva
+2087,178,Radiolog
+2088,178,Impresiones y yesos
+2089,178,Endodoncia
+2090,178,Control de infecciones
+2091,178,Ortodoncia
+2092,178,Ortopedia
+2093,178,Odontopediatr
+2094,178,Periodoncia
+2095,179,B
+2096,179,Operatoria
+2097,179,Rehabilitaci
+2098,179,Cirug
+2099,179,Anestesiolog
+2100,179,Preventiva
+2101,179,Radiolog
+2102,179,Impresiones y yesos
+2103,179,Endodoncia
+2104,179,Control de infecciones
+2105,179,Ortodoncia
+2106,179,Ortopedia
+2107,179,Odontopediatr
+2108,179,Periodoncia
+2109,180,B
+2110,180,Operatoria
+2111,180,Rehabilitaci
+2112,180,Cirug
+2113,180,Anestesiolog
+2114,180,Preventiva
+2115,180,Radiolog
+2116,180,Impresiones y yesos
+2117,180,Endodoncia
+2118,180,Control de infecciones
+2119,180,Ortodoncia
+2120,180,Ortopedia
+2121,180,Odontopediatr
+2122,180,Periodoncia
+2123,181,B
+2124,181,Operatoria
+2125,181,Rehabilitaci
+2126,181,Cirug
+2127,181,Anestesiolog
+2128,181,Preventiva
+2129,181,Radiolog
+2130,181,Impresiones y yesos
+2131,181,Endodoncia
+2132,181,Control de infecciones
+2133,181,Ortodoncia
+2134,181,Ortopedia
+2135,181,Odontopediatr
+2136,181,Periodoncia
+2137,182,B
+2138,182,Operatoria
+2139,182,Rehabilitaci
+2140,182,Cirug
+2141,182,Anestesiolog
+2142,182,Preventiva
+2143,182,Radiolog
+2144,182,Impresiones y yesos
+2145,182,Endodoncia
+2146,182,Control de infecciones
+2147,182,Ortodoncia
+2148,182,Ortopedia
+2149,182,Odontopediatr
+2150,182,Periodoncia
+2151,183,B
+2152,183,Operatoria
+2153,183,Rehabilitaci
+2154,183,Cirug
+2155,183,Anestesiolog
+2156,183,Preventiva
+2157,183,Radiolog
+2158,183,Impresiones y yesos
+2159,183,Endodoncia
+2160,183,Control de infecciones
+2161,183,Ortodoncia
+2162,183,Ortopedia
+2163,183,Odontopediatr
+2164,183,Periodoncia
+2165,184,B
+2166,184,Operatoria
+2167,184,Rehabilitaci
+2168,184,Cirug
+2169,184,Anestesiolog
+2170,184,Preventiva
+2171,184,Radiolog
+2172,184,Impresiones y yesos
+2173,184,Endodoncia
+2174,184,Control de infecciones
+2175,184,Ortodoncia
+2176,184,Ortopedia
+2177,184,Odontopediatr
+2178,184,Periodoncia
+2179,185,B
+2180,185,Operatoria
+2181,185,Rehabilitaci
+2182,185,Cirug
+2183,185,Anestesiolog
+2184,185,Preventiva
+2185,185,Radiolog
+2186,185,Impresiones y yesos
+2187,185,Endodoncia
+2188,185,Control de infecciones
+2189,185,Ortodoncia
+2190,185,Ortopedia
+2191,185,Odontopediatr
+2192,185,Periodoncia
+2193,186,B
+2194,186,Operatoria
+2195,186,Rehabilitaci
+2196,186,Cirug
+2197,186,Anestesiolog
+2198,186,Preventiva
+2199,186,Radiolog
+2200,186,Impresiones y yesos
+2201,186,Endodoncia
+2202,186,Control de infecciones
+2203,186,Ortodoncia
+2204,186,Ortopedia
+2205,186,Odontopediatr
+2206,186,Periodoncia
+2207,187,B
+2208,187,Operatoria
+2209,187,Rehabilitaci
+2210,187,Cirug
+2211,187,Anestesiolog
+2212,187,Preventiva
+2213,187,Radiolog
+2214,187,Impresiones y yesos
+2215,187,Endodoncia
+2216,187,Control de infecciones
+2217,187,Ortodoncia
+2218,187,Ortopedia
+2219,187,Odontopediatr
+2220,187,Periodoncia
+2221,188,B
+2222,188,Operatoria
+2223,188,Rehabilitaci
+2224,188,Cirug
+2225,188,Anestesiolog
+2226,188,Preventiva
+2227,188,Radiolog
+2228,188,Impresiones y yesos
+2229,188,Endodoncia
+2230,188,Control de infecciones
+2231,188,Ortodoncia
+2232,188,Ortopedia
+2233,188,Odontopediatr
+2234,188,Periodoncia
+2235,189,B
+2236,189,Operatoria
+2237,189,Rehabilitaci
+2238,189,Cirug
+2239,189,Anestesiolog
+2240,189,Preventiva
+2241,189,Radiolog
+2242,189,Impresiones y yesos
+2243,189,Endodoncia
+2244,189,Control de infecciones
+2245,189,Ortodoncia
+2246,189,Ortopedia
+2247,189,Odontopediatr
+2248,189,Periodoncia
+2249,190,B
+2250,190,Operatoria
+2251,190,Rehabilitaci
+2252,190,Cirug
+2253,190,Anestesiolog
+2254,190,Preventiva
+2255,190,Radiolog
+2256,190,Impresiones y yesos
+2257,190,Endodoncia
+2258,190,Control de infecciones
+2259,190,Ortodoncia
+2260,190,Ortopedia
+2261,190,Odontopediatr
+2262,190,Periodoncia
+2263,191,B
+2264,191,Operatoria
+2265,191,Rehabilitaci
+2266,191,Cirug
+2267,191,Anestesiolog
+2268,191,Preventiva
+2269,191,Radiolog
+2270,191,Impresiones y yesos
+2271,191,Endodoncia
+2272,191,Control de infecciones
+2273,191,Ortodoncia
+2274,191,Ortopedia
+2275,191,Odontopediatr
+2276,191,Periodoncia
+2277,192,B
+2278,192,Operatoria
+2279,192,Rehabilitaci
+2280,192,Cirug
+2281,192,Anestesiolog
+2282,192,Preventiva
+2283,192,Radiolog
+2284,192,Impresiones y yesos
+2285,192,Endodoncia
+2286,192,Control de infecciones
+2287,192,Ortodoncia
+2288,192,Ortopedia
+2289,192,Odontopediatr
+2290,192,Periodoncia
+2291,193,B
+2292,193,Operatoria
+2293,193,Rehabilitaci
+2294,193,Cirug
+2295,193,Anestesiolog
+2296,193,Preventiva
+2297,193,Radiolog
+2298,193,Impresiones y yesos
+2299,193,Endodoncia
+2300,193,Control de infecciones
+2301,193,Ortodoncia
+2302,193,Ortopedia
+2303,193,Odontopediatr
+2304,193,Periodoncia
+2305,194,B
+2306,194,Operatoria
+2307,194,Rehabilitaci
+2308,194,Cirug
+2309,194,Anestesiolog
+2310,194,Preventiva
+2311,194,Radiolog
+2312,194,Impresiones y yesos
+2313,194,Endodoncia
+2314,194,Control de infecciones
+2315,194,Ortodoncia
+2316,194,Ortopedia
+2317,194,Odontopediatr
+2318,194,Periodoncia
+2319,195,B
+2320,195,Operatoria
+2321,195,Rehabilitaci
+2322,195,Cirug
+2323,195,Anestesiolog
+2324,195,Preventiva
+2325,195,Radiolog
+2326,195,Impresiones y yesos
+2327,195,Endodoncia
+2328,195,Control de infecciones
+2329,195,Ortodoncia
+2330,195,Ortopedia
+2331,195,Odontopediatr
+2332,195,Periodoncia
+2333,196,B
+2334,196,Operatoria
+2335,196,Rehabilitaci
+2336,196,Cirug
+2337,196,Anestesiolog
+2338,196,Preventiva
+2339,196,Radiolog
+2340,196,Impresiones y yesos
+2341,196,Endodoncia
+2342,196,Control de infecciones
+2343,196,Ortodoncia
+2344,196,Ortopedia
+2345,196,Odontopediatr
+2346,196,Periodoncia
+2347,197,B
+2348,197,Operatoria
+2349,197,Rehabilitaci
+2350,197,Cirug
+2351,197,Anestesiolog
+2352,197,Preventiva
+2353,197,Radiolog
+2354,197,Impresiones y yesos
+2355,197,Endodoncia
+2356,197,Control de infecciones
+2357,197,Ortodoncia
+2358,197,Ortopedia
+2359,197,Odontopediatr
+2360,197,Periodoncia
+2361,198,B
+2362,198,Operatoria
+2363,198,Rehabilitaci
+2364,198,Cirug
+2365,198,Anestesiolog
+2366,198,Preventiva
+2367,198,Radiolog
+2368,198,Impresiones y yesos
+2369,198,Endodoncia
+2370,198,Control de infecciones
+2371,198,Ortodoncia
+2372,198,Ortopedia
+2373,198,Odontopediatr
+2374,198,Periodoncia
+2375,199,B
+2376,199,Operatoria
+2377,199,Rehabilitaci
+2378,199,Cirug
+2379,199,Anestesiolog
+2380,199,Preventiva
+2381,199,Radiolog
+2382,199,Impresiones y yesos
+2383,199,Endodoncia
+2384,199,Control de infecciones
+2385,199,Ortodoncia
+2386,199,Ortopedia
+2387,199,Odontopediatr
+2388,199,Periodoncia
+2389,200,B
+2390,200,Operatoria
+2391,200,Rehabilitaci
+2392,200,Cirug
+2393,200,Anestesiolog
+2394,200,Preventiva
+2395,200,Radiolog
+2396,200,Impresiones y yesos
+2397,200,Endodoncia
+2398,200,Control de infecciones
+2399,200,Ortodoncia
+2400,200,Ortopedia
+2401,200,Odontopediatr
+2402,200,Periodoncia
+2403,201,B
+2404,201,Operatoria
+2405,201,Rehabilitaci
+2406,201,Cirug
+2407,201,Anestesiolog
+2408,201,Preventiva
+2409,201,Radiolog
+2410,201,Impresiones y yesos
+2411,201,Endodoncia
+2412,201,Control de infecciones
+2413,201,Ortodoncia
+2414,201,Ortopedia
+2415,201,Odontopediatr
+2416,201,Periodoncia
+2417,202,B
+2418,202,Operatoria
+2419,202,Rehabilitaci
+2420,202,Cirug
+2421,202,Anestesiolog
+2422,202,Preventiva
+2423,202,Radiolog
+2424,202,Impresiones y yesos
+2425,202,Endodoncia
+2426,202,Control de infecciones
+2427,202,Ortodoncia
+2428,202,Ortopedia
+2429,202,Odontopediatr
+2430,202,Periodoncia
+2431,203,B
+2432,203,Operatoria
+2433,203,Rehabilitaci
+2434,203,Cirug
+2435,203,Anestesiolog
+2436,203,Preventiva
+2437,203,Radiolog
+2438,203,Impresiones y yesos
+2439,203,Endodoncia
+2440,203,Control de infecciones
+2441,203,Ortodoncia
+2442,203,Ortopedia
+2443,203,Odontopediatr
+2444,203,Periodoncia
+2445,204,B
+2446,204,Operatoria
+2447,204,Rehabilitaci
+2448,204,Cirug
+2449,204,Anestesiolog
+2450,204,Preventiva
+2451,204,Radiolog
+2452,204,Impresiones y yesos
+2453,204,Endodoncia
+2454,204,Control de infecciones
+2455,204,Ortodoncia
+2456,204,Ortopedia
+2457,204,Odontopediatr
+2458,204,Periodoncia
+2459,205,B
+2460,205,Operatoria
+2461,205,Rehabilitaci
+2462,205,Cirug
+2463,205,Anestesiolog
+2464,205,Preventiva
+2465,205,Radiolog
+2466,205,Impresiones y yesos
+2467,205,Endodoncia
+2468,205,Control de infecciones
+2469,205,Ortodoncia
+2470,205,Ortopedia
+2471,205,Odontopediatr
+2472,205,Periodoncia
+2473,206,B
+2474,206,Operatoria
+2475,206,Rehabilitaci
+2476,206,Cirug
+2477,206,Anestesiolog
+2478,206,Preventiva
+2479,206,Radiolog
+2480,206,Impresiones y yesos
+2481,206,Endodoncia
+2482,206,Control de infecciones
+2483,206,Ortodoncia
+2484,206,Ortopedia
+2485,206,Odontopediatr
+2486,206,Periodoncia
+2487,207,B
+2488,207,Operatoria
+2489,207,Rehabilitaci
+2490,207,Cirug
+2491,207,Anestesiolog
+2492,207,Preventiva
+2493,207,Radiolog
+2494,207,Impresiones y yesos
+2495,207,Endodoncia
+2496,207,Control de infecciones
+2497,207,Ortodoncia
+2498,207,Ortopedia
+2499,207,Odontopediatr
+2500,207,Periodoncia
+2501,208,B
+2502,208,Operatoria
+2503,208,Rehabilitaci
+2504,208,Cirug
+2505,208,Anestesiolog
+2506,208,Preventiva
+2507,208,Radiolog
+2508,208,Impresiones y yesos
+2509,208,Endodoncia
+2510,208,Control de infecciones
+2511,208,Ortodoncia
+2512,208,Ortopedia
+2513,208,Odontopediatr
+2514,208,Periodoncia
+2515,209,B
+2516,209,Operatoria
+2517,209,Rehabilitaci
+2518,209,Cirug
+2519,209,Anestesiolog
+2520,209,Preventiva
+2521,209,Radiolog
+2522,209,Impresiones y yesos
+2523,209,Endodoncia
+2524,209,Control de infecciones
+2525,209,Ortodoncia
+2526,209,Ortopedia
+2527,209,Odontopediatr
+2528,209,Periodoncia
+2529,41,QUIMICAS
+2530,41,HEMATOLOGIA
+2531,41,EGOS Y COPROS
+2532,36,B
+2533,36,Operatoria
+2534,36,Rehabilitaci
+2535,36,Cirug
+2536,36,Anestesiolog
+2537,36,Preventiva
+2538,36,Radiolog
+2539,36,Impresiones y yesos
+2540,36,Endodoncia
+2541,36,Control de infecciones
+2542,36,Ortodoncia
+2543,36,Ortopedia
+2544,36,Odontopediatr
+2545,36,Periodoncia
+2546,36,B
+2547,36,Operatoria
+2548,36,Rehabilitaci
+2549,36,Cirug
+2550,36,Anestesiolog
+2551,36,Preventiva
+2552,36,Radiolog
+2553,36,Impresiones y yesos
+2554,36,Endodoncia
+2555,36,Control de infecciones
+2556,36,Ortodoncia
+2557,36,Ortopedia
+2558,36,Odontopediatr
+2559,36,Periodoncia
+2560,210,B
+2561,210,Operatoria
+2562,210,Rehabilitaci
+2563,210,Cirug
+2564,210,Anestesiolog
+2565,210,Preventiva
+2566,210,Radiolog
+2567,210,Impresiones y yesos
+2568,210,Endodoncia
+2569,210,Control de infecciones
+2570,210,Ortodoncia
+2571,210,Ortopedia
+2572,210,Odontopediatr
+2573,210,Periodoncia
+2574,41,DEPOSITO DENTAL
+2575,41,SEROLOGIA
+2576,41,PROMOCIONES MEDICAS
+2577,41,PATOLOGIA
+2578,211,B
+2579,211,Operatoria
+2580,211,Rehabilitaci
+2581,211,Cirug
+2582,211,Anestesiolog
+2583,211,Preventiva
+2584,211,Radiolog
+2585,211,Impresiones y yesos
+2586,211,Endodoncia
+2587,211,Control de infecciones
+2588,211,Ortodoncia
+2589,211,Ortopedia
+2590,211,Odontopediatr
+2591,211,Periodoncia
