@@ -1,0 +1,17 @@
+<img src="mo.png" width="33" height="216" border="0" usemap="#map" />
+
+<map name="map">
+<!-- #$-:Image map file created by GIMP Image Map plug-in -->
+<!-- #$-:GIMP Image Map plug-in by Maurits Rijk -->
+<!-- #$-:Please do not edit lines starting with "#$" -->
+<!-- #$VERSION:2.3 -->
+<!-- #$AUTHOR:Emmanuel Trevino -->
+<area shape="poly" coords="4,72,10,77,6,99,8,133,10,140,6,143,2,132,2,82"  nohref="nohref" />
+<area shape="poly" coords="9,107,11,99,24,99,26,108,24,120,10,119"  nohref="nohref" />
+<area shape="poly" coords="26,71,22,75,25,95,26,108,24,134,23,141,27,146,30,122,30,89"  nohref="nohref" />
+<area shape="poly" coords="11,122,22,122,24,130,22,140,11,140,8,129"  nohref="nohref" />
+<area shape="poly" coords="6,94,10,93,14,80,19,81,21,94,27,92,23,72,9,71,5,90"  nohref="nohref" />
+<area shape="poly" coords="6,143,10,141,15,149,19,149,23,143,28,147,24,154,18,156,8,150"  nohref="nohref" />
+<area shape="poly" coords="5,71,9,72,13,66,19,66,22,72,26,71,23,62,17,59,9,61"  nohref="nohref" />
+<area shape="poly" coords="1,79,7,65,13,60,20,60,26,67,29,89,29,128,26,150,22,155,14,155,6,143,1,124"  nohref="nohref" />
+</map>

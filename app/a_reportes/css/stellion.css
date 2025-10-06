@@ -1,0 +1,42 @@
+
+.fondo_stellion{
+  background-image:url('../img/backgr.jpg');  
+}
+
+
+.centrados{text-align: center;}
+.linea{
+    -moz-border-bottom-colors: none;
+    -moz-border-left-colors: none;
+    -moz-border-right-colors: none;
+    -moz-border-top-colors: none;
+    border-color: -moz-use-text-color -moz-use-text-color #E5E5E5;
+    border-image: none;
+    border-style: none none solid;
+    border-width: 0 0 1px;
+    width: 100%;
+}
+.icon_basic{display: inline-block;
+ width: 48px;
+ height: 40px;
+ *margin-right: .3em;
+ line-height: 40px;
+ vertical-align: text-top;
+}
+
+
+
+.nombre_sistema{
+    float: left;  
+    top: 40;
+     font-size:14px;
+    padding:0px 10px;
+    border:#d8d8d8 1px solid;
+    background:#fff;
+    margin:0px 10px 10px 10px;
+    text-transform:uppercase;
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;   
+    
+}
