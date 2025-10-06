@@ -1,0 +1,11 @@
+name_lang_key,desc_lang_key,sort,module_id
+module_config,module_config_desc,100,config
+module_customers,module_customers_desc,10,customers
+module_employees,module_employees_desc,80,employees
+module_giftcards,module_giftcards_desc,90,giftcards
+module_items,module_items_desc,20,items
+module_item_kits,module_item_kits_desc,30,item_kits
+module_receivings,module_receivings_desc,60,receivings
+module_reports,module_reports_desc,50,reports
+module_sales,module_sales_desc,70,sales
+module_suppliers,module_suppliers_desc,40,suppliers
