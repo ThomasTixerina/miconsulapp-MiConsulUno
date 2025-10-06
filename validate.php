@@ -203,13 +203,13 @@ if (isset($_POST['nombre']) &&
                 //$i++;
             }
         }
-        copy_master_table("cat_materiales",$practica_id);
-        copy_master_table("cat_tipo_usuarios",$practica_id);
-        copy_master_table("especialidades",$practica_id);
+        mysql_query("CALL copy_cat_materiales($practica_id)") or die(echo_json("error","Error llamando al SP copy_cat_materiales | DB Error: " . mysql_error()));
+        mysql_query("CALL copy_cat_tipo_usuarios($practica_id)") or die(echo_json("error","Error llamando al SP copy_cat_tipo_usuarios | DB Error: " . mysql_error()));
+        mysql_query("CALL copy_especialidades($practica_id)") or die(echo_json("error","Error llamando al SP copy_especialidades | DB Error: " . mysql_error()));
         
         if($_POST['db']=="1"){
-            copy_master_table("materiales",$practica_id);
-            copy_master_table("ospos_items",$practica_id);
+            mysql_query("CALL copy_materiales($practica_id)") or die(echo_json("error","No fue posible hacer el copy_master_table de materiales | DB Error: " . mysql_error()));
+            mysql_query("CALL copy_ospos_items($practica_id)") or die(echo_json("error","No fue posible hacer el copy_master_table de ospos_item | DB Error: " . mysql_error()));
         }
         
     }
