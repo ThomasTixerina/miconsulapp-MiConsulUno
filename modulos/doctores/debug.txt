@@ -1,1 +1,0 @@
-UPDATE doctores SET id_doctor= '45', comision= '5', area_servicio= '1', array_area_serv= '1', materiales= '1', tipo= '2', porcentaje= '10', lista= '5,14,15' where id=4
