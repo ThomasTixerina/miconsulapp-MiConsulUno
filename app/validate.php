@@ -134,8 +134,8 @@ if (isset($_POST['nombre']) &&
     if ($_SESSION["practica_id"]<>""){
         $practica_id = $_SESSION["practica_id"];
     } else {
-        $ospospractica = mysql_query("INSERT INTO practica (nombre, direccion, telefono, admin, registerdate) 
-        VALUES ( '$nombrecon', '$direccioncon', '$telefonocon', '$username', '$registerdate')") or
+        $ospospractica = mysql_query("INSERT INTO practica (nombre, direccion, telefono, admin) 
+        VALUES ( '$nombrecon', '$direccioncon', '$telefonocon', '$username')") or
         die(echo_json("error","No fue posible registrar a $nombrecon en la base de datos."));
         //$sql = mysql_query("SELECT * FROM practica WHERE admin = '" . $username . "'");
         //$row = mysql_fetch_assoc($sql);
@@ -203,13 +203,60 @@ if (isset($_POST['nombre']) &&
                 //$i++;
             }
         }
-        mysql_query("CALL copy_cat_materiales($practica_id)") or die(echo_json("error","Error llamando al SP copy_cat_materiales | DB Error: " . mysql_error()));
-        mysql_query("CALL copy_cat_tipo_usuarios($practica_id)") or die(echo_json("error","Error llamando al SP copy_cat_tipo_usuarios | DB Error: " . mysql_error()));
-        mysql_query("CALL copy_especialidades($practica_id)") or die(echo_json("error","Error llamando al SP copy_especialidades | DB Error: " . mysql_error()));
+
+        // mysql_query("CALL copy_cat_materiales($practica_id)") or die(echo_json("error","Error llamando al SP copy_cat_materiales | DB Error: " . mysql_error()));
+        // mysql_query("CALL copy_cat_tipo_usuarios($practica_id)") or die(echo_json("error","Error llamando al SP copy_cat_tipo_usuarios | DB Error: " . mysql_error()));
+        // mysql_query("CALL copy_especialidades($practica_id)") or die(echo_json("error","Error llamando al SP copy_especialidades | DB Error: " . mysql_error()));
         
+        // if($_POST['db']=="1"){
+        //     mysql_query("CALL copy_materiales($practica_id)") or die(echo_json("error","No fue posible hacer el copy_master_table de materiales | DB Error: " . mysql_error()));
+        //     mysql_query("CALL copy_ospos_items($practica_id)") or die(echo_json("error","No fue posible hacer el copy_master_table de ospos_item | DB Error: " . mysql_error()));
+        // }
+
+        $result = mysql_query("CALL copy_cat_materiales($practica_id)");
+        if ($result === false){
+            echo_json("error","Error llamando al SP copy_cat_materiales | DB Error: " . mysql_error());
+            $safe_log_text = mysql_real_escape_string(mysql_error());
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+        }else{
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP copy_cat_materiales','success')");
+        }
+        $result = mysql_query("CALL copy_cat_tipo_usuarios($practica_id)");
+        if ($result === false){
+            echo_json("error","Error llamando al SP copy_cat_tipo_usuarios | DB Error: " . mysql_error());
+            $safe_log_text = mysql_real_escape_string(mysql_error());
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+        }else{
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP copy_cat_tipo_usuarios','success')");
+        }
+        $result = mysql_query("CALL copy_especialidades($practica_id)");
+        if ($result === false){
+            echo_json("error","Error llamando al SP copy_especialidades | DB Error: " . mysql_error());
+            $safe_log_text = mysql_real_escape_string(mysql_error());
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+        }else{
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP copy_especialidades','success')");
+        }
         if($_POST['db']=="1"){
-            mysql_query("CALL copy_materiales($practica_id)") or die(echo_json("error","No fue posible hacer el copy_master_table de materiales | DB Error: " . mysql_error()));
-            mysql_query("CALL copy_ospos_items($practica_id)") or die(echo_json("error","No fue posible hacer el copy_master_table de ospos_item | DB Error: " . mysql_error()));
+
+            $result = mysql_query("CALL copy_materiales($practica_id)");
+            if ($result === false){
+                echo_json("error","Error llamando al SP copy_materiales | DB Error: " . mysql_error());
+                $safe_log_text = mysql_real_escape_string(mysql_error());
+                mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+            }else{
+                mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP copy_materiales','success')");
+            }
+
+            $result = mysql_query("CALL copy_ospos_items($practica_id)");
+            if ($result === false){
+                echo_json("error","Error llamando al SP copy_ospos_items | DB Error: " . mysql_error());
+                $safe_log_text = mysql_real_escape_string(mysql_error());
+                mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+            }else{
+                mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP copy_ospos_items','success')");
+            }
+
         }
         
     }
