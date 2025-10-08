@@ -11,7 +11,26 @@ pipeline{
     triggers { pollSCM('H/1 * * * *')} // Poll this branch every 1 minute
 
     stages {
+        stage("Checkout"){
+            steps{
+                script{
+                    echo "Checkout the application for env ${env.BRANCH_NAME}"
+                    echo "Checking if config.toml file was changed..."
+                    def changedFiles = sh(script: "git diff --name-only HEAD HEAD~1", returnStdout: true).trim().split('\n')
+                    projectChanged = changedFiles.contains('config.toml')
+    
+                    if (!projectChanged){
+                        echo "No changes were made to config.toml file. Exiting pipeline..."
+                        currentBuild.result = 'SUCCESS'
+                        return
+                    } else {
+                        echo "Detected change in config.toml. Proceeding with the pipeline..."
+                    }
+                }
+            }
+        }
         stage("Get pipeline secrets"){
+            when {expression { projectChanged }}
             steps{
                 script{
 
@@ -46,6 +65,7 @@ pipeline{
             }
         }
         stage("Get Env and define dynamic variables"){
+            when {expression { projectChanged }}
             steps{
                 script{
                     def branch = env.BRANCH_NAME
@@ -84,25 +104,8 @@ pipeline{
                 }
             }
         }
-        stage("Checkout"){
-            steps{
-                script{
-                    echo "Checkout the application for env ${env.BRANCH_NAME}"
-                    echo "Checking if config.toml file was changed..."
-                    def changedFiles = sh(script: "git diff --name-only HEAD HEAD~1", returnStdout: true).trim().split('\n')
-                    projectChanged = changedFiles.contains('config.toml')
-    
-                    if (!projectChanged){
-                        echo "No changes were made to config.toml file. Exiting pipeline..."
-                        currentBuild.result = 'SUCCESS'
-                        return
-                    } else {
-                        echo "Detected change in config.toml. Proceeding with the pipeline..."
-                    }
-                }
-            }
-        }
         stage("Extract Version"){
+            when {expression { projectChanged }}
             steps{
                 script{
                     env.VERSION = sh(
@@ -115,6 +118,7 @@ pipeline{
             }
         }
         stage("Build"){
+            when {expression { projectChanged }}
             steps{
                 script{
                     echo 'Pending'
@@ -122,6 +126,7 @@ pipeline{
             }
         }
         stage("Deploy"){
+            when {expression { projectChanged }}
             steps{
                 script{
                     echo 'Pending'
