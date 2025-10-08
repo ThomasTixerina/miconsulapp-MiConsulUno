@@ -5,8 +5,7 @@ def projectChanged = false;
 pipeline{
     agent { label 'miconsul-builder'}
     environment {
-        //Global keys
-        ENV = env.BRANCH_NAME
+        branch = env.BRANCH_NAME
     }
     triggers { pollSCM('H/1 * * * *')} // Poll this branch every 1 minute
 
