@@ -87,14 +87,29 @@ pipeline{
         stage("Checkout"){
             steps{
                 script{
-                    echo 'Pending'
+                    echo "Checkout the application for env ${env.BRANCH_NAME}"
+                    echo "Checking if config.toml file was changed..."
+                    def changedFiles = sh(script: "git diff --name-only HEAD HEAD~1", returnStdout: true).trim().split('\n')
+                    projectChanged = changedFiles.contains('config.toml')
+    
+                    if (!projectChanged){
+                        echo "No changes were made to config.toml file. Exiting pipeline..."
+                        currentBuild.result = 'SUCCESS'
+                        return
+                    } else {
+                        echo "Detected change in config.toml. Proceeding with the pipeline..."
+                    }
                 }
             }
         }
         stage("Extract Version"){
             steps{
                 script{
-                    env.VERSION = $(grep "version" config.toml | cut -d'=' -f2 | tr -d ' "')
+                    env.VERSION = sh(
+                        script: 'grep "version" config.toml | cut -d\'=\' -f2 | tr -d \' "\'', 
+                        returnStdout: true
+                    ).trim()
+                    
                     echo "Detected version: ${env.VERSION}"
                 }
             }
