@@ -49,12 +49,12 @@ $active_group = 'default';
 $active_record = TRUE;
 
 if ($_SERVER['HTTP_HOST']=="localhost" || $_SERVER['HTTP_HOST']=="emmanuel" || $_SERVER['HTTP_HOST']=="192.168.0.100"){
-$db['default']['hostname'] = 'localhost';
+$db['default']['hostname'] = 'mysql';
 $db['default']['username'] = 'miconsul_uno';
 $db['default']['password'] = 'Alfonso01';
 $db['default']['database'] = 'miconsul_uno';
 } else {
-$db['default']['hostname'] = 'localhost';
+$db['default']['hostname'] = 'mysql';
 $db['default']['username'] = 'miconsul_uno';
 $db['default']['password'] = 'Alfonso01';
 $db['default']['database'] = 'miconsul_uno';

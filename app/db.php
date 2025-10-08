@@ -3,10 +3,10 @@ session_start();
 
 
 if ($_SERVER['HTTP_HOST']=="localhost" || $_SERVER['HTTP_HOST']=="192.168.0.100" || $_SERVER['HTTP_HOST']=="emmanuel"){
-    $con=mysql_connect("localhost", "miconsul_uno", "Alfonso01");
+    $con=mysql_connect("mysql", "miconsul_uno", "Alfonso01");
     mysql_select_db("miconsul_uno");
 }else{
-    $con=mysql_connect("localhost", "miconsul_uno", "Alfonso01");
+    $con=mysql_connect("mysql", "miconsul_uno", "Alfonso01");
     mysql_select_db("miconsul_uno");
 }
 
