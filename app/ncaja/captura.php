@@ -307,7 +307,7 @@ if(isset($employee))
     }else{
         echo form_open("caja.php?a=select_sucursal",array('id'=>'select_sucursal_form')); ?>
         <label id="sucursal_label" for="sucursal"><span style="width: 100px;">Ubicaci&oacute;n </span></label>
-        <?php echo form_input(array('name'=>'sucursal','id'=>'sucursal','size'=>'30','value'=>'Escribe el nombre de la ubicación'));?>
+        <?php echo form_input(array('name'=>'sucursal','id'=>'sucursal','size'=>'30','value'=>'Escribe el nombre de la ubicaciï¿½n'));?>
         </form><?php
     }
 }
@@ -448,7 +448,7 @@ if(count($cart) > 0)
                         <?php echo ('Forma de Pago').':   ';?>
                     </td>
                     <td>
-                        <?php echo form_dropdown( 'payment_type', $payment_options, array(), 'id="payment_types"' ); ?>
+                            <?php echo form_dropdown( 'payment_type', $payment_options, array(), 'id="payment_types"' );?>
                     </td>
                 </tr>
                 <tr>
@@ -675,7 +675,7 @@ if(count($cart) > 0)
         $("#finish_sale_button").click(function()
         {
             <?php if (isset($customer)&&isset($employee)&&isset($sucursal)){ ?>
-            if (confirm('¿Estás seguro(a) de querer asignar como  venta?'))
+            if (confirm('ï¿½Estï¿½s seguro(a) de querer asignar como  venta?'))
             {
                 $('#finish_sale_form').submit();
 
@@ -697,7 +697,7 @@ if(count($cart) > 0)
 
         $("#suspend_sale_button").click(function()
         {
-            if (confirm('¿Estás seguro(a) de querer asignar como anticipo esta venta?'))
+            if (confirm('ï¿½Estï¿½s seguro(a) de querer asignar como anticipo esta venta?'))
             {
                 $('#finish_sale_form').attr('action', 'caja.php?a=suspend');
                 $('#finish_sale_form').submit();
@@ -706,7 +706,7 @@ if(count($cart) > 0)
 
         $("#cancel_sale_button").click(function()
         {
-            if (confirm('¿Estás seguro(a) de querer limpiar esta venta? Todos los servicios serán limpiados.'))
+            if (confirm('ï¿½Estï¿½s seguro(a) de querer limpiar esta venta? Todos los servicios serï¿½n limpiados.'))
             {
                 $('#cancel_sale_form').submit();
             }
@@ -725,7 +725,7 @@ if(count($cart) > 0)
         <?php
          if(isset($referido)){
         ?>
-        if (confirm('¿Se va eliminar el referido?'))
+        if (confirm('ï¿½Se va eliminar el referido?'))
         {
             location.href = "caja.php?a=remove_referido";
         }
