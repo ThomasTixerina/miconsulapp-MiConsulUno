@@ -64,7 +64,7 @@ pipeline{
                     def branch_name;
                     def php_container_name;
                     def php_contaier_args;
-                    def php_container_port;
+                    def php_container_port = 0;
                     def mysql_container_name;
                     def mysql_container_args;
                     def mysql_container_port;
