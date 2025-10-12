@@ -79,10 +79,12 @@ pipeline{
                             branch_name = "uat"
                             php_container_port = 8000
                             mysql_container_port = 8001
+                            break
                         case 'dev':
                             branch_name = "dev"
                             php_conatiner_port = 7000
                             mysql_container_port = 7001
+                            break
                         default:
                             echo "No environment was detected please review the branch that was triggered: ${branch}"
                             error("Error getting the environment, exiting the pipeline")
