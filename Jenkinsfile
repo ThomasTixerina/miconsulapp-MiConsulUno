@@ -35,24 +35,34 @@ pipeline{
                     echo "Found branch: ${branch}"
                 
                     echo 'Retrieving the secrets'
-                    withCredentials([
-                        secretText(credentialsId: "MICOSUL-PHP-${branch}/MYSQL_HOST", variable: 'MYSQL_HOST'),
-                        secretText(credentialsId: "MICOSUL-PHP-${branch}/MYSQL_USER", variable: 'MYSQL_USER'),
-                        secretText(credentialsId: "MICOSUL-PHP-${branch}/MYSQL_PASSWORD", variable: 'MYSQL_PASSWORD'),
-                        secretText(credentialsId: "MICOSUL-PHP-${branch}/MYSQL_DB", variable: 'MYSQL_DB'),
-                        secretText(credentialsId: "MICOSUL-MYSQL-${branch}/MYSQL_ROOT_PASSWORD", variable: 'MYSQL_ROOT_PASSWORD'),
-                        secretText(credentialsId: "MICOSUL-MYSQL-${branch}/MYSQL_DATABASE", variable: 'MYSQL_DATABASE'),
-                    ]){
-                        // Export as environment variables for use in shell
-                        env.MYSQL_HOST = MYSQL_HOST
-                        env.MYSQL_USER = MYSQL_USER
-                        env.MYSQL_PASSWORD = MYSQL_PASSWORD
-                        env.MYSQL_DB = MYSQL_DB
-                        env.MYSQL_ROOT_PASSWORD = MYSQL_ROOT_PASSWORD
-                        env.MYSQL_DATABASE = MYSQL_DATABASE
+                    try{
+                        withCredentials([
+                            secretText(credentialsId: "MICOSUL-PHP-${branch}/MYSQL_HOST", variable: 'MYSQL_HOST'),
+                            secretText(credentialsId: "MICOSUL-PHP-${branch}/MYSQL_USER", variable: 'MYSQL_USER'),
+                            secretText(credentialsId: "MICOSUL-PHP-${branch}/MYSQL_PASSWORD", variable: 'MYSQL_PASSWORD'),
+                            secretText(credentialsId: "MICOSUL-PHP-${branch}/MYSQL_DB", variable: 'MYSQL_DB'),
+                            secretText(credentialsId: "MICOSUL-MYSQL-${branch}/MYSQL_ROOT_PASSWORD", variable: 'MYSQL_ROOT_PASSWORD'),
+                            secretText(credentialsId: "MICOSUL-MYSQL-${branch}/MYSQL_DATABASE", variable: 'MYSQL_DATABASE'),
+                        ]){
+                            // Export as environment variables for use in shell
+                            env.MYSQL_HOST = MYSQL_HOST
+                            env.MYSQL_USER = MYSQL_USER
+                            env.MYSQL_PASSWORD = MYSQL_PASSWORD
+                            env.MYSQL_DB = MYSQL_DB
+                            env.MYSQL_ROOT_PASSWORD = MYSQL_ROOT_PASSWORD
+                            env.MYSQL_DATABASE = MYSQL_DATABASE
+                        }
+                        echo 'Retrieved secrets for pipeline'
                     }
-
-                    echo 'Retrieved secrets for pipeline'
+                    catch(err){
+                        echo "Deployment failed! Error details below:"
+                        // Log the error message to the console
+                        echo "Error message: ${err.getMessage()}"
+                        
+                        // (Optional) Mark the build as FAILED immediately
+                        currentBuild.result = 'FAILURE'
+                    }
+                    
                 }
             }
         }
