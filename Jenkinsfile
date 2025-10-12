@@ -36,6 +36,7 @@ pipeline{
                 
                     echo 'Retrieving the secrets'
                     try{
+                        echo 'Inside the try'
                         withCredentials([
                             secretText(credentialsId: "MICOSUL-PHP-${branch}/MYSQL_HOST", variable: 'MYSQL_HOST'),
                             secretText(credentialsId: "MICOSUL-PHP-${branch}/MYSQL_USER", variable: 'MYSQL_USER'),
