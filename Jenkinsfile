@@ -42,8 +42,6 @@ pipeline{
                         secretText(credentialsId: "MICOSUL-PHP-${branch}:MYSQL_DB", variable: 'MYSQL_DB'),
                         secretText(credentialsId: "MICOSUL-MYSQL-${branch}:MYSQL_ROOT_PASSWORD", variable: 'MYSQL_ROOT_PASSWORD'),
                         secretText(credentialsId: "MICOSUL-MYSQL-${branch}:MYSQL_DATABASE", variable: 'MYSQL_DATABASE'),
-                        secretText(credentialsId: "MICOSUL-MYSQL-${branch}:MYSQL_USER", variable: 'MYSQL_USER'),
-                        secretText(credentialsId: "MICOSUL-MYSQL-${branch}:MYSQL_PASSWORD", variable: 'MYSQL_PASSWORD'),
                     ]){
                         // Export as environment variables for use in shell
                         env.MYSQL_HOST = MYSQL_HOST
