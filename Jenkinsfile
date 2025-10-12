@@ -55,7 +55,7 @@ pipeline{
                         }
                         echo 'Retrieved secrets for pipeline'
                     }
-                    catch(err){
+                    catch(Exception err){
                         echo "Deployment failed! Error details below:"
                         // Log the error message to the console
                         echo "Error message: ${err.getMessage()}"
