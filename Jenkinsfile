@@ -35,28 +35,23 @@ pipeline{
                     echo "Found branch: ${branch}"
                 
                     echo 'Retrieving the secrets'
-                    try{
-                        echo 'Inside the try'
-                        withCredentials([
-                            secretText(credentialsId: "MYSQL_HOST-${branch}", variable: 'MYSQL_HOST'),
-                            secretText(credentialsId: "MYSQL_USER-${branch}", variable: 'MYSQL_USER'),
-                            secretText(credentialsId: "MYSQL_PASSWORD-${branch}", variable: 'MYSQL_PASSWORD'),
-                            secretText(credentialsId: "MYSQL_DB-${branch}", variable: 'MYSQL_DB'),
-                            secretText(credentialsId: "MYSQL_ROOT_PASSWORD-${branch}", variable: 'MYSQL_ROOT_PASSWORD'),
-                        ]){
-                            // Export as environment variables for use in shell
-                            echo 'Hi'
-                        }
-                        echo 'Retrieved secrets for pipeline'
+
+                    withCredentials([
+                        string(credentialsId: "MYSQL_HOST-${branch}", variable: 'MYSQL_HOST'),
+                        string(credentialsId: "MYSQL_USER-${branch}", variable: 'MYSQL_USER'),
+                        string(credentialsId: "MYSQL_PASSWORD-${branch}", variable: 'MYSQL_PASSWORD'),
+                        string(credentialsId: "MYSQL_DB-${branch}", variable: 'MYSQL_DB'),
+                        string(credentialsId: "MYSQL_ROOT_PASSWORD-${branch}", variable: 'MYSQL_ROOT_PASSWORD'),
+                    ]){
+                        // Export as environment variables for use in shell
+                        env.MYSQL_HOST = MYSQL_HOST
+                        env.MYSQL_USER = MYSQL_USER
+                        env.MYSQL_PASSWORD = MYSQL_PASSWORD
+                        env.MYSQL_DB = MYSQL_DB
+                        env.MYSQL_ROOT_PASSWORD = MYSQL_ROOT_PASSWORD
                     }
-                    catch(Exception err){
-                        echo "Deployment failed! Error details below:"
-                        // Log the error message to the console
-                        echo "Error message: ${err.getMessage()}"
-                        
-                        // (Optional) Mark the build as FAILED immediately
-                        currentBuild.result = 'FAILURE'
-                    }
+                    echo 'Retrieved secrets for pipeline'
+                    
                     
                 }
             }
