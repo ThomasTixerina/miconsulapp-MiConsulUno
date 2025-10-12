@@ -45,11 +45,7 @@ pipeline{
                             secretText(credentialsId: "MYSQL_ROOT_PASSWORD-${branch}", variable: 'MYSQL_ROOT_PASSWORD'),
                         ]){
                             // Export as environment variables for use in shell
-                            env.MYSQL_HOST = MYSQL_HOST
-                            env.MYSQL_USER = MYSQL_USER
-                            env.MYSQL_PASSWORD = MYSQL_PASSWORD
-                            env.MYSQL_DB = MYSQL_DB
-                            env.MYSQL_ROOT_PASSWORD = MYSQL_ROOT_PASSWORD
+                            echo 'Hi'
                         }
                         echo 'Retrieved secrets for pipeline'
                     }
