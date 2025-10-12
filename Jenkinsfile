@@ -82,7 +82,7 @@ pipeline{
                             break
                         case 'dev':
                             branch_name = "dev"
-                            php_conatiner_port = 7000
+                            php_container_port = 7000
                             mysql_container_port = 7001
                             break
                         default:
