@@ -38,12 +38,11 @@ pipeline{
                     try{
                         echo 'Inside the try'
                         withCredentials([
-                            secretText(credentialsId: "MICOSUL-PHP-${branch}/MYSQL_HOST", variable: 'MYSQL_HOST'),
-                            secretText(credentialsId: "MICOSUL-PHP-${branch}/MYSQL_USER", variable: 'MYSQL_USER'),
-                            secretText(credentialsId: "MICOSUL-PHP-${branch}/MYSQL_PASSWORD", variable: 'MYSQL_PASSWORD'),
-                            secretText(credentialsId: "MICOSUL-PHP-${branch}/MYSQL_DB", variable: 'MYSQL_DB'),
-                            secretText(credentialsId: "MICOSUL-MYSQL-${branch}/MYSQL_ROOT_PASSWORD", variable: 'MYSQL_ROOT_PASSWORD'),
-                            secretText(credentialsId: "MICOSUL-MYSQL-${branch}/MYSQL_DATABASE", variable: 'MYSQL_DATABASE'),
+                            secretText(credentialsId: "MYSQL_HOST-${branch}", variable: 'MYSQL_HOST'),
+                            secretText(credentialsId: "MYSQL_USER-${branch}", variable: 'MYSQL_USER'),
+                            secretText(credentialsId: "MYSQL_PASSWORD-${branch}", variable: 'MYSQL_PASSWORD'),
+                            secretText(credentialsId: "MYSQL_DB-${branch}", variable: 'MYSQL_DB'),
+                            secretText(credentialsId: "MYSQL_ROOT_PASSWORD-${branch}", variable: 'MYSQL_ROOT_PASSWORD'),
                         ]){
                             // Export as environment variables for use in shell
                             env.MYSQL_HOST = MYSQL_HOST
@@ -51,7 +50,6 @@ pipeline{
                             env.MYSQL_PASSWORD = MYSQL_PASSWORD
                             env.MYSQL_DB = MYSQL_DB
                             env.MYSQL_ROOT_PASSWORD = MYSQL_ROOT_PASSWORD
-                            env.MYSQL_DATABASE = MYSQL_DATABASE
                         }
                         echo 'Retrieved secrets for pipeline'
                     }
