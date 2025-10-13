@@ -17,7 +17,6 @@ if(isset($_POST['name'])){
     }
     $fields = $fields."practica_id";
     $values = $values."'".$practica_id."'";
-    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Starting transaction', 'info')"); 
     
     $set_autocommit = mysql_query("SET AUTOCOMMIT=0");
     if ($set_autocommit === false){
@@ -29,6 +28,7 @@ if(isset($_POST['name'])){
     
     $start_transaction = mysql_query("START TRANSACTION");
     if ($set_autocommit === false){
+        mysql_query("COMMIT");
         $safe_log_text = mysql_real_escape_string(mysql_error());
         mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
     }else{
@@ -37,12 +37,12 @@ if(isset($_POST['name'])){
 
     $crearservicio = mysql_query("INSERT INTO ospos_items ($fields) VALUES ($values)") or die();
     if ($crearservicio === false){
+        mysql_query("ROLLBACK");
         $safe_log_text = mysql_real_escape_string(mysql_error());
         mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
-        mysql_query("ROLLBACK");
     } else {    
-        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Inserted new servicio', 'success')"); 
         mysql_query("COMMIT");
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Inserted new servicio', 'success')"); 
     }
 //    echo "INSERT INTO ospos_items ($fields) VALUES ($values)";
     echo utf8_encode($name);
