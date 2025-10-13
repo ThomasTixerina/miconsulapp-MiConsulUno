@@ -4,6 +4,11 @@ def projectChanged = false;
 
 pipeline{
     agent { label 'miconsul-builder'}
+    environment{
+        DOCKER_REGISTRY = '192.168.1.197'
+        DOCKER_IMAGE_NAME = "${DOCKER_REGISTRY}/miconsul-php-${env.BRANCH_NAME}"
+        DOCKER_CONTAINER_NAME = "miconsul-php-container-${env.BRANCH_NAME}"
+    }
     triggers { pollSCM('H/1 * * * *')} // Poll this branch every 1 minute
 
     stages {
@@ -115,7 +120,15 @@ pipeline{
             when {expression { projectChanged }}
             steps{
                 script{
-                    echo 'Pending'
+                    echo "Building docker image for env ${env.BRANCH_NAME}"
+                    def appImage = docker.build("${DOCKER_IMAGE_NAME}:${env.VERSION}")
+                    echo 'Building complete'
+                    echo 'Pushing docker image to registry'
+                    docker.withRegistry("http://${DOCKER_REGISTRY}"){
+                        appImage.push()
+                        appImage.push('latest')
+                    }
+                    echo 'Image pushed successfully'
                 }
             }
         }
