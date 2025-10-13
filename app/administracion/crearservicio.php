@@ -24,7 +24,7 @@ if(isset($_POST['name'])){
         $safe_log_text = mysql_real_escape_string(mysql_error());
         mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
     }else{
-        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully changed autocommit', 'success')")
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully changed autocommit', 'success')");
     }
     
     $start_transaction = mysql_query("START TRANSACTION");
@@ -32,7 +32,7 @@ if(isset($_POST['name'])){
         $safe_log_text = mysql_real_escape_string(mysql_error());
         mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
     }else{
-        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully started transaction', 'success')")
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully started transaction', 'success')");
     }
 
     $crearservicio = mysql_query("INSERT INTO ospos_items ($fields) VALUES ($values)") or die();
