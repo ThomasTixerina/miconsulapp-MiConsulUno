@@ -17,7 +17,7 @@ if(isset($_POST['name'])){
     }
     $fields = $fields."practica_id";
     $values = $values."'".$practica_id."'";
-    
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Starting transaction', 'error')"); 
     mysql_query("SET AUTOCOMMIT=0");
     mysql_query("START TRANSACTION");
     $crearservicio = mysql_query("INSERT INTO ospos_items ($fields) VALUES ($values)") or die();
