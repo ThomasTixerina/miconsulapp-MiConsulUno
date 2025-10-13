@@ -89,7 +89,7 @@ pipeline{
                             echo "No environment was detected please review the branch that was triggered: ${branch}"
                             error("Error getting the environment, exiting the pipeline")
                     }
-                    env.PHP_CONTAINER_ARGS = "--name ${DOCKER_CONTAINER_NAME} -d -p ${php_container_port}:80 -e MYSQL_HOST=${env.MYSQL_HOST} -e MYSQL_USER=${env.MYSQL_USER} -e MYSQL_PASSWORD=${env.MYSQL_PASSWORD} -e MYSQL_DB=${env.MYSQL_DB}"
+                    env.PHP_CONTAINER_ARGS = "--name ${DOCKER_CONTAINER_NAME} -d -p ${php_container_port}:80 --network miconsul-${env.BRANCH_NAME} -e MYSQL_HOST=${env.MYSQL_HOST} -e MYSQL_USER=${env.MYSQL_USER} -e MYSQL_PASSWORD=${env.MYSQL_PASSWORD} -e MYSQL_DB=${env.MYSQL_DB}"
                     
                     echo "Defined container name: ${DOCKER_CONTAINER_NAME}"
                     echo "Defined container args as: ${env.PHP_CONTAINER_ARGS}"
