@@ -71,25 +71,19 @@ pipeline{
                     def php_container_name;
                     def php_contaier_args;
                     def php_container_port = 0;
-                    def mysql_container_name;
-                    def mysql_container_args;
-                    def mysql_container_port;
 
                     switch(branch) {
                         case 'main':
                             branch_name = "prod"
                             php_container_port = 9000
-                            mysql_container_port = 9001
                             break
                         case 'uat':
                             branch_name = "uat"
                             php_container_port = 8000
-                            mysql_container_port = 8001
                             break
                         case 'dev':
                             branch_name = "dev"
                             php_container_port = 7000
-                            mysql_container_port = 7001
                             break
                         default:
                             echo "No environment was detected please review the branch that was triggered: ${branch}"
