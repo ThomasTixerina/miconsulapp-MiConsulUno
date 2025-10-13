@@ -5,7 +5,7 @@ def projectChanged = false;
 pipeline{
     agent { label 'miconsul-builder'}
     environment{
-        DOCKER_REGISTRY = '192.168.1.197'
+        DOCKER_REGISTRY = '192.168.1.197:5000'
         DOCKER_IMAGE_NAME = "${DOCKER_REGISTRY}/miconsul-php-${env.BRANCH_NAME}"
         DOCKER_CONTAINER_NAME = "miconsul-php-container-${env.BRANCH_NAME}"
     }
