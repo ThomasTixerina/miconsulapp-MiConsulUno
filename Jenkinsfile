@@ -155,7 +155,7 @@ pipeline{
                                 docker image rm $DOCKER_IMAGE_NAME
                                 docker pull $DOCKER_IMAGE_NAME
                                 docker run ${env.PHP_CONTAINER_ARGS}
-                                $DOCKER_IMAGE_NAME  
+                                $DOCKER_IMAGE_NAME """
                             '''
                         }
                     }
