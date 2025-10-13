@@ -2,8 +2,8 @@
 session_start();
 
 
-$con = mysql_connect($_SERVER['MYSQL_HOST'], $_SERVER['MYSQL_USER'], $_SERVER['MYSQL_PASSWORD'])
-mysql_select_db($_SERVER['MYSQL_DB'])
+$con = mysql_connect($_SERVER['MYSQL_HOST'], $_SERVER['MYSQL_USER'], $_SERVER['MYSQL_PASSWORD']);
+mysql_select_db($_SERVER['MYSQL_DB']);
 // if ($_SERVER['HTTP_HOST']=="localhost" || $_SERVER['HTTP_HOST']=="192.168.0.100" || $_SERVER['HTTP_HOST']=="emmanuel"){
 //     $con=mysql_connect("mysql", "miconsul_uno", "Alfonso01");
 //     mysql_select_db("miconsul_uno");
