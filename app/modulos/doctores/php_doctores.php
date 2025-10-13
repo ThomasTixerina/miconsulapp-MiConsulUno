@@ -16,7 +16,7 @@ header('Content-Type: text/html; charset=iso-8859-1');
 	}
 	function cargarAreasOServicios($area, $doctor, $i){
 		switch ($area){
-			//Área
+			//ï¿½rea
 			case 1: 
 				$especialidades = array();
 				if($doctor != ''){//Edit
@@ -115,7 +115,7 @@ header('Content-Type: text/html; charset=iso-8859-1');
 				while($row = mysql_fetch_assoc($result)){
 				    echo "$categoria ";
 					if( in_array($row['id'], $array_ids_materiales) ){ //Si dentro de la especialidad o servicio existe el material actual entonces imprimirlo
-						if ($num_materiales == 0)//Si es la primera fila, imprimir el nombre de la categoría
+						if ($num_materiales == 0)//Si es la primera fila, imprimir el nombre de la categorï¿½a
 							$cadena .= "<ul><li><b>".utf8_encode(DBGetField($table = "cat_materiales", $field = "categoria", $condition = " id=".mysql_real_escape_string($categoria)))."</b></li>";
 						$cadena .= '<li style="margin-left:20px;"><input type="checkbox" value="'.$row['id'].'" name="'.$id_comision.'_materiales[]" id="'.$id_comision.'_materiales[]" '.(in_array($row['id'], $materiales) ? "checked" : '').'/>'.utf8_encode($row['material']).'</li>';
 						$num_materiales ++;
@@ -133,7 +133,7 @@ header('Content-Type: text/html; charset=iso-8859-1');
 	//Carga los datos en un arreglo para el grid
 	function cargarGrid(){
 		//$query = "SELECT * FROM ospos_doctores WHERE practica_id=".$_SESSION["practica_id"]." and eliminado=0";
-		$query = "SELECT u.nombre, u.apellidop, u.apellidom, p.nombre as sucursal, d.area_servicio, d.materiales, d.tipo, d.porcentaje, d.id_doctor, d.comision, d.comision_tipo, d.id FROM ospos_doctores d LEFT JOIN users u ON u.id = d.id_doctor LEFT JOIN practica p ON p.id = d.practica_id WHERE d.practica_id=41 and d.eliminado=0 order by u.apellidop,u.apellidom, u.nombre";
+		$query = """SELECT u.nombre, u.apellidop, u.apellidom, p.nombre as sucursal, d.area_servicio, d.materiales, d.tipo, d.porcentaje, d.id_doctor, d.comision, d.comision_tipo, d.id FROM ospos_doctores d LEFT JOIN users u ON u.id = d.id_doctor LEFT JOIN practica p ON p.id = d.practica_id WHERE d.practica_id=$_SESSION["practica_id"] and d.eliminado=0 order by u.apellidop,u.apellidom, u.nombre""";
 		$result = mysql_query($query);
         
 		$arreglo = array(""); $i=0;
@@ -145,7 +145,7 @@ header('Content-Type: text/html; charset=iso-8859-1');
 
             switch($row['area_servicio']){
                 case '1':
-                  $txt_tipo='Área';
+                  $txt_tipo='ï¿½rea';
                 break;
                 case '2':
                   $txt_tipo='Servicio';
@@ -200,7 +200,7 @@ header('Content-Type: text/html; charset=iso-8859-1');
 			$txt_values .= "'".$arreglo[$i]."'".( $i < (count($arreglo)-1) ? ", " : "");
 		}
 
-		//Modificar este renglón para las practica_id
+		//Modificar este renglï¿½n para las practica_id
 		$query = "INSERT INTO ospos_doctores (id, practica_id, ".$txt_fields.") VALUES (NULL, '".$_SESSION["practica_id"]."', ".$txt_values.")";
 		if(mysql_query($query))
 			return true;
@@ -215,7 +215,7 @@ header('Content-Type: text/html; charset=iso-8859-1');
 			$txt_fields .= $fields[$i]."= '".$arreglo[$i]."'".  ( $i < (count($fields)-1) ? ", " : "");
 			
 		}
-		//Modificar este renglón para las practica_id
+		//Modificar este renglï¿½n para las practica_id
 		$query = "UPDATE ospos_doctores SET ".$txt_fields." where id=".$arreglo[0];
 		if(mysql_query($query))
 			return true;
