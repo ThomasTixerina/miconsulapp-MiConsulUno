@@ -21,10 +21,13 @@ if(isset($_POST['name'])){
     mysql_query("SET AUTOCOMMIT=0");
     mysql_query("START TRANSACTION");
     $crearservicio = mysql_query("INSERT INTO ospos_items ($fields) VALUES ($values)") or die();
-    if ($crearservicio){
-        mysql_query("COMMIT");
-    } else {        
+    if ($crearservicio === false){
+        $safe_log_text = mysql_real_escape_string(mysql_error());
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
         mysql_query("ROLLBACK");
+    } else {    
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Inserted new servicio', 'error')"); 
+        mysql_query("COMMIT");
     }
 //    echo "INSERT INTO ospos_items ($fields) VALUES ($values)";
     echo utf8_encode($name);
