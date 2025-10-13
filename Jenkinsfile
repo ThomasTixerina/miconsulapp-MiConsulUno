@@ -146,17 +146,19 @@ pipeline{
                             )
                     ]){
                         sshagent(credentials: ['server-ssh-credential']){
-                            sh '''
+                            sh """
                                 mkdir -p ~/.ssh
                                 ssh-keyscan -H ${SERVER_HOST} >> ~/.ssh/known_hosts 
-                                ssh ${env.SSH_USER}@${SERVER_HOST} """
-                                docker stop ${DOCKER_CONTAINER_NAME} || true
-                                docker rm ${DOCKER_CONTAINER_NAME} || true
-                                docker image rm ${DOCKER_IMAGE_NAME}
-                                docker pull ${DOCKER_IMAGE_NAME}
-                                docker run ${env.PHP_CONTAINER_ARGS}
-                                ${DOCKER_IMAGE_NAME} """
-                            '''
+                                
+                                # SSH to the remote server, interpolating all necessary variables
+                                ssh ${env.SSH_USER}@${SERVER_HOST} "
+                                    docker stop ${DOCKER_CONTAINER_NAME} || true
+                                    docker rm ${DOCKER_CONTAINER_NAME} || true
+                                    docker image rm ${DOCKER_IMAGE_NAME}
+                                    docker pull ${DOCKER_IMAGE_NAME}
+                                    docker run ${env.PHP_CONTAINER_ARGS} ${DOCKER_IMAGE_NAME}
+                                "
+                            """
                         }
                     }
                 }
