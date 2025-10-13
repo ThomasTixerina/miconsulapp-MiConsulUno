@@ -5,6 +5,7 @@ def projectChanged = false;
 pipeline{
     agent { label 'miconsul-builder'}
     environment{
+        SERVER_HOST = '192.168.1.197'
         DOCKER_REGISTRY = '192.168.1.197:5000'
         DOCKER_IMAGE_NAME = "${DOCKER_REGISTRY}/miconsul-php-${env.BRANCH_NAME}"
         DOCKER_CONTAINER_NAME = "miconsul-php-container-${env.BRANCH_NAME}"
@@ -135,8 +136,29 @@ pipeline{
         stage("Deploy"){
             when {expression { projectChanged }}
             steps{
+                
                 script{
-                    echo 'Pending'
+                    withCredentials([
+                            sshUserPrivateKey(
+                                credentialsId: 'server-ssh-credential',
+                                usernameVariable: 'SSH_USER',
+                                keyFileVariable: 'DUMMY_PATH'
+                            )
+                    ]){
+                        sshagent(credentials: ['server-ssh-credential']){
+                            sh '''
+                                mkdir -p ~/.ssh
+                                ssh-keyscan -H $SERVER_HOST >> ~/.ssh/known_hosts 
+                                ssh ${env.SSH_USER}@$SERVER_HOST """
+                                docker stop $DOCKER_CONTAINER_NAME || true
+                                docker rm $DOCKER_CONTAINER_NAME || true
+                                docker image rm $DOCKER_IMAGE_NAME
+                                docker pull $DOCKER_IMAGE_NAME
+                                docker run ${env.PHP_CONTAINER_ARGS}
+                                $DOCKER_IMAGE_NAME  
+                            '''
+                        }
+                    }
                 }
             }
         }
