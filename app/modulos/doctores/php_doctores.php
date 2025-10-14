@@ -208,6 +208,8 @@ header('Content-Type: text/html; charset=iso-8859-1');
 		if(mysql_query($query))
 			return true;
 		else
+			$safe_log_text = mysql_real_escape_string(mysql_error());
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
 			return false;
 	}
 	function updateRow($arreglo){
