@@ -193,6 +193,7 @@ FROM
     $datos=array();
     while ($row=mysql_fetch_array($sql))
     {
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('GETTING rs and rm', 'info')");
 
         $sql2 = mysql_query("
             SELECT
