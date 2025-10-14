@@ -132,13 +132,21 @@ header('Content-Type: text/html; charset=iso-8859-1');
 	
 	//Carga los datos en un arreglo para el grid
 	function cargarGrid(){
-		$sql_query = "INSERT INTO logging(log_text, error_type) VALUES('" . $_SESSION["practica_id"] . "', 'info')";
+		$sql_query = "INSERT INTO logging(log_text, error_type) VALUES('Cargando grid para practica id " . $_SESSION["practica_id"] . "', 'info')";
 		mysql_query($sql_query);
 		// mysql_query("INSERT INTO logging(log_text, error_type) VALUES('${$_SESSION[""]}', 'info')");
 		//$query = "SELECT * FROM ospos_doctores WHERE practica_id=".$_SESSION["practica_id"]." and eliminado=0";
 		$query = "SELECT u.nombre, u.apellidop, u.apellidom, p.nombre as sucursal, d.area_servicio, d.materiales, d.tipo, d.porcentaje, d.id_doctor, d.comision, d.comision_tipo, d.id FROM ospos_doctores d LEFT JOIN users u ON u.id = d.id_doctor LEFT JOIN practica p ON p.id = d.practica_id WHERE d.practica_id=" .$_SESSION["practica_id"] . " and d.eliminado=0 order by u.apellidop,u.apellidom, u.nombre";
 		$result = mysql_query($query);
-        
+		
+		if ($result === true){
+			$sql_query = "INSERT INTO logging(log_text, error_type) VALUES('Se encontró datos para cargar el grid', 'info')";
+			mysql_query($sql_query);
+		}else{
+			$safe_log_text = mysql_real_escape_string(mysql_error());
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+		}
+
 		$arreglo = array(""); $i=0;
 		while ($row = mysql_fetch_assoc($result)){
 			$nombre = $row['nombre'];
