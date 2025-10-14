@@ -132,7 +132,7 @@ header('Content-Type: text/html; charset=iso-8859-1');
 	
 	//Carga los datos en un arreglo para el grid
 	function cargarGrid(){
-		$sql_query = "INSERT INTO logging(log_text, error_type) VALUES('" . $_SESSION["practica_id"] . "', 'info)";
+		$sql_query = "INSERT INTO logging(log_text, error_type) VALUES('" . $_SESSION["practica_id"] . "', 'info')";
 		mysql_query(sql_query);
 		// mysql_query("INSERT INTO logging(log_text, error_type) VALUES('${$_SESSION[""]}', 'info')");
 		//$query = "SELECT * FROM ospos_doctores WHERE practica_id=".$_SESSION["practica_id"]." and eliminado=0";
