@@ -139,12 +139,12 @@ header('Content-Type: text/html; charset=iso-8859-1');
 		$query = "SELECT u.nombre, u.apellidop, u.apellidom, p.nombre as sucursal, d.area_servicio, d.materiales, d.tipo, d.porcentaje, d.id_doctor, d.comision, d.comision_tipo, d.id FROM ospos_doctores d LEFT JOIN users u ON u.id = d.id_doctor LEFT JOIN practica p ON p.id = d.practica_id WHERE d.practica_id=" .$_SESSION["practica_id"] . " and u.eliminado=0 order by u.apellidop,u.apellidom, u.nombre";
 		$result = mysql_query($query);
 		
-		if ($result === true){
-			$sql_query = "INSERT INTO logging(log_text, error_type) VALUES('Se encontró datos para cargar el grid', 'info')";
-			mysql_query($sql_query);
-		}else{
+		if ($result === false){
 			$safe_log_text = mysql_real_escape_string(mysql_error());
             mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+		}else{
+			$sql_query = "INSERT INTO logging(log_text, error_type) VALUES('Se encontró datos para cargar el grid', 'info')";
+			mysql_query($sql_query);
 		}
 
 		$arreglo = array(""); $i=0;

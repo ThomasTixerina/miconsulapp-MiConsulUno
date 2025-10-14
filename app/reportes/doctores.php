@@ -160,6 +160,8 @@ include("partes/header.php");
     $excel=$_POST['export_excel'];
     $doctore=$_POST['doctore'];
 
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('GETTING cantidad, servicios y materiales', 'info')");
+
 
     $sql = mysql_query("SELECT
 `ospos_sales`.`sucursal_id`
