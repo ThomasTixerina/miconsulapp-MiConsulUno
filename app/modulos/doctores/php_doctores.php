@@ -136,7 +136,7 @@ header('Content-Type: text/html; charset=iso-8859-1');
 		mysql_query($sql_query);
 		// mysql_query("INSERT INTO logging(log_text, error_type) VALUES('${$_SESSION[""]}', 'info')");
 		//$query = "SELECT * FROM ospos_doctores WHERE practica_id=".$_SESSION["practica_id"]." and eliminado=0";
-		$query = "SELECT u.nombre, u.apellidop, u.apellidom, p.nombre as sucursal, d.area_servicio, d.materiales, d.tipo, d.porcentaje, d.id_doctor, d.comision, d.comision_tipo, d.id FROM ospos_doctores d LEFT JOIN users u ON u.id = d.id_doctor LEFT JOIN practica p ON p.id = d.practica_id WHERE d.practica_id=41 and d.eliminado=0 order by u.apellidop,u.apellidom, u.nombre";
+		$query = "SELECT u.nombre, u.apellidop, u.apellidom, p.nombre as sucursal, d.area_servicio, d.materiales, d.tipo, d.porcentaje, d.id_doctor, d.comision, d.comision_tipo, d.id FROM ospos_doctores d LEFT JOIN users u ON u.id = d.id_doctor LEFT JOIN practica p ON p.id = d.practica_id WHERE d.practica_id=" .$_SESSION["practica_id"] . " and d.eliminado=0 order by u.apellidop,u.apellidom, u.nombre";
 		$result = mysql_query($query);
         
 		$arreglo = array(""); $i=0;
