@@ -9,10 +9,10 @@ $db_host = getenv("MYSQL_HOST");
 // $con=mysql_connect($db_host, $db_user, $db_psw);
 // mysql_select_db($db_database);
 if ($_SERVER['HTTP_HOST']=="localhost" || $_SERVER['HTTP_HOST']=="192.168.0.100" || $_SERVER['HTTP_HOST']=="emmanuel"){
-    $con=mysql_connect("mysql-dev", "miconsul_uno", "Alfonso01");
+    $con=mysql_connect($db_host, "miconsul_uno", "Alfonso01");
     mysql_select_db("miconsul_uno");
 }else{
-    $con=mysql_connect("mysql-dev", "miconsul_uno", "Alfonso01");
+    $con=mysql_connect($db_host, "miconsul_uno", "Alfonso01");
     mysql_select_db("miconsul_uno");
 }
 
