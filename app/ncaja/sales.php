@@ -625,6 +625,12 @@ function save($items,$customer_id,$employee_id,$dr_id,$sucursal_id,$referido_id,
         );
    //     db->insert('sales_comisiones',$sales_comisiones_data);
         $resultado=mysql_query("INSERT INTO ospos_sales_comisiones (".implode(', ', array_keys($sales_comisiones_data)).") VALUES ('".implode("', '", array_values($sales_comisiones_data))."')");
+        if ($resultado === false){
+            $safe_log_text = mysql_real_escape_string(mysql_error());
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Error while inserting into ospos_sales_comisiones from sales: " . $safe_log_text . "', 'error')");
+        } else {
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Inserted sucessfully into ospos_sales_comisiones from sales', 'success')");
+        }
 
     }
 
@@ -656,7 +662,12 @@ function save($items,$customer_id,$employee_id,$dr_id,$sucursal_id,$referido_id,
 
    //     db->insert('sales_items',$sales_items_data);
         $resultado=mysql_query("INSERT INTO ospos_sales_items (".implode(', ', array_keys($sales_items_data)).") VALUES ('".implode("', '", array_values($sales_items_data))."')");
-
+        if ($resultado === false){
+            $safe_log_text = mysql_real_escape_string(mysql_error());
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Error while inserting into ospos_sales_comisiones from sales: " . $safe_log_text . "', 'error')");
+        } else {
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Inserted sucessfully into ospos_sales_comisiones from sales', 'success')");
+        }
         //Update stock quantity
      //   $item_data = array('quantity'=>$cur_item_info->quantity - $item['quantity']);
      //   Item->save($item_data,$item['item_id']);
@@ -1303,7 +1314,7 @@ case 'complete': {
             ($sucursal_id=='' or $sucursal_id==-1) ||
             ($customer_id=='' or $customer_id==-1)){
             $a='error';
-            $error="Alguna de la información fue eliminada:<b> sucursal,cliente, doctor</b>";
+            $error="Alguna de la informaciï¿½n fue eliminada:<b> sucursal,cliente, doctor</b>";
             return;
         }
 
@@ -1657,7 +1668,7 @@ case 'complete': {
             ($sucursal_id=='' or $sucursal_id==-1) ||
             ($customer_id=='' or $customer_id==-1)){
             $a='error';
-            $error="Alguna de la información fue eliminada:<b> sucursal,cliente, doctor</b>";
+            $error="Alguna de la informaciï¿½n fue eliminada:<b> sucursal,cliente, doctor</b>";
             return;
         }
 

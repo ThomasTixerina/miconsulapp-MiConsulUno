@@ -146,7 +146,7 @@ header('Content-Type: text/html; charset=iso-8859-1');
 			$sql_query = "INSERT INTO logging(log_text, error_type) VALUES('Se encontró datos para cargar el grid', 'info')";
 			mysql_query($sql_query);
 		}
-
+		// Esta es la pestaña de Comisiones para hacer la tabla principal
 		$arreglo = array(""); $i=0;
 		while ($row = mysql_fetch_assoc($result)){
 			$nombre = $row['nombre'];
