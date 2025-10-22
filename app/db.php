@@ -87,7 +87,7 @@ if (!function_exists('getAllFieldInArray')) {
     	$arrayFields = array();
     	$i=0;
     	$query = "SELECT ".$field." from ".$table." WHERE ".$condition;
-        $log_query = "INSERT INTO logging(log_text, error_type) VALUES('Reading into table " . $table . "', 'info')"
+        $log_query = "INSERT INTO logging(log_text, error_type) VALUES('Reading into table " . $table . "', 'info')";
         mysql_query($log_query); 
     	$result = mysql_query($query);
     	while($row = mysql_fetch_assoc($result)){
