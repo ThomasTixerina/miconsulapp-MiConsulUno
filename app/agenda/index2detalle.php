@@ -315,9 +315,9 @@ Date.format = 'yyyy-mm-dd';
         
         //scheduler.config.readonly_form = true;
         scheduler.config.show_loading=true;
-        scheduler.load("codebase/events_tree_db2.php?pacientes=<?php echo $pacientes;?>&doctores=<?php echo $doctores;?>&sucursales=<?php echo $sucursales;?>&finicio=<?php echo $finicio;?>&ffinal=<?php echo $ffinal;?>");
+        scheduler.load("data/events_tree_db.php?pacientes=<?php echo $pacientes;?>&doctores=<?php echo $doctores;?>&sucursales=<?php echo $sucursales;?>&finicio=<?php echo $finicio;?>&ffinal=<?php echo $ffinal;?>");
 
-        var dp = new dataProcessor("codebase/events_tree_db2.php?pacientes=<?php echo $pacientes;?>&doctores=<?php echo $doctores;?>&sucursales=<?php echo $sucursales;?>");
+        var dp = new dataProcessor("data/events_tree_db.php?pacientes=<?php echo $pacientes;?>&doctores=<?php echo $doctores;?>&sucursales=<?php echo $sucursales;?>");
         dp.init(scheduler);
                 //allow edit operations only for own events
         /*function allow_own(id){
