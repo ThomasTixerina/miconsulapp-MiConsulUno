@@ -11,7 +11,8 @@ include("../codigos.php");
 
 $sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
-$practica_id = $row["practica_id"];
+// $practica_id = $row["practica_id"];
+$practica_id = $_SESSION["practica_id"];
 $cargo = $row["cargo"];
 $id = $row["id"];
 
@@ -133,13 +134,15 @@ include("partes/header.php");
         $ffinal=$y2.'-'.$m2.'-'.$d2;
     }
 
+    $finicio=$_POST['finicio'];
+    $ffinal=$_POST['ffinal'];
     $sucursales=$_POST['sucursales'];
     $especialidades=$_POST['especialidad'];
 
     $excel=$_POST['export_excel'];
     $paciente=$_POST['paciente'];
 
-    $sql = mysql_query("CALL sp_reportes_servicios_generales($sucursales, $finicio, $ffinal, $practica_id)");
+    $sql = mysql_query("CALL sp_reportes_servicios_generales($sucursales, '$finicio', '$ffinal', $practica_id)");
 
     if ($sql === false){
         $safe_log_text = mysql_real_escape_string(mysql_error());
