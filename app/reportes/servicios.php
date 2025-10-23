@@ -134,18 +134,19 @@ include("partes/header.php");
         $ffinal=$y2.'-'.$m2.'-'.$d2;
     }
 
-
+    
     $sucursales=$_POST['sucursales'];
     $especialidades=$_POST['especialidad'];
 
     $excel=$_POST['export_excel'];
     $paciente=$_POST['paciente'];
 
-    $sql = mysql_query("CALL sp_reportes_servicios_generales($sucursales, $finicio, $ffinal, $practica_id)");
+    $sql = mysql_query("CALL sp_reportes_servicios_generales($sucursales, '$finicio', '$ffinal', $practica_id)");
 
     if ($sql === false){
         $safe_log_text = mysql_real_escape_string(mysql_error());
-        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+        // mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('error calling to sp reportes servicios generales', 'error')");
         die();
     }else {
         mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP sp_reportes_servicios_generales','success')");
