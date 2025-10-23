@@ -139,28 +139,37 @@ include("partes/header.php");
     $excel=$_POST['export_excel'];
     $paciente=$_POST['paciente'];
 
+    $sql = mysql_query("CALL sp_reportes_servicios_generales($sucursales, '$finicio', '$ffinal', $practica_id)");
 
-    $sql = mysql_query("SELECT
-    `especialidades`.`especialidad`
-    , `ospos_items`.`name`
-    , sum(`ospos_sales_items`.`quantity_purchased` )    as cantidad
-    , `ospos_sucursales`.`nombre`
-FROM
-    `ospos_sales_items`
-    INNER JOIN `ospos_sales`
-        ON (`ospos_sales_items`.`practica_id` = `ospos_sales`.`practica_id`) AND (`ospos_sales_items`.`sale_id` = `ospos_sales`.`sale_id`)
-    INNER JOIN `ospos_items`
-        ON (`ospos_sales_items`.`item_id` = `ospos_items`.`item_id`)
-    INNER JOIN `especialidades`
-        ON (`ospos_items`.`especialidad` = `especialidades`.`id`)
-    INNER JOIN `ospos_sucursales`
-        ON (`ospos_sucursales`.`id` = `ospos_sales_items`.`sucursal_id`)
-    WHERE
-    `ospos_sales`.sucursal_id= '{$sucursales}' and
-    sale_time BETWEEN  '{$finicio}' AND '{$ffinal} 23:59:59'  and
-    `ospos_sales`.practica_id='$practica_id'
-    and ospos_sales.status=1
-    GROUP BY `especialidades`.`especialidad`, `ospos_items`.`name`;");
+    if ($sql === false){
+        $safe_log_text = mysql_real_escape_string(mysql_error());
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+        die();
+    }else {
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP sp_reportes_servicios_generales','success')");
+    }
+
+//     $sql = mysql_query("SELECT
+//     `especialidades`.`especialidad`
+//     , `ospos_items`.`name`
+//     , sum(`ospos_sales_items`.`quantity_purchased` )    as cantidad
+//     , `ospos_sucursales`.`nombre`
+// FROM
+//     `ospos_sales_items`
+//     INNER JOIN `ospos_sales`
+//         ON (`ospos_sales_items`.`practica_id` = `ospos_sales`.`practica_id`) AND (`ospos_sales_items`.`sale_id` = `ospos_sales`.`sale_id`)
+//     INNER JOIN `ospos_items`
+//         ON (`ospos_sales_items`.`item_id` = `ospos_items`.`item_id`)
+//     INNER JOIN `especialidades`
+//         ON (`ospos_items`.`especialidad` = `especialidades`.`id`)
+//     INNER JOIN `ospos_sucursales`
+//         ON (`ospos_sucursales`.`id` = `ospos_sales_items`.`sucursal_id`)
+//     WHERE
+//     `ospos_sales`.sucursal_id= '{$sucursales}' and
+//     sale_time BETWEEN  '{$finicio}' AND '{$ffinal} 23:59:59'  and
+//     `ospos_sales`.practica_id='$practica_id'
+//     and ospos_sales.status=1
+//     GROUP BY `especialidades`.`especialidad`, `ospos_items`.`name`;");
 
     $datos=array();
     while ($row=mysql_fetch_row($sql))
