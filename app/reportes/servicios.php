@@ -134,8 +134,7 @@ include("partes/header.php");
         $ffinal=$y2.'-'.$m2.'-'.$d2;
     }
 
-    $finicio=$_POST['finicio'];
-    $ffinal=$_POST['ffinal'];
+    
     $sucursales=$_POST['sucursales'];
     $especialidades=$_POST['especialidad'];
 
