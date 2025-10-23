@@ -24,7 +24,8 @@ function addPracticaID($action){
 $res = $con;
 $sql = mysql_query("SELECT practica_id,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
-$practica_id = $row["practica_id"];
+// $practica_id = $row["practica_id"];
+$practica_id = $_SESSION["practica_id"]
 if (empty($practica_id)) die();
 
 
