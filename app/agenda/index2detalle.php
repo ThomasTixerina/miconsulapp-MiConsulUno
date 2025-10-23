@@ -449,7 +449,7 @@ scheduler.config.buttons_right = ["dhx_save_btn"];
                 }}
         );
         if($("#s_condition").val().length < 1){
-            $("#pacienteselecionado").html("Nuevo selección");
+            $("#pacienteselecionado").html("Nuevo selecciï¿½n");
         }else{
             $.ajax({
                 url:  "../reportes/database.php?detalle=elpacientes",
@@ -461,7 +461,7 @@ scheduler.config.buttons_right = ["dhx_save_btn"];
                 });
         };
         if($("#s_doctor").val().length < 1){
-            $("#doctorselecionado").html("Nuevo selección");
+            $("#doctorselecionado").html("Nuevo selecciï¿½n");
         }else{
             $.ajax({
                 url:  "../reportes/database.php?detalle=eldoctor",

@@ -213,12 +213,15 @@ header('Content-Type: text/html; charset=iso-8859-1');
 
 		//Modificar este rengl�n para las practica_id
 		$query = "INSERT INTO ospos_doctores (id, practica_id, ".$txt_fields.") VALUES (NULL, '".$_SESSION["practica_id"]."', ".$txt_values.")";
-		if(mysql_query($query))
+		if(mysql_query($query)){
+			mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Inserted data into ospos_doctores', 'info')");
 			return true;
-		else
+		}
+		else{
 			$safe_log_text = mysql_real_escape_string(mysql_error());
             mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
 			return false;
+		}
 	}
 	function updateRow($arreglo){
 		$fields = array("", "id_doctor", "comision", "comision_tipo", "puesto", "area_servicio", "array_area_serv", "materiales", "tipo", "porcentaje", "lista");

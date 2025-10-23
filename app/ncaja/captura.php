@@ -166,7 +166,7 @@ if (isset($success))
                     <?php if ($items_module_allowed)
                     {
                         ?>
-                        <td><?php echo form_input(array('name'=>'price','value'=>$item['price'],'size'=>'6'));?></td>
+                        <td><?php echo form_input(array('name'=>'price','value'=>$item['price'],'size'=>'6', 'readonly' => 'readonly'));?></td>
                     <?php
                     }
                     else
