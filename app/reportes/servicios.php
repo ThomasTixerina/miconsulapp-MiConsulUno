@@ -157,7 +157,7 @@ include("partes/header.php");
         $datos[] = $row;
     }
 
-    $total_sql = mysql_query("CALL sp_reportes_servicios_generales_total($sucursales, '$finicio', '$ffinal', $practica_id)");
+    $total_sql = mysql_query("CALL sp_reportes_servicios_generales_total($sucursales, '$finicio', '$ffinal', 214)");
 
     // if ($total_sql === false){
     //     $safe_log_text = mysql_real_escape_string(mysql_error());
