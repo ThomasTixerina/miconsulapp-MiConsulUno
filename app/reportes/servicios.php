@@ -149,7 +149,7 @@ include("partes/header.php");
         mysql_query("INSERT INTO logging(log_text, error_type) VALUES('error calling to sp reportes servicios generales', 'error')");
         die();
     }else {
-        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP sp_reportes_servicios_generales','success')");
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP servicios_g','success')");
     }
 
     $datos = array();
