@@ -144,7 +144,6 @@ include("partes/header.php");
     if ($sql === false){
         $safe_log_text = mysql_real_escape_string(mysql_error());
         mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
-        die();
     }else {
         mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP sp_reportes_servicios_generales','success')");
     }
