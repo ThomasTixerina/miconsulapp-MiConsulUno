@@ -326,8 +326,8 @@ echo "agenda();";
    </tr>
    <tr>
       <td>Fecha</td>
-      <td width="60px">a <input id="finicio" name="finicio" type="text" maxlength="10" value="<?php echo  date("d/m/Y",time()-(86400*10)); ?>" /></td>
-      <td width="60px"> <input id="ffinal" name="ffinal" type="text" maxlength="10" value="<?php echo  date("d/m/Y",time()+(86400*123)); ?>" /></td>
+      <td width="60px"> <input id="finicio" name="finicio" type="text" maxlength="10" value="<?php echo  date("d/m/Y",time()); ?>" /></td>
+      <td width="60px"> <input id="ffinal" name="ffinal" type="text" maxlength="10" value="<?php echo  date("d/m/Y",time()+(86400)); ?>" /></td>
       <td > </td>
    </tr>
    <tr>
