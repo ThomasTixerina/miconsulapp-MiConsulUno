@@ -173,6 +173,6 @@ include("partes/header.php");
         $summary_data[] = $row;
     }
 
-    tabulador('Reporte del servicios','<a href="'.$_SERVER['PHP_SELF'].'" >Regresar</a>',$headers,$datos,$SummaryData,$excel);
+    tabulador('Reporte del servicios','<a href="'.$_SERVER['PHP_SELF'].'" >Regresar</a>',$headers,$datos,$summary_data,$excel);
 }
 ?>
