@@ -168,6 +168,10 @@ include("partes/header.php");
     //     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP sp_reportes_servicios_generales','success')");
     // }
 
+    if ($total_sql === false){
+        die();
+    }
+
     $summary_data = array();
     while ($row = mysql_fetch_row($total_sql)){
         $summary_data[] = $row;
