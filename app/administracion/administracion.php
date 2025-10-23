@@ -803,7 +803,7 @@ else if ($_GET["t"]=="referido"){
                    //<div id="author_flt_box"><select style="width:100%" onclick="(arguments[0]||window.event).cancelBubble=true;" onChange="filterBy()"></select></div> ?>
                
               <br/></div>
-              <input name="datos" type="button"  class="btn btn-primary" value="Nueva comisi&oacute;n" onclick="addDoctor();"/>
+              <input name="datos" type="button"  class="btn btn-primary" value="Nueva comisi&oacute;n para doctores" onclick="addDoctor();"/>
               
          </div>
 
