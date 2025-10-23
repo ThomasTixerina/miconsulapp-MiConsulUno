@@ -1,5 +1,6 @@
 <?php
 session_start();
+date_default_timezone_set("America/Monterrey");
 
 $db_host = getenv("MYSQL_HOST");
 // $db_user = getenv("MYSQL_USER");
