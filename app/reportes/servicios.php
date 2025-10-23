@@ -159,14 +159,14 @@ include("partes/header.php");
 
     $total_sql = mysql_query("CALL sp_reportes_servicios_generales_total($sucursales, '$finicio', '$ffinal', $practica_id)");
 
-    if ($total_sql === false){
-        $safe_log_text = mysql_real_escape_string(mysql_error());
-        // mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
-        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('error calling to sp reportes servicios generales', 'error')");
-        die();
-    }else {
-        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP sp_reportes_servicios_generales','success')");
-    }
+    // if ($total_sql === false){
+    //     $safe_log_text = mysql_real_escape_string(mysql_error());
+    //     // mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+    //     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('error calling to sp reportes servicios generales', 'error')");
+    //     die();
+    // }else {
+    //     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP sp_reportes_servicios_generales','success')");
+    // }
 
     $summary_data = array();
     while ($row = mysql_fetch_row($total_sql)){
