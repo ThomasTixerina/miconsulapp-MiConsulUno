@@ -134,14 +134,14 @@ include("partes/header.php");
         $ffinal=$y2.'-'.$m2.'-'.$d2;
     }
 
-    
+
     $sucursales=$_POST['sucursales'];
     $especialidades=$_POST['especialidad'];
 
     $excel=$_POST['export_excel'];
     $paciente=$_POST['paciente'];
 
-    $sql = mysql_query("CALL sp_reportes_servicios_generales($sucursales, '$finicio', '$ffinal', $practica_id)");
+    $sql = mysql_query("CALL sp_reportes_servicios_generales($sucursales, $finicio, $ffinal, $practica_id)");
 
     if ($sql === false){
         $safe_log_text = mysql_real_escape_string(mysql_error());
