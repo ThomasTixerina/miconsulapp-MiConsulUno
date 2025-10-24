@@ -517,6 +517,10 @@ if (empty($practica_id))
         scheduler.endLightbox(false, html("my_form"));
         scheduler.deleteEvent(event_id);
     }
+
+    $(document).ready(){
+        init();
+    }
 </script>
 <?php
 
@@ -539,7 +543,7 @@ $datos[] = array('key' => "#cccc00", 'label' => "Amarillo");
 
 ?>
 
-<body onload="init();">
+<body>
     <div id="scheduler_here" class="dhx_cal_container" style='width:100%;min-width:900px; height:100%;'>
         <div class="dhx_cal_navline">
             <div class="dhx_cal_prev_button">&nbsp;</div>
