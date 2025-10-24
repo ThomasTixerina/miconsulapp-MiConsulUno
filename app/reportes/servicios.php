@@ -156,6 +156,7 @@ include("partes/header.php");
     while ($row=mysql_fetch_row($sql)){
         $datos[] = $row;
     }
+    mysql_free_result($sql);
 
     $total_sql = mysql_query("CALL sp_reportes_servicios_generales_total(198, '2025-10-23', '2025-10-23', 214)");
 
@@ -173,8 +174,8 @@ include("partes/header.php");
     }
 
     $summary_data = array();
-    while ($row = mysql_fetch_row($total_sql)){
-        $summary_data[] = $row;
+    while ($summary_row = mysql_fetch_row($total_sql)){
+        $summary_data[] = $summary_row;
     }
 
     tabulador('Reporte del servicios','<a href="'.$_SERVER['PHP_SELF'].'" >Regresar</a>',$headers,$datos,$summary_data,$excel);
