@@ -585,7 +585,7 @@ $datos[] = array('key' => "#cccc00", 'label' => "Amarillo");
                 <label for="s_condition">Paciente </label><input type="text" name="s_condition" value=""
                     id="s_condition" style="width: 250px;"><br>
                 <label for="pacienteselecionado">Paciente selecionado </label>
-                <input id="pacienteselecionado" name="pacienteselecionado"> </input>
+                <label id="pacienteselecionado" name="pacienteselecionado"> </label>
                 <br>
                 <label for="description">Doctor </label><input type="text" name="s_doctor" value="" id="s_doctor"
                     style="width: 250px;"><br>
