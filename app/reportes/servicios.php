@@ -164,6 +164,7 @@ include("partes/header.php");
         $datos[] = $row;
     }
     
+    mysql_free_result($sql);
     mysql_close();
 
     $con=mysql_connect($db_host, $db_user, $db_psw);
@@ -191,6 +192,7 @@ include("partes/header.php");
         $summary_data[] = $summary_row;
     }
 
+    mysql_free_result($sql);
     mysql_close();
 
     tabulador('Reporte del servicios','<a href="'.$_SERVER['PHP_SELF'].'" >Regresar</a>',$headers,$datos,$summary_data,$excel);
