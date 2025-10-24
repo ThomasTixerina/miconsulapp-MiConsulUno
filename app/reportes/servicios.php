@@ -166,8 +166,7 @@ include("partes/header.php");
             GROUP BY
                 `especialidades`.`especialidad`,
                 `ospos_items`.`name`,
-                `ospos_sucursales`.`nombre`;
-            END"
+                `ospos_sucursales`.`nombre`;";
     $sql = mysql_query($query);
 
 
@@ -200,7 +199,7 @@ include("partes/header.php");
                     `ospos_sales`.sucursal_id= $sucursales
                     and sale_time BETWEEN '$finicio' AND concat('$ffinal', ' 23:59:59')
                     and `ospos_sales`.practica_id= $practica_id
-                    GROUP BY `ospos_sales`.practica_id;"
+                    GROUP BY `ospos_sales`.practica_id;";
 
     $total_sql = mysql_query($total_query);
 
