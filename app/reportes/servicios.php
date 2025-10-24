@@ -8,15 +8,13 @@
 //error_reporting(-1);
 
 include("../codigos.php");
+include("../db.php");
 
 # Not reusing connection from db.php because legacy mysql_* cannot hanlde store procedures correctly
 $db_host = getenv("MYSQL_HOST");
 $db_user = getenv("MYSQL_USER");
 $db_psw = getenv("MYSQL_PASSWORD");
 $db_database = getenv("MYSQL_DB");
-
-$con=mysql_connect($db_host, $db_user, $db_psw);
-mysql_select_db($db_database);
 
 $sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
