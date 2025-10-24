@@ -454,7 +454,7 @@ if (empty($practica_id))
             }
         );
         if ($("#s_condition").val().length < 1) {
-            $("#pacienteselecionado").html("Nuevo selecci�n");
+            $("#pacienteselecionado").text("No paciente seleccionado");
         } else {
             $.ajax({
                 url: "../reportes/database.php?detalle=elpacientes",
