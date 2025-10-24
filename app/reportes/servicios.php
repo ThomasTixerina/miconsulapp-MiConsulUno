@@ -157,6 +157,7 @@ include("partes/header.php");
         $datos[] = $row;
     }
     mysql_free_result($sql);
+    mysql_query('SELECT 1');
 
     $total_sql = mysql_query("CALL sp_reportes_servicios_generales_total(198, '2025-10-23', '2025-10-23', 214)");
 
