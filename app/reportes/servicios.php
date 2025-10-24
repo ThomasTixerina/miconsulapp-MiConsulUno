@@ -170,7 +170,9 @@ include("partes/header.php");
     // }
 
     if ($total_sql === false){
-        die();
+        $db_error = mysql_error();
+        error_log("Second SP Failed. MySQL Error: " . $db_error);
+        die("A critical database error occurred: " . $db_error);
     }
 
     $summary_data = array();
