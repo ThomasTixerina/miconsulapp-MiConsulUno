@@ -143,7 +143,7 @@ $(document).ready(function() {
     <div id="divcreardrpersonalplaceholder">
     <div id="divcreardrpersonal">
         <form id="formcreardrpersonal" method="POST" action="index.php?a=registro">
-        <fieldset><legend>Registro de personal para clínicas dentales UDEM</legend>
+        <fieldset><legend>Mi cuenta C+ Dental</legend>
             <table>
     			<tr>
     				<td style="width:200px;text-align: right;padding-right:3px;" class="label">

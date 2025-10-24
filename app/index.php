@@ -1,7 +1,7 @@
 <?php
 define("_JEXEC", true);
-header('Content-Type: text/html; charset=iso-8859-1');
-    session_start();
+header('Content-Type: text/html; charset=UTF-8');
+session_start();
 date_default_timezone_set("America/Monterrey");
 ?>
 <!DOCTYPE html>
