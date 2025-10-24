@@ -16,6 +16,7 @@ $db_user = getenv("MYSQL_USER");
 $db_psw = getenv("MYSQL_PASSWORD");
 $db_database = getenv("MYSQL_DB");
 
+
 $sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 // $practica_id = $row["practica_id"];
@@ -148,21 +149,67 @@ include("partes/header.php");
     $excel=$_POST['export_excel'];
     $paciente=$_POST['paciente'];
 
+    // $query = "SELECT
+    //             `especialidades`.`especialidad`,
+    //             `ospos_items`.`name`,
+    //             SUM(`ospos_sales_items`.`quantity_purchased`) AS cantidad,
+    //             `ospos_sucursales`.`nombre`
+    //         FROM
+    //             `ospos_sales_items`
+    //         INNER JOIN
+    //             `ospos_sales` ON (`ospos_sales_items`.`practica_id` = `ospos_sales`.`practica_id`)
+    //                         AND (`ospos_sales_items`.`sale_id` = `ospos_sales`.`sale_id`)
+    //         INNER JOIN
+    //             `ospos_items` ON (`ospos_sales_items`.`item_id` = `ospos_items`.`item_id`)
+    //         INNER JOIN
+    //             `especialidades` ON (`ospos_items`.`especialidad` = `especialidades`.`id`)
+    //         INNER JOIN
+    //             `ospos_sucursales` ON (`ospos_sucursales`.`id` = `ospos_sales_items`.`sucursal_id`)
+    //         WHERE
+    //         `ospos_sales_items`.`sucursal_id` = $sucursales
+    //         AND `ospos_sales`.`sale_time` BETWEEN '$finicio' AND CONCAT('$ffinal', ' 23:59:59')
+    //         AND `ospos_sales_items`.`practica_id` = $practica_id
+    //         AND `ospos_sales`.`status` = 1
+    //         GROUP BY
+    //             `especialidades`.`especialidad`,
+    //             `ospos_items`.`name`,
+    //             `ospos_sucursales`.`nombre`;
+    //         END"
+    // $sql = mysql_query($query);
     $sql = mysql_query("CALL sp_reportes_servicios_generales($sucursales, '$finicio', '$ffinal', $practica_id)");
 
-    // if ($sql === false){
-    //     $safe_log_text = mysql_real_escape_string(mysql_error());
-    //     // mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
-    //     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('error calling to sp reportes servicios generales', 'error')");
-    //     die();
-    // }else {
-    //     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP servicios_g','success')");
-    // }
+    if ($sql === false){
+        $safe_log_text = mysql_real_escape_string(mysql_error());
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+        die("Error al recuperar datos de ospos_sales_items");
+    }else {
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP servicios_g','success')");
+    }
 
     $datos = array();
     while ($row=mysql_fetch_row($sql)){
         $datos[] = $row;
     }
+    
+
+    // $total_query = "SELECT
+    //                     sum(`ospos_sales_items`.`quantity_purchased` )   as total
+    //                 FROM `ospos_sales_items`
+    //                 INNER JOIN `ospos_sales`
+    //                     ON (`ospos_sales_items`.`practica_id` = `ospos_sales`.`practica_id`) AND (`ospos_sales_items`.`sale_id` = `ospos_sales`.`sale_id`)
+    //                 INNER JOIN `ospos_items`
+    //                     ON (`ospos_sales_items`.`item_id` = `ospos_items`.`item_id`)
+    //                 INNER JOIN `especialidades`
+    //                     ON (`ospos_items`.`especialidad` = `especialidades`.`id`)
+    //                 INNER JOIN `ospos_sucursales`
+    //                     ON (`ospos_sucursales`.`id` = `ospos_sales_items`.`sucursal_id`) AND (`ospos_sucursales`.`practica_id` = `ospos_sales_items`.`practica_id`)
+    //                 WHERE
+    //                 `ospos_sales`.sucursal_id= $sucursales
+    //                 and sale_time BETWEEN '$finicio' AND concat('$ffinal', ' 23:59:59')
+    //                 and `ospos_sales`.practica_id= $practica_id
+    //                 GROUP BY `ospos_sales`.practica_id;"
+
+    // $total_sql = mysql_query($total_query);
     
     mysql_free_result($sql);
     mysql_close();
@@ -172,19 +219,12 @@ include("partes/header.php");
 
     $total_sql = mysql_query("CALL sp_reportes_servicios_generales_total($sucursales, '$finicio', '$ffinal', $practica_id)");
 
-    // if ($total_sql === false){
-    //     $safe_log_text = mysql_real_escape_string(mysql_error());
-    //     // mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
-    //     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('error calling to sp reportes servicios generales', 'error')");
-    //     die();
-    // }else {
-    //     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP sp_reportes_servicios_generales','success')");
-    // }
-
     if ($total_sql === false){
-        $db_error = mysql_error();
-        error_log("Second SP Failed. MySQL Error: " . $db_error);
+        $safe_log_text = mysql_real_escape_string(mysql_error());
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('error calling to sp reportes servicios generales', 'error')");
         die("A critical database error occurred: " . $db_error);
+    }else {
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP sp_reportes_servicios_generales','success')");
     }
 
     $summary_data = array();
