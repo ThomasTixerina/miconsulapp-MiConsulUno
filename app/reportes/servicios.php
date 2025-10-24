@@ -168,7 +168,10 @@ include("partes/header.php");
     
     mysql_close();
 
-    $total_sql = mysql_query("CALL sp_reportes_servicios_generales_total(198, '2025-10-23', '2025-10-23', 214)");
+    $con=mysql_connect($db_host, $db_user, $db_psw);
+    mysql_select_db($db_database);
+
+    $total_sql = mysql_query("CALL sp_reportes_servicios_generales_total($sucursales, '$finicio', '$ffinal', $practica_id)");
 
     // if ($total_sql === false){
     //     $safe_log_text = mysql_real_escape_string(mysql_error());
