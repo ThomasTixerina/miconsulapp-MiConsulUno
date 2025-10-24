@@ -52,6 +52,8 @@ if (empty($practica_id))
     <script src="sources/locale/locale_es.js" type="text/javascript" charset="utf-8"></script>
     <script src="../js/jquery.datePicker.js" type="text/javascript" charset="utf-8"></script>
 
+    <script> $(document).ready(function () { init(); })</script>
+
     <link href='../css/autocomplete.css' rel='stylesheet' type='text/css'>
     <link rel='stylesheet' type='text/css' href='../css/datePicker.css'>
     <link rel='stylesheet' type='text/css' href='codebase/dhtmlxscheduler_dhx_terrace.css'>
@@ -517,10 +519,6 @@ if (empty($practica_id))
         scheduler.endLightbox(false, html("my_form"));
         scheduler.deleteEvent(event_id);
     }
-
-    $(document).ready(){
-        init();
-    }
 </script>
 <?php
 
@@ -586,8 +584,9 @@ $datos[] = array('key' => "#cccc00", 'label' => "Amarillo");
 
                 <label for="s_condition">Paciente </label><input type="text" name="s_condition" value=""
                     id="s_condition" style="width: 250px;"><br>
-                <label for="pacienteselecionado">Paciente selecionado </label><label id="pacienteselecionado"
-                    name="pacienteselecionado"> </label><br>
+                <label for="pacienteselecionado">Paciente selecionado </label>
+                <input id="pacienteselecionado" name="pacienteselecionado"> </input>
+                <br>
                 <label for="description">Doctor </label><input type="text" name="s_doctor" value="" id="s_doctor"
                     style="width: 250px;"><br>
                 <label for="doctorselecionado">Doctor selecionado </label><label id="doctorselecionado"
