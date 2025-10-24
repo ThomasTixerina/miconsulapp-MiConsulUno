@@ -6,8 +6,17 @@
  * Time: 9:58 PM
  */
 //error_reporting(-1);
-include("../db.php");
+
 include("../codigos.php");
+
+# Not reusing connection from db.php because legacy mysql_* cannot hanlde store procedures correctly
+$db_host = getenv("MYSQL_HOST");
+$db_user = getenv("MYSQL_USER");
+$db_psw = getenv("MYSQL_PASSWORD");
+$db_database = getenv("MYSQL_DB");
+
+$con=mysql_connect($db_host, $db_user, $db_psw);
+mysql_select_db($db_database);
 
 $sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
@@ -156,8 +165,8 @@ include("partes/header.php");
     while ($row=mysql_fetch_row($sql)){
         $datos[] = $row;
     }
-    mysql_free_result($sql);
-    mysql_query('SELECT 1');
+    
+    mysql_close();
 
     $total_sql = mysql_query("CALL sp_reportes_servicios_generales_total(198, '2025-10-23', '2025-10-23', 214)");
 
@@ -180,6 +189,8 @@ include("partes/header.php");
     while ($summary_row = mysql_fetch_row($total_sql)){
         $summary_data[] = $summary_row;
     }
+
+    mysql_close();
 
     tabulador('Reporte del servicios','<a href="'.$_SERVER['PHP_SELF'].'" >Regresar</a>',$headers,$datos,$summary_data,$excel);
 }
