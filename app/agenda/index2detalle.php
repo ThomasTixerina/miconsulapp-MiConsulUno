@@ -519,6 +519,10 @@ if (empty($practica_id))
         scheduler.endLightbox(false, html("my_form"));
         scheduler.deleteEvent(event_id);
     }
+
+    function testupdate_label(){
+        $("#pacienteselecionado").text("Esto es un test");
+    }
 </script>
 <?php
 
