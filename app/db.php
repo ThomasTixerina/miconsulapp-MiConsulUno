@@ -3,18 +3,18 @@ session_start();
 date_default_timezone_set("America/Monterrey");
 
 $db_host = getenv("MYSQL_HOST");
-// $db_user = getenv("MYSQL_USER");
-// $db_psw = getenv("MYSQL_PASSWORD");
-// $db_database = getenv("MYSQL_DB");
+$db_user = getenv("MYSQL_USER");
+$db_psw = getenv("MYSQL_PASSWORD");
+$db_database = getenv("MYSQL_DB");
 
 // $con=mysql_connect($db_host, $db_user, $db_psw);
 // mysql_select_db($db_database);
 if ($_SERVER['HTTP_HOST']=="localhost" || $_SERVER['HTTP_HOST']=="192.168.0.100" || $_SERVER['HTTP_HOST']=="emmanuel"){
-    $con=mysql_connect($db_host, "miconsul_uno", "Alfonso01");
-    mysql_select_db("miconsul_uno");
+    $con=mysql_connect($db_host, $db_user, $db_psw);
+    mysql_select_db($db_database);
 }else{
-    $con=mysql_connect($db_host, "miconsul_uno", "Alfonso01");
-    mysql_select_db("miconsul_uno");
+    $con=mysql_connect($db_host, $db_user, $db_psw);
+    mysql_select_db($db_database);
 }
 
 
