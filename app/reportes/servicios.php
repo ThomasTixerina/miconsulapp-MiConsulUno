@@ -141,7 +141,7 @@ include("partes/header.php");
     $excel=$_POST['export_excel'];
     $paciente=$_POST['paciente'];
 
-    $sql = mysql_query("CALL sp_reportes_servicios_generales($sucursales, '$finicio', '$ffinal', $practica_id)");
+    $sql = mysql_query("CALL sp_reportes_servicios_generales($sucursales, '$finicio', '$ffinal', $practica_id);");
 
     // if ($sql === false){
     //     $safe_log_text = mysql_real_escape_string(mysql_error());
@@ -153,7 +153,7 @@ include("partes/header.php");
     // }
 
     $datos = array();
-    while ($row=mysql_fetch_row($sql)){
+    while ($row=mysql($sql)){
         $datos[] = $row;
     }
     mysql_free_result($sql);
