@@ -157,7 +157,7 @@ include("partes/header.php");
         $datos[] = $row;
     }
 
-    $total_sql = mysql_query("CALL sp_reportes_servicios_generales_total($sucursales, '$finicio', '$ffinal', 214)");
+    $total_sql = mysql_query("CALL sp_reportes_servicios_generales_total(198, '2025-10-23', '2025-10-23', 214)");
 
     // if ($total_sql === false){
     //     $safe_log_text = mysql_real_escape_string(mysql_error());
