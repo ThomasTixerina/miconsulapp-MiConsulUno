@@ -1,28 +1,25 @@
 <?php
-include("../db.php");
-// variables 
-$listsucursal=htmlspecialchars_decode($_REQUEST['listsucursal']);
-$pacientes=$_REQUEST['pacientes'];
-$doctores=$_REQUEST['doctores'];
-$sucursales=$_REQUEST['sucursales'];
-$finicio=$_REQUEST['finicio'];
-$ffinal=$_REQUEST['ffinal'];
+    include("../db.php");
+    // variables 
+    $listsucursal=htmlspecialchars_decode($_REQUEST['listsucursal']);
+    $pacientes=$_REQUEST['pacientes'];
+    $doctores=$_REQUEST['doctores'];
+    $sucursales=$_REQUEST['sucursales'];
+    $finicio=$_REQUEST['finicio'];
+    $ffinal=$_REQUEST['ffinal'];
 
-                        $cargos[1]="Administradores";
-                        $cargos[2]="Encargados";
-                        $cargos[3]="Recepcionistas";
-                        $cargos[4]="Doctores";
+    $cargos[1]="Administradores";
+    $cargos[2]="Encargados";
+    $cargos[3]="Recepcionistas";
+    $cargos[4]="Doctores";
 
+    $sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+    $row = mysql_fetch_assoc($sql);
+    $practica_id = $row["practica_id"];
 
-
-
-$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
-$row = mysql_fetch_assoc($sql);
-$practica_id = $row["practica_id"];
-
-$cargo = $row["cargo"];
-$id = $row["id"];
-if (empty($practica_id)) die();
+    $cargo = $row["cargo"];
+    $id = $row["id"];
+    if (empty($practica_id)) die();
 ?>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
@@ -33,12 +30,9 @@ if (empty($practica_id)) die();
 
     <script src='../js/jquery.1.9.1.min.js' type="text/javascript" charset="utf-8"></script>
     <script src='../js/jquery-migrate1.1.1.js' type="text/javascript" charset="utf-8"></script>
-
     <script type="text/javascript" src="../js/date.js"></script>
-<script src='../js/jquery.autocomplete.js' type="text/javascript" charset="utf-8"></script>
-    <link href='../css/autocomplete.css'  rel='stylesheet' type='text/css'>
-    
-    <script src='codebase/dhtmlxcommon.js' type="text/javascript" charset="utf-8"></script>
+    <script src='../js/jquery.autocomplete.js' type="text/javascript" charset="utf-8"></script>
+     <script src='codebase/dhtmlxcommon.js' type="text/javascript" charset="utf-8"></script>
     <script src='codebase/dhtmlxcombo.js' type="text/javascript" charset="utf-8"></script>
     <script src='codebase/ext/dhtmlxcombo_extra.js' type="text/javascript" charset="utf-8"></script>
     <script src='codebase/dhtmlxscheduler.js' type="text/javascript" charset="utf-8"></script>
@@ -51,15 +45,12 @@ if (empty($practica_id)) die();
     <script src='codebase/ext/dhtmlxscheduler_minical.js' type="text/javascript" charset="utf-8"></script>
     <script src='codebase/ext/dhtmlxscheduler_readonly.js' type="text/javascript" charset="utf-8"></script>
     <script src='codebase/ext/dhtmlxscheduler_collision.js' type="text/javascript" charset="utf-8"></script>
-    
     <script src="codebase/ext/dhtmlxscheduler_tooltip.js"></script>
     <script src="sources/locale/locale_es.js" type="text/javascript" charset="utf-8"></script>
     <script src="../js/jquery.datePicker.js" type="text/javascript" charset="utf-8"></script>
-
-
+    
+    <link href='../css/autocomplete.css'  rel='stylesheet' type='text/css'>
     <link rel='stylesheet' type='text/css' href='../css/datePicker.css'>
-
-
     <link rel='stylesheet' type='text/css' href='codebase/dhtmlxscheduler_dhx_terrace.css'>
     <link rel='stylesheet' type='text/css' href='codebase/dhtmlxcombo.css'>
     
@@ -405,7 +396,7 @@ scheduler.config.buttons_right = ["dhx_save_btn"];
     }
     var html = function(id) { return document.getElementById(id); }; //just a helper
 
-    scheduler.showLightbox = function(id) {
+scheduler.showLightbox = function(id) {
         var ev = scheduler.getEvent(id);
         scheduler.startLightbox(id, html("my_form"));
 
@@ -417,9 +408,9 @@ scheduler.config.buttons_right = ["dhx_save_btn"];
          html("s_condition").value = ev.section2_id || "";
          html("s_doctor").value = ev.section_id || "";
          html("finicio").value = ev.start_date.getFullYear()+'-'+(ev.start_date.getMonth()+1)+'-'+ev.start_date.getDate();
-      var partehora=((ev.start_date.getHours() < 10)?'0':'') +ev.start_date.getHours()+":"+ ((ev.start_date.getMinutes() < 10)?'0':'') +ev.start_date.getMinutes()  ;
+        var partehora=((ev.start_date.getHours() < 10)?'0':'') +ev.start_date.getHours()+":"+ ((ev.start_date.getMinutes() < 10)?'0':'') +ev.start_date.getMinutes()  ;
         $("#hora1 option[value='"+partehora+"']").attr('selected','selected');
-      partehora=((ev.end_date.getHours() < 10)?'0':'') +ev.end_date.getHours()+":"+ ((ev.end_date.getMinutes() < 10)?'0':'') +ev.end_date.getMinutes()  ;
+        partehora=((ev.end_date.getHours() < 10)?'0':'') +ev.end_date.getHours()+":"+ ((ev.end_date.getMinutes() < 10)?'0':'') +ev.end_date.getMinutes()  ;
         $("#hora2 option[value='"+partehora+"']").attr('selected','selected');
         $("#color option[value='"+ev.color+"']").attr('selected','selected');
 
@@ -576,8 +567,36 @@ $datos[]=array('key'=>"#cccc00",'label'=>"Amarillo");
                 ?>
                 <br>
 
-        <label for="s_condition">Paciente </label><input type="text" name="s_condition" value="" id="s_condition" style="width: 250px;"><br>
-        <label for="pacienteselecionado">Paciente selecionado </label><label id="pacienteselecionado" name="pacienteselecionado"> </label><br>
+        <!-- <label for="s_condition">Paciente </label><input type="text" name="s_condition" value="" id="s_condition" style="width: 250px;"><br> -->
+        <!-- <label for="pacienteselecionado">Paciente selecionado </label><label id="pacienteselecionado" name="pacienteselecionado"> </label><br> -->
+        <?php
+            if(isset($customer))
+            {
+                echo '<div style="width:100px">'.$this->lang->line("sales_customer").': </div><b>'.$customer. '</b>&nbsp;';
+                echo anchor("sales/remove_customer",'['.$this->lang->line('common_remove').' '.$this->lang->line('customers_customer').']<br />');
+            }
+            else
+            {
+                echo form_open("sales/select_customer",array('id'=>'select_customer_form')); ?>
+                <label id="customer_label" for="customer"><span style="width: 150px;"><?php echo $this->lang->line('sales_select_customer'); ?></span></label>
+                <?php echo form_input(array('name'=>'customer','id'=>'customer','size'=>'30','value'=>"Escribe el nombre del paciente"));?>
+                </form>
+                <div style="margin-top:5px;text-align:center;">
+                
+                <h3 style="margin: 5px 0 5px 0"><?php echo $this->lang->line('common_or'); ?></h3>
+                <?php echo anchor("customers/view/-1/width/450",
+                "<div class='btn btn-info' style='margin:0 auto;'><span>".$this->lang->line('sales_new_customer')."</span></div>",
+                array('class'=>'thickbox none','title'=>$this->lang->line('sales_new_customer')));
+                ?>
+                </div>
+                
+                
+                <div class="clearfix">&nbsp;</div>
+                <?php
+            }
+        ?>
+
+
         <label for="description">Doctor </label><input type="text" name="s_doctor" value="" id="s_doctor"  style="width: 250px;"><br>
         <label for="doctorselecionado">Doctor selecionado </label><label id="doctorselecionado" name="doctorselecionado"> </label><br>
         <label for="custom1">Proceso</label><textarea rows="2" cols="60" name="description" id="description"></textarea><br>
