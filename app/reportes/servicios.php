@@ -153,7 +153,7 @@ include("partes/header.php");
     // }
 
     $datos = array();
-    while ($row=mysql($sql)){
+    while ($row=mysql_fetch_row($sql)){
         $datos[] = $row;
     }
     mysql_free_result($sql);
