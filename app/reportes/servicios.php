@@ -175,7 +175,7 @@ include("partes/header.php");
         mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
         die("Error al recuperar datos de ospos_sales_items");
     }else {
-        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP servicios_g','success')");
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully retrieved data from ospos_sales_items','success')");
     }
 
     $datos = array();
@@ -205,10 +205,10 @@ include("partes/header.php");
 
     if ($total_sql === false){
         $safe_log_text = mysql_real_escape_string(mysql_error());
-        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('error calling to sp reportes servicios generales', 'error')");
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
         die("A critical database error occurred: " . $db_error);
     }else {
-        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP sp_reportes_servicios_generales','success')");
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully retrieved data from ospos_sales_items total','success')");
     }
 
     $summary_data = array();
