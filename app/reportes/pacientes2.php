@@ -29,6 +29,8 @@ if ($expendientes_result === false){
     $safe_log_text = mysql_real_escape_string(mysql_error());
     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
     die();
+} else {
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Retrieved data for autocomplete', 'info')");
 }
 
 $suggestions = array();
