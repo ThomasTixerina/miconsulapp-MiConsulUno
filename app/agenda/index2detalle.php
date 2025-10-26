@@ -429,18 +429,23 @@ if (empty($practica_id))
 
         $('#finicio').datePicker({ clickInput: true })
 
-        $("#s_condition").autocomplete(
-            "../reportes/database.php?detalle=pacientes",
-            {
-                minChars: 2,
-                max: 100,
-                cache: false,
-                selectFirst: false,
-                formatItem: function (row) {
-                    return row[1];
-                }
-            }
-        );
+        // $("#s_condition").autocomplete(
+        //     "../reportes/database.php?detalle=pacientes",
+        //     {
+        //         minChars: 2,
+        //         max: 100,
+        //         cache: false,
+        //         selectFirst: false,
+        //         formatItem: function (row) {
+        //             return row[1];
+        //         }
+        //     }
+        // );
+
+        $("#s_condition").autocomplete({
+            source: "../reportes/pacientes2.php"
+        });
+
         $("#s_doctor").autocomplete(
             "../reportes/database.php?detalle=losdoctores&sucursales=<?php echo $sucursales; ?>&doctores=<?php echo $doctores; ?>",
             {
@@ -586,8 +591,8 @@ $datos[] = array('key' => "#cccc00", 'label' => "Amarillo");
                 ?>
                 <br>
 
-                <label for="s_condition">Paciente </label><input type="text" name="s_condition" value=""
-                    id="s_condition" style="width: 250px;"><br>
+                <label for="s_condition">Paciente </label>
+                <input type="text" name="s_condition" value="" id="s_condition" style="width: 250px;"><br>
                 <label for="pacienteselecionado">Paciente selecionado </label>
                 <label id="pacienteselecionado" name="pacienteselecionado"> </label>
                 <br>
