@@ -56,6 +56,8 @@ if(isset($_REQUEST['finicio'])){
 
     $filtro.=($pacientes!='todos'?"and section2_id='$pacientes'":""); 
 
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('HERE', 'info')");
+
     if($doctores!='todos'){
        $filtro.=" and section_id='$doctores'"; 
         

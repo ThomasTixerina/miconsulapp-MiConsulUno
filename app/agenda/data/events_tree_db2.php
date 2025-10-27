@@ -29,6 +29,8 @@ $practica_id = $_SESSION["practica_id"];
 if (empty($practica_id)) {
     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('No practica ID from eventr_tree_db2.php','error')");
     die();
+}else{
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Practica found correctly for event_tree_db2.php','info')");
 }
 
 
@@ -107,7 +109,7 @@ if(isset($_REQUEST['finicio'])){
     $query="
     select event_id,start_date,end_date,event_name,section_id,section2_id,color
     from events_tt
-    WHERE events_tt.practica_id='$practica_id' $filtro";
+    WHERE events_tt.practica_id='$practica_id' ";
 	
 	//echo $query; exit;
 
