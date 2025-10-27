@@ -109,7 +109,7 @@ if(isset($_REQUEST['finicio'])){
     $query="
     select event_id,start_date,end_date,event_name,section_id,section2_id,color
     from events_tt
-    WHERE events_tt.practica_id='$practica_id' $filtro";
+    WHERE events_tt.practica_id='$practica_id' ";
 	
 	//echo $query; exit;
 
