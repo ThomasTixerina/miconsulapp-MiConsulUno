@@ -1,13 +1,20 @@
 <?php
 session_start();
+date_default_timezone_set("America/Monterrey");
 
+$db_host = getenv("MYSQL_HOST");
+$db_user = getenv("MYSQL_USER");
+$db_psw = getenv("MYSQL_PASSWORD");
+$db_database = getenv("MYSQL_DB");
 
+// $con=mysql_connect($db_host, $db_user, $db_psw);
+// mysql_select_db($db_database);
 if ($_SERVER['HTTP_HOST']=="localhost" || $_SERVER['HTTP_HOST']=="192.168.0.100" || $_SERVER['HTTP_HOST']=="emmanuel"){
-    $con=mysql_connect("localhost", "miconsul_uno", "Alfonso01");
-    mysql_select_db("miconsul_uno");
+    $con=mysql_connect($db_host, $db_user, $db_psw);
+    mysql_select_db($db_database);
 }else{
-    $con=mysql_connect("localhost", "miconsul_uno", "Alfonso01");
-    mysql_select_db("miconsul_uno");
+    $con=mysql_connect($db_host, $db_user, $db_psw);
+    mysql_select_db($db_database);
 }
 
 
@@ -81,6 +88,8 @@ if (!function_exists('getAllFieldInArray')) {
     	$arrayFields = array();
     	$i=0;
     	$query = "SELECT ".$field." from ".$table." WHERE ".$condition;
+        $log_query = "INSERT INTO logging(log_text, error_type) VALUES('Reading into table " . $table . "', 'info')";
+        mysql_query($log_query); 
     	$result = mysql_query($query);
     	while($row = mysql_fetch_assoc($result)){
     		$arrayFields[$i] = $row[$field];

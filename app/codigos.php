@@ -7,7 +7,14 @@ Para el proyecto 2013-12
 date_default_timezone_set('America/Monterrey');
 ?>
 <?php
-function multilike($vcTgFGGPUJeIhEJjjFg,$mMVUfVWnEtwKAMWWwqmc){ $xRbFjPKZsOFYohdmpTuw = ''; foreach (array_filter(explode(' ', $mMVUfVWnEtwKAMWWwqmc), 'strlen') as $pDqiszoVINoueSlxXFDZ) { $FoiiWMUjRaiQOsyvsYcG[] = "$vcTgFGGPUJeIhEJjjFg LIKE '%" . mysql_real_escape_string( $pDqiszoVINoueSlxXFDZ) . "%'"; } $xRbFjPKZsOFYohdmpTuw .= !empty($FoiiWMUjRaiQOsyvsYcG) ? '('.implode(' AND ', $FoiiWMUjRaiQOsyvsYcG).')' : ''; return $xRbFjPKZsOFYohdmpTuw; }
+function multilike($vcTgFGGPUJeIhEJjjFg,$mMVUfVWnEtwKAMWWwqmc){ 
+    $xRbFjPKZsOFYohdmpTuw = '';
+    foreach (array_filter(explode(' ', $mMVUfVWnEtwKAMWWwqmc), 'strlen') as $pDqiszoVINoueSlxXFDZ) { 
+            $FoiiWMUjRaiQOsyvsYcG[] = "$vcTgFGGPUJeIhEJjjFg LIKE '%" . mysql_real_escape_string( $pDqiszoVINoueSlxXFDZ) . "%'"; 
+        } 
+    $xRbFjPKZsOFYohdmpTuw .= !empty($FoiiWMUjRaiQOsyvsYcG) ? '('.implode(' AND ', $FoiiWMUjRaiQOsyvsYcG).')' : '';
+    return $xRbFjPKZsOFYohdmpTuw; 
+    }
 
 
 
@@ -628,11 +635,11 @@ function get_simple_date_ranges()
     return array(
         $today. '/' . $today 								=> "Hoy",
         $yesterday. '/' . $yesterday						=> "Ayer",
-        $six_days_ago. '/' . $today 						=> "Últimos 7 dias",
+        $six_days_ago. '/' . $today 						=> "ï¿½ltimos 7 dias",
         $start_of_this_month . '/' . $end_of_this_month		=> "Este Mes",
         $start_of_last_month . '/' . $end_of_last_month		=> "Mes Pasado",
-        $start_of_this_year . '/' . $end_of_this_year	 	=> "Este Año",
-        $start_of_last_year . '/' . $end_of_last_year		=> "Año Pasado",
+        $start_of_this_year . '/' . $end_of_this_year	 	=> "Este Aï¿½o",
+        $start_of_last_year . '/' . $end_of_last_year		=> "Aï¿½o Pasado",
         $start_of_time . '/' . 	$today						=> "Todos los tiempo",
     );
 }
@@ -742,10 +749,10 @@ if ( ! function_exists('check_date'))
 function check_date($str){
     trim($str);
     $trozos = explode ("-", $str);
-    $año=$trozos[0];
+    $aï¿½o=$trozos[0];
     $mes=$trozos[1];
     $dia=$trozos[2];
-    if(checkdate ($mes,$dia,$año)){
+    if(checkdate ($mes,$dia,$aï¿½o)){
         return true;
     }
     else{

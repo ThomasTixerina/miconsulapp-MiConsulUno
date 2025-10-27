@@ -29,7 +29,10 @@ $sql = mysql_query("SELECT * FROM users WHERE practica_ID='$practica_id' AND id 
 $personal_ids = implode(",",$drsarray);
 
 
-if (empty($practica_id)) die();
+if (empty($practica_id)) {
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('No practica ID from eventr_tree_db.php','error')");
+    die();
+}
 
 function addPracticaID($action){
     global $practica_id;

@@ -343,7 +343,7 @@ else
 				<?php echo $this->lang->line('sales_payment').':   ';?>
 			</td>
 			<td>
-				<?php echo form_dropdown( 'payment_type', $payment_options, array(), 'id="payment_types"' ); ?>
+				<?php echo form_dropdown( 'payment_type', $payment_options, array(), 'id="payment_types"' );?>
 			</td>
 			</tr>
 			<tr>
