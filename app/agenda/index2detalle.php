@@ -429,18 +429,18 @@ if (empty($practica_id))
 
         $('#finicio').datePicker({ clickInput: true })
 
-        $("#s_condition").autocomplete(
-            "../reportes/database.php?detalle=pacientes",
-            {
-                minChars: 2,
-                max: 100,
-                cache: false,
-                selectFirst: false,
-                formatItem: function (row) {
-                    return row[1];
-                }
-            }
-        );
+        // $("#s_condition").autocomplete(
+        //     "../reportes/database.php?detalle=pacientes",
+        //     {
+        //         minChars: 2,
+        //         max: 100,
+        //         cache: false,
+        //         selectFirst: false,
+        //         formatItem: function (row) {
+        //             return row[1];
+        //         }
+        //     }
+        // );
 
         // function(){
         //     $("#s_condition").autocomplete({
