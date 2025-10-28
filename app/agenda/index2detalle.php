@@ -442,11 +442,9 @@ if (empty($practica_id))
         //     }
         // );
 
-        // function(){
-        //     $("#s_condition").autocomplete({
-        //         source: "../reportes/pacientes2.php"
-        //     });
-        // }
+        function(){
+            $("#s_condition").autocomplete("../reportes/pacientes2.php");
+        }
 
         $("#s_doctor").autocomplete(
             "../reportes/database.php?detalle=losdoctores&sucursales=<?php echo $sucursales; ?>&doctores=<?php echo $doctores; ?>",
