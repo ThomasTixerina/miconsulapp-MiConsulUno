@@ -37,10 +37,10 @@ include("partes/header.php");
 
 
 ?>
-<!-- <form name="filtro" id="filtro" action="detalle.php" method="post">
+<form name="filtro" id="filtro" action="detalle.php" method="post">
     <input type="hidden" name="busqueda" id="busqueda" value="1">
 <div id="content_area_wrapper">
-<div id="content_area"> -->
+<div id="content_area">
 <div id="page_title" style="margin-bottom:8px;">Reporte de Detalle</div>
 <label for="report_date_range_label" class="required">Rango de Fecha</label>
     <?php
