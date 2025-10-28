@@ -442,9 +442,33 @@ if (empty($practica_id))
         //     }
         // );
 
-        function(){
-            $("#s_condition").autocomplete("../reportes/pacientes2.php");
-        }
+        
+        $("#s_condition").autocomplete(
+            source: function(request, response){
+                $paciente_input = $("#s_condition").val();
+                $parts = $paciente_input.split(" ", 3); // max 3 because of name - father_lastname - mother_lastname
+                $.ajax({
+                url: "../reportes/pacientes2.php",
+                method: "POST",
+                dataType: "json",
+                data: {
+                    name: $parts[0] || "",
+                    father_lastname: $parts[1] || "",
+                    mother_lastname: $parts[2] || ""
+                },
+                success: function(data) {
+                    response(data);
+                },
+                error: function(){
+                    reponse([]);
+                }
+                })
+            }
+            
+            formatItem: function (row) {
+                        return row[1];
+            }
+        );
 
         $("#s_doctor").autocomplete(
             "../reportes/database.php?detalle=losdoctores&sucursales=<?php echo $sucursales; ?>&doctores=<?php echo $doctores; ?>",

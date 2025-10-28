@@ -25,12 +25,12 @@ $query = "SELECT * FROM ospos_people
 $expendientes_result = mysql_query($query);
 
 if ($expendientes_result === false){
-    echo_json("error","Error llamando al SP copy_cat_tipo_usuarios | DB Error: " . mysql_error());
+    echo_json("error","Error llamando a pacientes2.php | DB Error: " . mysql_error());
     $safe_log_text = mysql_real_escape_string(mysql_error());
     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
     die();
 } else {
-    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Retrieved data for autocomplete', 'info')");
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Retrieved data for autocomplete pacientes2.php', 'info')");
 }
 
 $suggestions = array();
