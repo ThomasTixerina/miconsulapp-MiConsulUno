@@ -429,24 +429,24 @@ if (empty($practica_id))
 
         $('#finicio').datePicker({ clickInput: true })
 
-        // $("#s_condition").autocomplete(
-        //     "../reportes/database.php?detalle=pacientes",
-        //     {
-        //         minChars: 2,
-        //         max: 100,
-        //         cache: false,
-        //         selectFirst: false,
-        //         formatItem: function (row) {
-        //             return row[1];
-        //         }
-        //     }
-        // );
+        $("#s_condition").autocomplete(
+            "../reportes/database.php?detalle=pacientes",
+            {
+                minChars: 2,
+                max: 100,
+                cache: false,
+                selectFirst: false,
+                formatItem: function (row) {
+                    return row[1];
+                }
+            }
+        );
 
-        function(){
-            $("#s_condition").autocomplete({
-                source: "../reportes/pacientes2.php"
-            });
-        }
+        // function(){
+        //     $("#s_condition").autocomplete({
+        //         source: "../reportes/pacientes2.php"
+        //     });
+        // }
 
         $("#s_doctor").autocomplete(
             "../reportes/database.php?detalle=losdoctores&sucursales=<?php echo $sucursales; ?>&doctores=<?php echo $doctores; ?>",
