@@ -4,6 +4,11 @@ def projectChanged = false;
 
 pipeline{
     agent { label 'miconsul-builder'}
+
+    options {
+        buildDiscarder(logRotator(numToKeepStr: '10', daysToKeepStr: '30')) 
+    }
+
     environment{
         SERVER_HOST = '192.168.1.197'
         DOCKER_REGISTRY = '192.168.1.197:5000'

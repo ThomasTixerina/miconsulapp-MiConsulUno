@@ -1,13 +1,8 @@
 import mysql.connector
 
-def get_tables():
-    config = {
-        'user':'',
-        'password':'',
-        'host':'',
-        'database':'miconsul_uno',
-        'port':3306
-    }
+def get_tables(config: dict):
+
+    tables = []
 
     try:
         conn = mysql.connector.connect(**config)
@@ -19,6 +14,7 @@ def get_tables():
 
         for (table_name,) in cursor:
             print(f'- {table_name}')
+            tables.append(table_name)
 
     except mysql.connector.Error as err:
         print(err)
@@ -30,3 +26,5 @@ def get_tables():
         if 'conn' in locals() and conn.is_connected():
             conn.close()
             print("\nConnection closed.")
+        
+        return tables
