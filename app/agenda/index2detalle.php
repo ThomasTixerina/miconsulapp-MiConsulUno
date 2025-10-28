@@ -521,11 +521,11 @@ if (empty($practica_id))
         scheduler.deleteEvent(event_id);
     }
 
-    // function(){
-    //     $("#s_condition").autocomplete({
-    //         source: "../reportes/pacientes2.php"
-    //     });
-    // }
+    function(){
+        $("#s_condition").autocomplete({
+            source: "../reportes/pacientes2.php"
+        });
+    }
 </script>
 <?php
 
