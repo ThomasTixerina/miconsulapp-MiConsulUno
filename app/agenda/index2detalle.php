@@ -441,8 +441,8 @@ if (empty($practica_id))
         // );
 
         
-        $("#s_condition").autocomplete({
-            source: function(request, response){
+        $("#s_condition").autocomplete(
+            function(request, response){
                 var paciente_input = request.term;
                 var parts = paciente_input.split(" ", 3); // max 3 because of name - father_lastname - mother_lastname
                 $.ajax({
@@ -462,11 +462,12 @@ if (empty($practica_id))
                 }
                 })
             },
-            
-            formatItem: function (row) {
-                return row[0];
+            {
+                formatItem: function (row) {
+                    return row[0];
+                }
             }
-        });
+        );
 
         $("#s_doctor").autocomplete(
             "../reportes/database.php?detalle=losdoctores&sucursales=<?php echo $sucursales; ?>&doctores=<?php echo $doctores; ?>",
