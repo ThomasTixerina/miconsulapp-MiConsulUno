@@ -53,7 +53,7 @@ if (empty($practica_id))
     <script src="../js/jquery.datepicker.js" type="text/javascript" charset="utf-8"></script>
 
     <link href='../css/autocomplete.css' rel='stylesheet' type='text/css'>
-    <link rel='stylesheet' type='text/css' href='../css/datePicker.css'>
+    <link rel='stylesheet' type='text/css' href='../css/datepicker.css'>
     <link rel='stylesheet' type='text/css' href='codebase/dhtmlxscheduler_dhx_terrace.css'>
     <link rel='stylesheet' type='text/css' href='codebase/dhtmlxcombo.css'>
 
