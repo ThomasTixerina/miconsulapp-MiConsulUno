@@ -443,14 +443,14 @@ if (empty($practica_id))
         
         $("#s_condition").autocomplete({
             source: function(request, response){
-                let paciente_input = request.term;
-                let parts = $paciente_input.split(" ", 3); // max 3 because of name - father_lastname - mother_lastname
+                var paciente_input = request.term;
+                var parts = paciente_input.split(" ", 3); // max 3 because of name - father_lastname - mother_lastname
                 $.ajax({
                 url: "../reportes/pacientes2.php",
                 method: "POST",
                 dataType: "json",
                 data: {
-                    name: $parts[0] || "",
+                    name: parts[0] || "",
                     father_lastname: "",
                     mother_lastname: ""
                 },
