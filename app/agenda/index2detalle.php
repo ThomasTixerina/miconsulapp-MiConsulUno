@@ -479,7 +479,7 @@ if (empty($practica_id))
                     return row[1];
                 }
             }
-        )
+        );
 
         $("#s_doctor").autocomplete(
             "../reportes/database.php?detalle=losdoctores&sucursales=<?php echo $sucursales; ?>&doctores=<?php echo $doctores; ?>",
