@@ -451,8 +451,8 @@ if (empty($practica_id))
                 dataType: "json",
                 data: {
                     name: $parts[0] || "",
-                    father_lastname: $parts[1] || "",
-                    mother_lastname: $parts[2] || ""
+                    father_lastname: "",
+                    mother_lastname: ""
                 },
                 success: function(data) {
                     response(data);
