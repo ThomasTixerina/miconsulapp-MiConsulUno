@@ -464,7 +464,7 @@ if (empty($practica_id))
             },
             
             formatItem: function (row) {
-                return row[1];
+                return row[0];
             }
         });
 
