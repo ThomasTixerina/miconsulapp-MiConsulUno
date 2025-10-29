@@ -52,8 +52,6 @@ if (empty($practica_id))
     <script src="sources/locale/locale_es.js" type="text/javascript" charset="utf-8"></script>
     <script src="../js/jquery.datePicker.js" type="text/javascript" charset="utf-8"></script>
 
-    <script> $(document).ready(function () { init(); })</script>
-
     <link href='../css/autocomplete.css' rel='stylesheet' type='text/css'>
     <link rel='stylesheet' type='text/css' href='../css/datePicker.css'>
     <link rel='stylesheet' type='text/css' href='codebase/dhtmlxscheduler_dhx_terrace.css'>
