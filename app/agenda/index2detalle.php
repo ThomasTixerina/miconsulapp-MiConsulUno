@@ -458,7 +458,7 @@ if (empty($practica_id))
                     response(data);
                 },
                 error: function(){
-                    reponse([]);
+                    response([]);
                 }
                 })
             },
