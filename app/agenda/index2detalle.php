@@ -481,18 +481,18 @@ if (empty($practica_id))
         //     }
         // )
 
-        $("#s_doctor").autocomplete(
-            "../reportes/database.php?detalle=losdoctores&sucursales=<?php echo $sucursales; ?>&doctores=<?php echo $doctores; ?>",
-            {
-                minChars: 2,
-                max: 100,
-                selectFirst: false,
-                delay: 10,
-                formatItem: function (row) {
-                    return row[1];
-                }
-            }
-        );
+        // $("#s_doctor").autocomplete(
+        //     "../reportes/database.php?detalle=losdoctores&sucursales=<?php echo $sucursales; ?>&doctores=<?php echo $doctores; ?>",
+        //     {
+        //         minChars: 2,
+        //         max: 100,
+        //         selectFirst: false,
+        //         delay: 10,
+        //         formatItem: function (row) {
+        //             return row[1];
+        //         }
+        //     }
+        // );
         if ($("#s_condition").val().length < 1) {
             $("#pacienteselecionado").text("No paciente seleccionado");
         } else {
