@@ -441,7 +441,7 @@ if (empty($practica_id))
         // );
 
         
-        $("#s_condition").autocomplete(
+        $("#s_condition").autocomplete({
             source: function(request, response){
                 $paciente_input = $("#s_condition").val();
                 $parts = $paciente_input.split(" ", 3); // max 3 because of name - father_lastname - mother_lastname
@@ -466,7 +466,7 @@ if (empty($practica_id))
             formatItem: function (row) {
                         return row[1];
             }
-        );
+        });
 
         $("#s_doctor").autocomplete(
             "../reportes/database.php?detalle=losdoctores&sucursales=<?php echo $sucursales; ?>&doctores=<?php echo $doctores; ?>",
