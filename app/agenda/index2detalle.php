@@ -428,7 +428,7 @@ if (empty($practica_id))
         $('#finicio').datePicker({ clickInput: true })
 
         // $("#s_condition").autocomplete(
-        //     "../reportes/database.php?detalle=pacientes",
+        //     c,
         //     {
         //         minChars: 2,
         //         max: 100,
@@ -469,7 +469,7 @@ if (empty($practica_id))
         //     }
         // );
         $("#s_condition").autocomplete(
-            "../reportes/pacientes2.php",
+            "../reportes/database.php?detalle=pacientes",
             {
                 minChars: 2,
                 max: 100,
