@@ -443,8 +443,8 @@ if (empty($practica_id))
         
         $("#s_condition").autocomplete({
             source: function(request, response){
-                $paciente_input = request.term;
-                $parts = $paciente_input.split(" ", 3); // max 3 because of name - father_lastname - mother_lastname
+                let paciente_input = request.term;
+                let parts = $paciente_input.split(" ", 3); // max 3 because of name - father_lastname - mother_lastname
                 $.ajax({
                 url: "../reportes/pacientes2.php",
                 method: "POST",
@@ -464,7 +464,7 @@ if (empty($practica_id))
             },
             
             formatItem: function (row) {
-                        return row[1];
+                return row[1];
             }
         });
 
