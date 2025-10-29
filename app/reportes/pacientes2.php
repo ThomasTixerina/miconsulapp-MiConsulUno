@@ -1,6 +1,7 @@
 <?php
 
 include ("../db.php");
+mysql_query("INSERT INTO logging(log_text, error_type) VALUES('IN pacientes2.php','info')");
 
 $name = $_POST["name"];
 $father_lastname = $_POST["father_lastname"];
