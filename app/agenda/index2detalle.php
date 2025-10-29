@@ -427,18 +427,18 @@ if (empty($practica_id))
 
         $('#finicio').datePicker({ clickInput: true })
 
-        // $("#s_condition").autocomplete(
-        //     c,
-        //     {
-        //         minChars: 2,
-        //         max: 100,
-        //         cache: false,
-        //         selectFirst: false,
-        //         formatItem: function (row) {
-        //             return row[1];
-        //         }
-        //     }
-        // );
+        $("#s_condition").autocomplete(
+            "../reportes/database.php?detalle=pacientes",
+            {
+                minChars: 2,
+                max: 100,
+                cache: false,
+                selectFirst: false,
+                formatItem: function (row) {
+                    return row[1];
+                }
+            }
+        );
 
         
         // $("#s_condition").autocomplete(
@@ -468,18 +468,18 @@ if (empty($practica_id))
         //         }
         //     }
         // );
-        $("#s_condition").autocomplete(
-            "../reportes/database.php?detalle=pacientes",
-            {
-                minChars: 2,
-                max: 100,
-                selectFirst: false,
-                delay: 10,
-                formatItem: function (row) {
-                    return row[1];
-                }
-            }
-        );
+        // $("#s_condition").autocomplete(
+        //     "../reportes/pacientes2.php",
+        //     {
+        //         minChars: 2,
+        //         max: 100,
+        //         selectFirst: false,
+        //         delay: 10,
+        //         formatItem: function (row) {
+        //             return row[1];
+        //         }
+        //     }
+        // )
 
         $("#s_doctor").autocomplete(
             "../reportes/database.php?detalle=losdoctores&sucursales=<?php echo $sucursales; ?>&doctores=<?php echo $doctores; ?>",
