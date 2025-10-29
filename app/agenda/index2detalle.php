@@ -440,48 +440,19 @@ if (empty($practica_id))
             }
         );
 
-        
-        // $("#s_condition").autocomplete(
-        //     function(request, response){
-        //         var paciente_input = request.term;
-        //         var parts = paciente_input.split(" ", 3); // max 3 because of name - father_lastname - mother_lastname
-        //         $.ajax({
-        //         url: "../reportes/pacientes2.php",
-        //         method: "POST",
-        //         dataType: "json",
-        //         data: {
-        //             name: parts[0] || "",
-        //             father_lastname: "",
-        //             mother_lastname: ""
-        //         },
-        //         success: function(data) {
-        //             response(data);
-        //         },
-        //         error: function(){
-        //             response([]);
-        //         }
-        //         })
-        //     },
-        //     {
-        //         formatItem: function (row) {
-        //             return row[0];
-        //         }
-        //     }
-        // );
-        // $("#s_condition").autocomplete(
-        //     "../reportes/pacientes2.php",
-        //     {
-        //         minChars: 2,
-        //         max: 100,
-        //         selectFirst: false,
-        //         delay: 10,
-        //         formatItem: function (row) {
-        //             return row[1];
-        //         }
-        //     }
-        // )
+        $("#s_doctor").autocomplete(
+            "../reportes/database.php?detalle=losdoctores&sucursales=<?php echo $sucursales; ?>&doctores=<?php echo $doctores; ?>",
+            {
+                minChars: 2,
+                max: 100,
+                selectFirst: false,
+                delay: 10,
+                formatItem: function (row) {
+                    return row[1];
+                }
+            }
+        );
 
-        
         if ($("#s_condition").val().length < 1) {
             $("#pacienteselecionado").text("No paciente seleccionado");
         } else {
