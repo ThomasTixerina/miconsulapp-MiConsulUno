@@ -7,6 +7,7 @@ $father_lastname = $_POST["father_lastname"];
 $mother_lastname = $_POST["mother_lastname"];
 
 $practica_id = $_SESSION["practica_id"];
+mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Practica found correctly for pacientes2.php','info')");
 
 $query = "SELECT * FROM ospos_people
         INNER JOIN `ospos_expedientes`
