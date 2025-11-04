@@ -1392,7 +1392,7 @@ case 'complete': {
             // proceso de comisiones de los doctores
             {
                 $sql = mysql_query("SELECT  comision,materiales,tipo,porcentaje,comision_tipo FROM ospos_doctores
-                WHERE eliminado=0 OR eliminado IS NULL and area_servicio IN (1,2) AND practica_id='$practica_id' AND id_doctor='$dr_id'
+                WHERE (eliminado=0 OR eliminado IS NULL) and area_servicio IN (1,2) AND practica_id='$practica_id' AND id_doctor='$dr_id'
                 AND FIND_IN_SET('".$servicio['item_id']."',array_area_serv)");
                 $registro=mysql_num_rows($sql);
 
@@ -1412,7 +1412,7 @@ case 'complete': {
 
                     if($comision_tipo==1){
                         $sql = mysql_query("SELECT  comision,materiales,tipo,porcentaje,comision_tipo FROM ospos_doctores
-                        WHERE eliminado=0 OR eliminado IS NULL and area_servicio IN (1,2) AND practica_id='$practica_id' AND id_doctor='$dr_id'
+                        WHERE (eliminado=0 OR eliminado IS NULL) and area_servicio IN (1,2) AND practica_id='$practica_id' AND id_doctor='$dr_id'
                         and comision_tipo=2
                         AND FIND_IN_SET('".$servicio['item_id']."',array_area_serv)");
                         $registro=mysql_num_rows($sql);
@@ -1436,7 +1436,7 @@ case 'complete': {
                     // eliminado =0 por null sp
                     //
                     $sql = mysql_query("SELECT  comision,materiales,tipo,porcentaje,comision_tipo FROM ospos_doctores
-                            WHERE eliminado=0 OR eliminado IS NULL and area_servicio IN (1,2) AND practica_id='$practica_id' AND id_doctor='$dr_id'
+                            WHERE (eliminado=0 OR eliminado IS NULL) and area_servicio IN (1,2) AND practica_id='$practica_id' AND id_doctor='$dr_id'
                             AND FIND_IN_SET('".$itemespecialidad."',array_area_serv)");
                     $registro=mysql_num_rows($sql);
                     if($registro>0){
@@ -1451,7 +1451,7 @@ case 'complete': {
 
                         if($comision_tipo==1){
                             $sql = mysql_query("SELECT  comision,materiales,tipo,porcentaje,comision_tipo FROM ospos_doctores
-                            WHERE eliminado=0 OR eliminado IS NULL and area_servicio IN (1,2) AND practica_id='$practica_id' AND id_doctor='$dr_id'
+                            WHERE (eliminado=0 OR eliminado IS NULL) and area_servicio IN (1,2) AND practica_id='$practica_id' AND id_doctor='$dr_id'
                             and comision_tipo=2
                             AND FIND_IN_SET('".$itemespecialidad."',array_area_serv)");
                             $registro=mysql_num_rows($sql);
