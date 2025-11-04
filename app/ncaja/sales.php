@@ -563,6 +563,27 @@ function clear_all()
 
 function save($items,$customer_id,$employee_id,$dr_id,$sucursal_id,$referido_id,$practica_id,$comment,$payments,$comisiones,$listado_servicio,$sale_id=false,$suspended_sale_id='')
 {
+
+
+    $trace = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS);
+
+    // Build readable stack string
+    $stack = "";
+    foreach ($trace as $frame) {
+        $file = isset($frame['file']) ? $frame['file'] : '[internal]';
+        $line = isset($frame['line']) ? $frame['line'] : '?';
+        $func = isset($frame['function']) ? $frame['function'] : '[unknown]';
+        $stack .= "at {$func}() in {$file}:{$line}\n";
+    }
+
+    // Optional tag
+    if ($tag === null) {
+        $tag = 'stacktrace';
+    }
+
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$stack', 'info')");
+
+
     if(count($items)==0)
         return -1;
 
