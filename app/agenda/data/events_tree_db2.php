@@ -28,7 +28,7 @@ $row = mysql_fetch_assoc($sql);
 $practica_id = $_SESSION["practica_id"];
 if (empty($practica_id)) {
     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('No practica ID from eventr_tree_db2.php','error')");
-    die();
+    // die();
 }else{
     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Practica found correctly for event_tree_db2.php','info')");
 }
