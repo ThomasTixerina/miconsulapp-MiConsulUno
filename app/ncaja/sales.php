@@ -1395,7 +1395,11 @@ case 'complete': {
                 WHERE eliminado=0 OR eliminado IS NULL and area_servicio IN (1,2) AND practica_id='$practica_id' AND id_doctor='$dr_id'
                 AND FIND_IN_SET('".$servicio['item_id']."',array_area_serv)");
                 $registro=mysql_num_rows($sql);
+
+
                 if($registro>0){
+
+                    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Read from ospos_doctores comision = ".$row["comision"]."', 'success')");
 
                     // codigo bajo
                     $row = mysql_fetch_assoc($sql);
