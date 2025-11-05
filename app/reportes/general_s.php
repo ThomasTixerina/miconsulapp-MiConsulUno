@@ -179,24 +179,39 @@ FROM `ospos_sales`
     {
     $sql = mysql_query("
 SELECT
-`ospos_sales`.`sale_id`  AS id
-, DATE_FORMAT(`ospos_sales`.`sale_time`, '%d-%m-%Y') AS fecha
-, SUM(`ospos_sales_items`.`quantity_purchased`) AS cantidad
-, CONCAT(`users`.`nombre`,' ', `users`.`apellidop`,' ', `users`.`apellidom`) AS cobro
-, CONCAT( `ospos_expedientes`.`nombre`,' ', `ospos_expedientes`.`apellidop`,' ', `ospos_expedientes`.`apellidom`) AS paciente
-, CONCAT( `ospos_people`.`first_name` ,' ', `ospos_people`.`last_name` ,' ' ,`ospos_people`.`last_name2`)   AS doctor
-, `ospos_sales`.`payment_type` AS pagos
-, (SUM(`ospos_sales_items`.`item_cost_price`) + SUM(`ospos_sales_items`.`iva`)  ) AS total
-, `ospos_sales`.`comment`
-FROM  `ospos_sales`
-INNER JOIN `ospos_people` ON (`ospos_people`.`person_id` = `ospos_sales`.`dr_id`) AND (`ospos_people`.`practica_id` = `ospos_sales`.`practica_id`)
-INNER JOIN `users` ON (`users`.`id` = `ospos_sales`.`employee_id`) AND (`users`.`practica_id` = `ospos_sales`.`practica_id`)
-INNER JOIN `ospos_expedientes` ON (`ospos_expedientes`.`id` = `ospos_sales`.`customer_id`) AND (`ospos_expedientes`.`practica_id` = `ospos_sales`.`practica_id`)
-INNER JOIN `ospos_sales_items` ON (`ospos_sales_items`.`sale_id` = `ospos_sales`.`sale_id`) AND (`ospos_sales_items`.`practica_id` = `ospos_sales`.`practica_id`)
-WHERE     sale_time BETWEEN  '{$finicio}' AND '{$ffinal} 23:59:59'
-and  `ospos_sales`.practica_id='$practica_id'
-and ospos_sales.status=1 and  `ospos_sales`.sucursal_id= '".$value['sucursal_id']."'
-GROUP BY `ospos_sales`.`sale_id`;");
+    `ospos_sales`.`sale_id` AS id
+    , DATE_FORMAT(`ospos_sales`.`sale_time`, '%d-%m-%Y') AS fecha
+    , SUM(`ospos_sales_items`.`quantity_purchased`) AS cantidad
+    , CONCAT(`users`.`nombre`,' ', `users`.`apellidop`,' ', `users`.`apellidom`) AS cobro
+    , CONCAT( `ospos_expedientes`.`nombre`,' ', `ospos_expedientes`.`apellidop`,' ', `ospos_expedientes`.`apellidom`) AS paciente
+    , CONCAT( `ospos_people`.`first_name` ,' ', `ospos_people`.`last_name` ,' ' ,`ospos_people`.`last_name2`) AS doctor
+    , `ospos_sales`.`payment_type` AS pagos
+    , (SUM(`ospos_sales_items`.`item_cost_price`) + SUM(`ospos_sales_items`.`iva`)) AS total
+    , `ospos_sales`.`comment`
+FROM
+    `ospos_sales`
+    INNER JOIN `ospos_people` ON (`ospos_people`.`person_id` = `ospos_sales`.`dr_id`) AND (`ospos_people`.`practica_id` = `ospos_sales`.`practica_id`)
+    INNER JOIN `users` ON (`users`.`id` = `ospos_sales`.`employee_id`) AND (`users`.`practica_id` = `ospos_sales`.`practica_id`)
+    INNER JOIN `ospos_expedientes` ON (`ospos_expedientes`.`id` = `ospos_sales`.`customer_id`) AND (`ospos_expedientes`.`practica_id` = `ospos_sales`.`practica_id`)
+    INNER JOIN `ospos_sales_items` ON (`ospos_sales_items`.`sale_id` = `ospos_sales`.`sale_id`) AND (`ospos_sales_items`.`practica_id` = `ospos_sales`.`practica_id`)
+WHERE 1=1
+    AND `ospos_sales`.`sale_time` BETWEEN '{$finicio}' AND '{$ffinal} 23:59:59'
+    AND `ospos_sales`.practica_id = '{$practica_id}'
+    AND ospos_sales.status = 1
+    AND `ospos_sales`.sucursal_id = '".$value['sucursal_id']."'
+GROUP BY
+    `ospos_sales`.`sale_id`,
+    `ospos_sales`.`sale_time`, -- Para DATE_FORMAT
+    `ospos_sales`.`payment_type`,
+    `ospos_sales`.`comment`,
+    -- Columnas de users (cobro)
+    `users`.`nombre`, `users`.`apellidop`, `users`.`apellidom`, 
+    -- Columnas de ospos_expedientes (paciente)
+    `ospos_expedientes`.`nombre`, `ospos_expedientes`.`apellidop`, `ospos_expedientes`.`apellidom`, 
+    -- Columnas de ospos_people (doctor)
+    `ospos_people`.`first_name`, `ospos_people`.`last_name`, `ospos_people`.`last_name2`
+ORDER BY
+    `ospos_sales`.`sale_id`;");
 
 
     $datosd=array();
@@ -232,6 +247,6 @@ GROUP BY `ospos_sales`.`sale_id`;");
     }
 
 
-    tabulador_d('Reporte del General por Sucursal','<a href="'.$_SERVER['PHP_SELF'].'" >Regresar</a>',$headers,$summary_data,$details_data,$excel);
+    tabulador_d('Reporte General por Sucursal','<a href="'.$_SERVER['PHP_SELF'].'" >Regresar</a>',$headers,$summary_data,$details_data,$excel);
 }
 ?>
