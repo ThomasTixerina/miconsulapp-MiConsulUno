@@ -198,7 +198,7 @@ WHERE 1=1
     -- AND `ospos_sales`.`sale_time` BETWEEN '{$finicio}' AND '{$ffinal} 23:59:59'
     AND `ospos_sales`.practica_id = '{$practica_id}'
     AND ospos_sales.status = 1
-    AND `ospos_sales`.sucursal_id = '{$sucursal_id}'
+    AND `ospos_sales`.sucursal_id = '".$value['sucursal_id']."'
 GROUP BY
     `ospos_sales`.`sale_id`,
     `ospos_sales`.`sale_time`, -- Para DATE_FORMAT
