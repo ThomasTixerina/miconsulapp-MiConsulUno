@@ -1,5 +1,6 @@
 <?php
 include "../db.php";
+mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Entered index2detalle.php','info')");
 // variables 
 $listsucursal = htmlspecialchars_decode($_REQUEST['listsucursal']);
 $pacientes = $_REQUEST['pacientes'];
@@ -13,14 +14,24 @@ $cargos[2] = "Encargados";
 $cargos[3] = "Recepcionistas";
 $cargos[4] = "Doctores";
 
-$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '" . $_SESSION["username"] . "' AND  password = '" . $_SESSION["password"] . "'") or die();
+mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here index2detalle.php','info')");
+
+$sql = mysql_query("SELECT practica_id, cargo, id FROM users WHERE username = '" . $_SESSION["username"] . "' AND  password = '" . $_SESSION["password"] . "'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 
+mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here 2 index2detalle.php','info')");
+
 $cargo = $row["cargo"];
 $id = $row["id"];
-if (empty($practica_id))
+
+if (empty($practica_id)){
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Empty practica_id from index2detalle.php','error')");
     die();
+}else{
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Gathered practica_id successfully from index2detalle.php','info')");
+}
+   
 ?>
 
 <!DOCTYPE html
@@ -50,12 +61,10 @@ if (empty($practica_id))
     <script src='codebase/ext/dhtmlxscheduler_collision.js' type="text/javascript" charset="utf-8"></script>
     <script src="codebase/ext/dhtmlxscheduler_tooltip.js"></script>
     <script src="sources/locale/locale_es.js" type="text/javascript" charset="utf-8"></script>
-    <script src="../js/jquery.datePicker.js" type="text/javascript" charset="utf-8"></script>
-
-    <script> $(document).ready(function () { init(); })</script>
+    <script src="../js/jquery.datepicker.js" type="text/javascript" charset="utf-8"></script>
 
     <link href='../css/autocomplete.css' rel='stylesheet' type='text/css'>
-    <link rel='stylesheet' type='text/css' href='../css/datePicker.css'>
+    <link rel='stylesheet' type='text/css' href='../css/datepicker.css'>
     <link rel='stylesheet' type='text/css' href='codebase/dhtmlxscheduler_dhx_terrace.css'>
     <link rel='stylesheet' type='text/css' href='codebase/dhtmlxcombo.css'>
 
@@ -151,6 +160,7 @@ if (empty($practica_id))
 
         elements = [
             <?php
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here 4 index2detalle.php','info')");
             $drsarray = array();
 
             if ($doctores != 'todos') {
@@ -442,14 +452,6 @@ if (empty($practica_id))
             }
         );
 
-        // $(
-        //     function(){
-        //         $("#s_condition").autocomplete({
-        //             source: "../reportes/pacientes2.php"
-        //         });
-        //     }
-        // );
-
         $("#s_doctor").autocomplete(
             "../reportes/database.php?detalle=losdoctores&sucursales=<?php echo $sucursales; ?>&doctores=<?php echo $doctores; ?>",
             {
@@ -462,6 +464,7 @@ if (empty($practica_id))
                 }
             }
         );
+
         if ($("#s_condition").val().length < 1) {
             $("#pacienteselecionado").text("No paciente seleccionado");
         } else {
@@ -529,9 +532,6 @@ if (empty($practica_id))
         scheduler.deleteEvent(event_id);
     }
 
-    function testupdate_label(){
-        $("#pacienteselecionado").text("Esto es un test");
-    }
 </script>
 <?php
 
@@ -550,11 +550,11 @@ $datos[] = array('key' => "red", 'label' => "Rojo");
 $datos[] = array('key' => "teal", 'label' => "Turquesa");
 $datos[] = array('key' => "#cccc00", 'label' => "Amarillo");
 
-
+mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In datos array from index2detalle.php','info')");
 
 ?>
 
-<body>
+<body onload="init()">
     <div id="scheduler_here" class="dhx_cal_container" style='width:100%;min-width:900px; height:100%;'>
         <div class="dhx_cal_navline">
             <div class="dhx_cal_prev_button">&nbsp;</div>
@@ -576,7 +576,9 @@ $datos[] = array('key' => "#cccc00", 'label' => "Amarillo");
         <label for="custom2">Dia </label><input type="text" name="finicio" value="" id="finicio"><br>
         <label for="custom2">Hora </label>
         <select type="text" name="hora1" id="hora1" class="validate[required] ">
-            <?php for ($x = 8; $x < 22; $x++) {
+            <?php 
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In option selector from index2detalle.php','info')");
+            for ($x = 8; $x < 22; $x++) {
                 echo "<option value='" . ($x < 10 ? '0' : '') . $x . ":00'>" . ($x < 10 ? '0' : '') . $x . ":00</option>";
                 echo "<option value='" . ($x < 10 ? '0' : '') . $x . ":15'>" . ($x < 10 ? '0' : '') . $x . ":15</option>";
                 echo "<option value='" . ($x < 10 ? '0' : '') . $x . ":30'>" . ($x < 10 ? '0' : '') . $x . ":30</option>";
@@ -585,7 +587,9 @@ $datos[] = array('key' => "#cccc00", 'label' => "Amarillo");
             echo "</select>";
             ?> a
             <select type="text" name="hora2" id="hora2" class="validate[required] ">
-                <?php for ($x = 8; $x < 22; $x++) {
+                <?php 
+                mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In option selector 2 from index2detalle.php','info')");
+                for ($x = 8; $x < 22; $x++) {
                     echo "<option value='" . ($x < 10 ? '0' : '') . $x . ":00'>" . ($x < 10 ? '0' : '') . $x . ":00</option>";
                     echo "<option value='" . ($x < 10 ? '0' : '') . $x . ":15'>" . ($x < 10 ? '0' : '') . $x . ":15</option>";
                     echo "<option value='" . ($x < 10 ? '0' : '') . $x . ":30'>" . ($x < 10 ? '0' : '') . $x . ":30</option>";
@@ -609,6 +613,7 @@ $datos[] = array('key' => "#cccc00", 'label' => "Amarillo");
                 <label for="custom1">Color</label>
                 <select type="text" name="color" id="color" class="validate[required] ">
                     <?php
+                    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In foreach datos as clave from index2detalle.php','info')");
                     foreach ($datos as $clave => $fila) {
                         echo "<option value='" . $fila['key'] . "'>" . $fila['label'] . "</option>";
                     }
@@ -622,7 +627,7 @@ $datos[] = array('key' => "#cccc00", 'label' => "Amarillo");
 
                     <input type="button" name="delete" value="Delete" id="delete"
                         class="dhx_btn_set dhx_left_btn_set dhx_delete_btn_set" style='width:100px;'
-                        onclick="testupdate_label()">
+                        onclick="delete_event()">
 
                     <input type="button" name="save" value="Save" id="save"
                         class="dhx_btn_set dhx_left_btn_set dhx_save_btn_set" style='width:100px;'

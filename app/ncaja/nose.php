@@ -614,9 +614,9 @@ function save($items,$customer_id,$employee_id,$dr_id,$sucursal_id,$referido_id,
         $resultado=mysql_query("INSERT INTO ospos_sales_items (".implode(', ', array_keys($sales_items_data)).") VALUES ('".implode("', '", array_values($sales_items_data))."')");
         if ($resultado === false){
             $safe_log_text = mysql_real_escape_string(mysql_error());
-            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Error while inserting into ospos_sales_comisiones from nose: " . $safe_log_text . "', 'error')");
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Error while inserting into ospos_sales_items from nose: " . $safe_log_text . "', 'error')");
         } else {
-            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Inserted sucessfully into ospos_sales_comisiones from nose', 'success')");
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Inserted sucessfully into ospos_sales_items from nose', 'success')");
         }
         //Update stock quantity
         //   $item_data = array('quantity'=>$cur_item_info->quantity - $item['quantity']);
@@ -651,7 +651,12 @@ function save($items,$customer_id,$employee_id,$dr_id,$sucursal_id,$referido_id,
                 );
                 //   db->insert('sales_items_taxes', );
                 $resultado=mysql_query("INSERT INTO ospos_sales_items_taxes (".implode(', ', array_keys($sales_items_taxes)).") VALUES ('".implode("', '", array_values($sales_items_taxes))."')");
-
+                if ($resultado === false){
+                    $safe_log_text = mysql_real_escape_string(mysql_error());
+                    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Error while inserting into ospos_sales_items from nose: " . $safe_log_text . "', 'error')");
+                } else {
+                    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Inserted sucessfully into ospos_sales_items from nose', 'success')");
+                }
             }
         }
     }

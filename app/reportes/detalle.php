@@ -102,12 +102,9 @@ include("partes/header.php");
     ,"id_especialidad","especialidad","id_servicio","descripcion_venta","descripcion","cantidad"
     , "precio","descuento","IVA","total","C. servicion","C. Material","Forma de pago","Comentarios","Estatus","Cancelo");
 
-    $finicio=$_POST['finicio'];
-    $ffinal=$_POST['ffinal'];
-
     if($_POST['report_type']=='simple'){
         $fecha=htmlentities($_POST['report_date_range_simple']);
-       $division=explode('/',$fecha);
+        $division=explode('/',$fecha);
         $finicio=$division[0];
         $ffinal=$division[1];
     } else{
