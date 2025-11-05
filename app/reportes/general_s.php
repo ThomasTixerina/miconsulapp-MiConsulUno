@@ -196,9 +196,9 @@ FROM
     INNER JOIN `ospos_sales_items` ON (`ospos_sales_items`.`sale_id` = `ospos_sales`.`sale_id`) AND (`ospos_sales_items`.`practica_id` = `ospos_sales`.`practica_id`)
 WHERE 1=1
     -- AND `ospos_sales`.`sale_time` BETWEEN '{$finicio}' AND '{$ffinal} 23:59:59'
-    AND `ospos_sales`.practica_id = '$practica_id'
+    AND `ospos_sales`.practica_id = '{$practica_id}'
     AND ospos_sales.status = 1
-    AND `ospos_sales`.sucursal_id = '$sucursal_id'
+    AND `ospos_sales`.sucursal_id = '{$sucursal_id}'
 GROUP BY
     `ospos_sales`.`sale_id`,
     `ospos_sales`.`sale_time`, -- Para DATE_FORMAT
