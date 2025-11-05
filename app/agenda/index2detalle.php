@@ -18,10 +18,17 @@ $sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '" .
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 
+
+
 $cargo = $row["cargo"];
 $id = $row["id"];
-if (empty($practica_id))
-    die();
+if (empty($practica_id)){
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Empty practica_id from index2detalle.php','error')");
+     die();
+}else{
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Gathered practica_id successfully from index2detalle.php','info')");
+}
+   
 ?>
 
 <!DOCTYPE html
@@ -539,7 +546,7 @@ $datos[] = array('key' => "red", 'label' => "Rojo");
 $datos[] = array('key' => "teal", 'label' => "Turquesa");
 $datos[] = array('key' => "#cccc00", 'label' => "Amarillo");
 
-
+mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In datos array from index2detalle.php','info')");
 
 ?>
 
