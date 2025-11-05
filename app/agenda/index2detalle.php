@@ -25,8 +25,6 @@ mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here 2 index2deta
 $cargo = $row["cargo"];
 $id = $row["id"];
 
-mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Practica id found: ". $practica_id. "','info')");
-
 if (empty($practica_id)){
     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Empty practica_id from index2detalle.php','error')");
     die();
@@ -162,6 +160,7 @@ if (empty($practica_id)){
 
         elements = [
             <?php
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here 4 index2detalle.php','info')");
             $drsarray = array();
 
             if ($doctores != 'todos') {
@@ -577,7 +576,9 @@ mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In datos array fr
         <label for="custom2">Dia </label><input type="text" name="finicio" value="" id="finicio"><br>
         <label for="custom2">Hora </label>
         <select type="text" name="hora1" id="hora1" class="validate[required] ">
-            <?php for ($x = 8; $x < 22; $x++) {
+            <?php 
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In option selector from index2detalle.php','info')");
+            for ($x = 8; $x < 22; $x++) {
                 echo "<option value='" . ($x < 10 ? '0' : '') . $x . ":00'>" . ($x < 10 ? '0' : '') . $x . ":00</option>";
                 echo "<option value='" . ($x < 10 ? '0' : '') . $x . ":15'>" . ($x < 10 ? '0' : '') . $x . ":15</option>";
                 echo "<option value='" . ($x < 10 ? '0' : '') . $x . ":30'>" . ($x < 10 ? '0' : '') . $x . ":30</option>";
@@ -586,7 +587,9 @@ mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In datos array fr
             echo "</select>";
             ?> a
             <select type="text" name="hora2" id="hora2" class="validate[required] ">
-                <?php for ($x = 8; $x < 22; $x++) {
+                <?php 
+                mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In option selector 2 from index2detalle.php','info')");
+                for ($x = 8; $x < 22; $x++) {
                     echo "<option value='" . ($x < 10 ? '0' : '') . $x . ":00'>" . ($x < 10 ? '0' : '') . $x . ":00</option>";
                     echo "<option value='" . ($x < 10 ? '0' : '') . $x . ":15'>" . ($x < 10 ? '0' : '') . $x . ":15</option>";
                     echo "<option value='" . ($x < 10 ? '0' : '') . $x . ":30'>" . ($x < 10 ? '0' : '') . $x . ":30</option>";
@@ -610,6 +613,7 @@ mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In datos array fr
                 <label for="custom1">Color</label>
                 <select type="text" name="color" id="color" class="validate[required] ">
                     <?php
+                    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In foreach datos as clave from index2detalle.php','info')");
                     foreach ($datos as $clave => $fila) {
                         echo "<option value='" . $fila['key'] . "'>" . $fila['label'] . "</option>";
                     }
