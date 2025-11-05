@@ -20,7 +20,7 @@ $sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '" .
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 
-
+mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here 2 index2detalle.php','info')");
 
 $cargo = $row["cargo"];
 $id = $row["id"];
