@@ -47,10 +47,11 @@ pipeline{
                     if (branch in ['dev', 'uat', 'main']) {
                         branch = branch
                     } else {
+                        echo 'Feature branch detected, using dev for secrets'
                         branch = 'dev'
                     }
                 
-                    echo 'Retrieving the secrets'
+                    echo "Retrieving the secrets for branch: ${branch}"
 
                     withCredentials([
                         string(credentialsId: "MYSQL_HOST-${branch}", variable: 'MYSQL_HOST'),
