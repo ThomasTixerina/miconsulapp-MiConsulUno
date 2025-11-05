@@ -44,6 +44,11 @@ pipeline{
                     echo 'Getting the branch name for retrieving secrets'
                     def branch = env.BRANCH_NAME
                     echo "Found branch: ${branch}"
+                    if (branch in ['dev', 'uat', 'main']) {
+                        branch = branch
+                    } else {
+                        branch = 'dev'
+                    }
                 
                     echo 'Retrieving the secrets'
 
