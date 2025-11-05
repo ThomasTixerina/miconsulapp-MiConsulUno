@@ -24,6 +24,9 @@ mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here 2 index2deta
 
 $cargo = $row["cargo"];
 $id = $row["id"];
+
+mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here 3 index2detalle.php','info')");
+
 if (empty($practica_id)){
     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Empty practica_id from index2detalle.php','error')");
      die();
