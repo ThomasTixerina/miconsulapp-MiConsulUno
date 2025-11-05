@@ -16,20 +16,20 @@ $cargos[4] = "Doctores";
 
 mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here index2detalle.php','info')");
 
-$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '" . $_SESSION["username"] . "' AND  password = '" . $_SESSION["password"] . "'") or die();
+$sql = mysql_query("SELECT practica_id, cargo, id FROM users WHERE username = '" . $_SESSION["username"] . "' AND  password = '" . $_SESSION["password"] . "'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 
 mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here 2 index2detalle.php','info')");
 
-$cargo = $row["cargo_id"];
-$id = $row["practica_id"];
+$cargo = $row["cargo"];
+$id = $row["id"];
 
-mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here 3 index2detalle.php','info')");
+mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Practica id found: ". $practica_id. "','info')");
 
 if (empty($practica_id)){
     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Empty practica_id from index2detalle.php','error')");
-     die();
+    die();
 }else{
     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Gathered practica_id successfully from index2detalle.php','info')");
 }
