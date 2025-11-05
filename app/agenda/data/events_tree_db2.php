@@ -1,9 +1,14 @@
 <?php
-include("../../db.php");
-mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Entered events_tree_db2.php','info')");
-include ('../codebase/connector/scheduler_connector.php');
-	//include ('../common/config.php');
-$dbtype = "MySQL";
+try {
+    include("../../db.php");
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Entered events_tree_db2.php','info')");
+    include ('../codebase/connector/scheduler_connector.php');
+        //include ('../common/config.php');
+    $dbtype = "MySQL";
+} catch(Exception $e) {
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Error when importing libraries from events_tree_db2.php: ','info')");
+}
+
 
 
 
