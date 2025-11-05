@@ -14,6 +14,8 @@ $cargos[2] = "Encargados";
 $cargos[3] = "Recepcionistas";
 $cargos[4] = "Doctores";
 
+mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here index2detalle.php','info')");
+
 $sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '" . $_SESSION["username"] . "' AND  password = '" . $_SESSION["password"] . "'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
