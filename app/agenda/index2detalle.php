@@ -554,7 +554,7 @@ mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In datos array fr
 
 ?>
 
-<body>
+<body onload="init()">
     <div id="scheduler_here" class="dhx_cal_container" style='width:100%;min-width:900px; height:100%;'>
         <div class="dhx_cal_navline">
             <div class="dhx_cal_prev_button">&nbsp;</div>
