@@ -250,7 +250,7 @@ function tabulador_corte($title='',$subtitle='',$deposito=array(),$datos_pago=ar
     <col width="91" />
     <col width="80"/>
     <tr>
-        <td colspan="6" align="center">Reporte de Corte de Caja</td>
+        <td colspan="6" align="center">Reporte de Corte de Caja 1</td>
     </tr>
     <tr>
         <td colspan="6" align="center"><?php echo $title ?></td>
