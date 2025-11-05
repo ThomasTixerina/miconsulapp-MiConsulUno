@@ -189,7 +189,7 @@ WHERE
      AND  `ospos_sales`.practica_id='$practica_id'
      AND ( `ospos_sales_items`.`comision_servicio`>0
     OR `ospos_sales_items`.`comision_materiales`>0)
-GROUP BY  `ospos_sales`.`dr_id`;");
+GROUP BY `ospos_sales`.`sucursal_id`, `ospos_sales`.`dr_id`, `users`.`nombre`, `users`.`apellidop`, `users`.`apellidom`;");
 
     $comisiones=array();
     while ($row=mysql_fetch_assoc($sql))
@@ -216,7 +216,7 @@ FROM
                 and DATE(`ospos_sales`.sale_time) ='$dia'
                 and `ospos_sales`.`sucursal_id`='$sucursal_id'
                 and ospos_sales.status=1
-                GROUP BY `referidos`.`doctor`;
+                GROUP BY `referidos`.`doctor`, `users`.`nombre`, `users`.`apellidop`, `users`.`apellidom`;
 
                 ");
 
