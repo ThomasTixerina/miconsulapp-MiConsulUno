@@ -44,8 +44,14 @@ pipeline{
                     echo 'Getting the branch name for retrieving secrets'
                     def branch = env.BRANCH_NAME
                     echo "Found branch: ${branch}"
+                    if (branch in ['dev', 'uat', 'main']) {
+                        branch = branch
+                    } else {
+                        echo 'Feature branch detected, using dev for secrets'
+                        branch = 'dev'
+                    }
                 
-                    echo 'Retrieving the secrets'
+                    echo "Retrieving the secrets for branch: ${branch}"
 
                     withCredentials([
                         string(credentialsId: "MYSQL_HOST-${branch}", variable: 'MYSQL_HOST'),
@@ -91,8 +97,10 @@ pipeline{
                             php_container_port = 7000
                             break
                         default:
-                            echo "No environment was detected please review the branch that was triggered: ${branch}"
-                            error("Error getting the environment, exiting the pipeline")
+                            echo "Found feature branch: ${branch}. Setting random port"
+                            branch_name = branch
+                            php_container_port = 10000
+                            
                     }
                     env.PHP_CONTAINER_ARGS = "--name ${DOCKER_CONTAINER_NAME} -d -p ${php_container_port}:80 --network miconsul-${env.BRANCH_NAME} -e MYSQL_HOST=${env.MYSQL_HOST} -e MYSQL_USER=${env.MYSQL_USER} -e MYSQL_PASSWORD=${env.MYSQL_PASSWORD} -e MYSQL_DB=${env.MYSQL_DB}"
                     
