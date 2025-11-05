@@ -1,5 +1,6 @@
 <?php
 include "../db.php";
+mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Entered index2detalle.php','info')");
 // variables 
 $listsucursal = htmlspecialchars_decode($_REQUEST['listsucursal']);
 $pacientes = $_REQUEST['pacientes'];
