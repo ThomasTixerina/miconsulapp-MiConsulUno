@@ -1,10 +1,10 @@
 <?php
-	include ('../codebase/connector/scheduler_connector.php');
-	//include ('../common/config.php');
-    
-	 $dbtype = "MySQL";
 include("../../db.php");
 mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Entered events_tree_db2.php','info')");
+include ('../codebase/connector/scheduler_connector.php');
+	//include ('../common/config.php');
+$dbtype = "MySQL";
+
 
 
 
