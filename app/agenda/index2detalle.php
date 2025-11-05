@@ -22,8 +22,8 @@ $practica_id = $row["practica_id"];
 
 mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here 2 index2detalle.php','info')");
 
-$cargo = $row["cargo"];
-$id = $row["id"];
+$cargo = $row["cargo_id"];
+$id = $row["practica_id"];
 
 mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here 3 index2detalle.php','info')");
 
