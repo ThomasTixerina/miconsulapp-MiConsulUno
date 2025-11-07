@@ -17,7 +17,7 @@ RUN apt-get update --allow-unauthenticated && \
 # ... (el resto de tu Dockerfile sigue igual)
 ADD ./app /var/www/html
 COPY ./app/my-site.conf /etc/apache2/sites-available/my-site.conf
-COPY ./app/zz-logging.ini usr/local/etc/php/conf.d/
+COPY ./app/zz-logging.ini /usr/local/etc/php/conf.d/
 RUN mkdir -p /etc/apache2/conf-enabled/ && \
     echo 'SetEnv MYSQL_DB_CONNECTION ${MYSQL_DB_CONNECTION}' >> /etc/apache2/conf-enabled/environment.conf && \
     echo 'SetEnv MYSQL_DB_NAME ${MYSQL_DB_NAME}' >> /etc/apache2/conf-enabled/environment.conf && \
