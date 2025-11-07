@@ -16,7 +16,6 @@ RUN apt-get update --allow-unauthenticated && \
 
 # ... (el resto de tu Dockerfile sigue igual)
 ADD ./app /var/www/html
-RUN cp /usr/local/etc/php/php.ini-development /usr/local/etc/php/php.ini
 COPY ./app/my-site.conf /etc/apache2/sites-available/my-site.conf
 COPY ./app/zz-logging.ini /usr/local/etc/php/conf.d/
 RUN mkdir -p /etc/apache2/conf-enabled/ && \
