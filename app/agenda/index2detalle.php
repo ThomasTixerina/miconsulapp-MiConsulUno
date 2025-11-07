@@ -631,7 +631,7 @@ mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In datos array fr
 
                     <input type="button" name="save" value="Save" id="save"
                         class="dhx_btn_set dhx_left_btn_set dhx_save_btn_set" style='width:100px;'
-                        onclick="save_forms()">
+                        onclick="test_malfunction()">
 
     </div>
 </body>
