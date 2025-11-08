@@ -401,7 +401,7 @@
 		}
 	}
 	function eliminarComision(i){//Renglón de la tabla BD
-		if(confirm("¿Está seguro de eliminar esta comisión?")){
+		if(confirm("¿Está seguro de eliminar esta comisión 2?")){
 			$.post("modulos/referido/php_doctores.php", { accion: "deleteRow", id: i},
 				function(data) {
 					if(data){
