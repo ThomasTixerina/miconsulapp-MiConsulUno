@@ -5,17 +5,17 @@ if(isset($_POST['id']))
     include("../db.php");
     session_start();
 
-    $sql = mysql_query("SELECT practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+    $sql = mysqli_query("SELECT practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
     
     if ($sql){
-        $sql = mysql_query("SELECT * FROM evolucion WHERE expediente_id='$id' AND practica_id='$practica_id' ORDER BY fecha DESC");
+        $sql = mysqli_query("SELECT * FROM evolucion WHERE expediente_id='$id' AND practica_id='$practica_id' ORDER BY fecha DESC");
         if (mysql_num_rows($sql)>0){
             $i = 0;
             while ($row = mysql_fetch_assoc($sql)){
-                $sqldr = mysql_query("SELECT * FROM users WHERE id='".$row["doctor_id"]."' AND practica_id='$practica_id'") or die();
+                $sqldr = mysqli_query("SELECT * FROM users WHERE id='".$row["doctor_id"]."' AND practica_id='$practica_id'") or die();
                 $rowdr = mysql_fetch_assoc($sqldr);
                 $dratendio = (mysql_num_rows($sqldr)>0)?'<a href="index.php?a=administracion&t=personal&id='.$rowdr["id"].'">'.htmlentities($rowdr["apellidop"]).", ".htmlentities($rowdr["nombre"]).'</a>':'N/A';
                 $color = ($i % 2 == 0)?"#f0f0f0":"#ffffff";

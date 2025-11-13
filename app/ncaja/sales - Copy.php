@@ -5,7 +5,7 @@ include("../codigos.php");
 header('Content-Type: text/html; charset=iso-8859-1');
 
 
-$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo = $row["cargo"];
@@ -166,13 +166,13 @@ function get_subtotal(){
 }
 function get_info($item_id)
 {
-    $query = mysql_query("select iva from ospos_items where item_id='$item_id' and iva=1");
+    $query = mysqli_query("select iva from ospos_items where item_id='$item_id' and iva=1");
 
     if ( mysql_num_rows($query) > 0)
     {
 //          echo "si tiene iva<br>";
         $sucursal_id=$_SESSION['sucursal_id'];
-        $query = mysql_query("select iva as percent from ospos_sucursales where id='$sucursal_id'");
+        $query = mysqli_query("select iva as percent from ospos_sucursales where id='$sucursal_id'");
         return mysql_fetch_array($query);
     }
     return array();
@@ -212,13 +212,13 @@ function get_referido_nombre()
 
     if($id==-1 || $id=='') return '';
 
-    $query = mysql_query("select tipo,nombre,doctor from referidos where id='$id'");
+    $query = mysqli_query("select tipo,nombre,doctor from referidos where id='$id'");
 
     if ( mysql_num_rows($query) > 0)
     {
         $resultado=mysql_fetch_array($query);
         if($resultado[0]==1){ // externo
-            $query = mysql_query("select CONCAT(`users`.`nombre`,'', `users`.`apellidop`, ' ' , `users`.`apellidom`) from users where id='{$resultado[2]}'");
+            $query = mysqli_query("select CONCAT(`users`.`nombre`,'', `users`.`apellidop`, ' ' , `users`.`apellidom`) from users where id='{$resultado[2]}'");
             $resultado=mysql_fetch_array($query);
             return $resultado[0];
 
@@ -274,7 +274,7 @@ function get_taxes()
 }
 function customer_exit($customer_id){
     global $practica_id;
-    $resultado= mysql_query("SELECT * FROM `ospos_expedientes`
+    $resultado= mysqli_query("SELECT * FROM `ospos_expedientes`
         WHERE ospos_expedientes.id=$customer_id and `practica_id` ='$practica_id'");
     if(mysql_num_rows($resultado)==1)
     {
@@ -285,7 +285,7 @@ function customer_exit($customer_id){
 }
 function get_customer_info($customer_id){
     global $practica_id;
-    $resultado= mysql_query("SELECT * FROM `ospos_expedientes`
+    $resultado= mysqli_query("SELECT * FROM `ospos_expedientes`
         WHERE ospos_expedientes.id=$customer_id and `practica_id` ='$practica_id'");
     if(mysql_num_rows($resultado)==1)
     {
@@ -297,12 +297,12 @@ function get_customer_info($customer_id){
 function get_item_taxes_info($item){
     $sucursal_id=get_sucursal();
    //    echo ("select iva from ospos_items where item_id='$item' and iva=1");
-    $query =mysql_query("select iva from ospos_items where item_id='$item' and iva=1");
+    $query =mysqli_query("select iva from ospos_items where item_id='$item' and iva=1");
     $tax_info=array();
     if (mysql_num_rows($query) > 0)
     {
      //   echo "select iva as percent from ospos_sucursales where id='$sucursal_id'<br>";
-        $query = mysql_query("select iva as percent from ospos_sucursales where id='$sucursal_id'");
+        $query = mysqli_query("select iva as percent from ospos_sucursales where id='$sucursal_id'");
         $tax_info=mysql_fetch_assoc($query);
     }
     return $tax_info;
@@ -310,7 +310,7 @@ function get_item_taxes_info($item){
 function get_employee_info($employee_id)
 {
     global $practica_id;
-    $resultado= mysql_query("SELECT * FROM `users`
+    $resultado= mysqli_query("SELECT * FROM `users`
         WHERE id=$employee_id and `practica_id` ='$practica_id'");
     if(mysql_num_rows($resultado)==1)
     {
@@ -323,7 +323,7 @@ function get_employee_info($employee_id)
 function get_info_sucursal($sucursal_id)
 {
     global $practica_id;
-    $resultado= mysql_query("SELECT * FROM `ospos_sucursales`
+    $resultado= mysqli_query("SELECT * FROM `ospos_sucursales`
         WHERE id=$sucursal_id and `practica_id` ='$practica_id'");
     if(mysql_num_rows($resultado)==1)
     {
@@ -334,7 +334,7 @@ function get_info_sucursal($sucursal_id)
 function get_info_item($item_id)
 {
     global $practica_id;
-    $resultado= mysql_query("SELECT * FROM `ospos_items`
+    $resultado= mysqli_query("SELECT * FROM `ospos_items`
         WHERE item_id=$item_id and `practica_id` ='$practica_id'");
     if(mysql_num_rows($resultado)==1)
     {
@@ -361,7 +361,7 @@ function _payments_cover_total()
 }
 function texto_secundario($cliente,$servicio){
 
-    $resultado=mysql_query("
+    $resultado=mysqli_query("
   select sum(ospos_sales_items.`quantity_purchased`) as counta, ospos_items.meses
  from ospos_sales
   inner join ospos_sales_items on ospos_sales.sale_id = ospos_sales_items.sale_id
@@ -386,7 +386,7 @@ function texto_secundario($cliente,$servicio){
 {
     global $practica_id;
     //make sure item exists
-    $resultado=mysql_query("select * from ospos_items where item_id='$item_id'  and `practica_id` ='$practica_id'");
+    $resultado=mysqli_query("select * from ospos_items where item_id='$item_id'  and `practica_id` ='$practica_id'");
 
     if(mysql_num_rows($resultado)==0)
     {
@@ -592,7 +592,7 @@ function save($items,$customer_id,$employee_id,$dr_id,$sucursal_id,$referido_id,
     //Run these queries as a transaction, we want to make sure we do all or nothing
 //        echo "insert('sales'<br>";
 
-    $resultado=mysql_query("INSERT INTO ospos_sales (".implode(', ', array_keys($sales_data)).") VALUES ('".implode("', '", array_values($sales_data))."')");
+    $resultado=mysqli_query("INSERT INTO ospos_sales (".implode(', ', array_keys($sales_data)).") VALUES ('".implode("', '", array_values($sales_data))."')");
     $sale_id = mysql_insert_id();
 //        echo db->last_query()."<br><br>";
     foreach($payments as $payment_id=>$payment)
@@ -608,7 +608,7 @@ function save($items,$customer_id,$employee_id,$dr_id,$sucursal_id,$referido_id,
         );
        // db->insert('sales_payments',$sales_payments_data);
 
-        $resultado=mysql_query("INSERT INTO ospos_sales_payments (".implode(', ', array_keys($sales_payments_data)).") VALUES ('".implode("', '", array_values($sales_payments_data))."')");
+        $resultado=mysqli_query("INSERT INTO ospos_sales_payments (".implode(', ', array_keys($sales_payments_data)).") VALUES ('".implode("', '", array_values($sales_payments_data))."')");
 
 
     }
@@ -626,7 +626,7 @@ function save($items,$customer_id,$employee_id,$dr_id,$sucursal_id,$referido_id,
         );
    //     db->insert('sales_comisiones',$sales_comisiones_data);
 
-        $resultado=mysql_query("INSERT INTO ospos_sales_comisiones (".implode(', ', array_keys($sales_comisiones_data)).") VALUES ('".implode("', '", array_values($sales_comisiones_data))."')");
+        $resultado=mysqli_query("INSERT INTO ospos_sales_comisiones (".implode(', ', array_keys($sales_comisiones_data)).") VALUES ('".implode("', '", array_values($sales_comisiones_data))."')");
 
     }
 
@@ -659,12 +659,12 @@ function save($items,$customer_id,$employee_id,$dr_id,$sucursal_id,$referido_id,
 
 
    //     db->insert('sales_items',$sales_items_data);
-        $resultado=mysql_query("INSERT INTO ospos_sales_items (".implode(', ', array_keys($sales_items_data)).") VALUES ('".implode("', '", array_values($sales_items_data))."')");
+        $resultado=mysqli_query("INSERT INTO ospos_sales_items (".implode(', ', array_keys($sales_items_data)).") VALUES ('".implode("', '", array_values($sales_items_data))."')");
         if ($resultado === false){
             $safe_log_text = mysql_real_escape_string(mysql_error());
-            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Error while inserting into ospos_sales_items from sales copy: " . $safe_log_text . "', 'error')");
+            mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Error while inserting into ospos_sales_items from sales copy: " . $safe_log_text . "', 'error')");
         } else {
-            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Inserted sucessfully into ospos_sales_items from sales copy', 'success')");
+            mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Inserted sucessfully into ospos_sales_items from sales copy', 'success')");
         }
         //Update stock quantity
      //   $item_data = array('quantity'=>$cur_item_info->quantity - $item['quantity']);
@@ -698,7 +698,7 @@ function save($items,$customer_id,$employee_id,$dr_id,$sucursal_id,$referido_id,
                     'percent'     =>$row['percent']
                 );
              //   db->insert('sales_items_taxes', );
-           $resultado=mysql_query("INSERT INTO ospos_sales_items_taxes (".implode(', ', array_keys($sales_items_taxes)).") VALUES ('".implode("', '", array_values($sales_items_taxes))."')");
+           $resultado=mysqli_query("INSERT INTO ospos_sales_items_taxes (".implode(', ', array_keys($sales_items_taxes)).") VALUES ('".implode("', '", array_values($sales_items_taxes))."')");
 
             }
         }
@@ -712,7 +712,7 @@ function pago_anterior($sale_id,$tipo)
 {
     $valor=0;
 
-    $query = mysql_query("select max(id) as valor from ospos_sales_suspended_payments where sale_id='$sale_id' and payment_type='$tipo'");
+    $query = mysqli_query("select max(id) as valor from ospos_sales_suspended_payments where sale_id='$sale_id' and payment_type='$tipo'");
 
     if (mysql_num_rows($query) > 0)
     {
@@ -720,7 +720,7 @@ function pago_anterior($sale_id,$tipo)
         $id= $row['valor'];
     }
 
-    $query = mysql_query("select payment_amount from   where id='$id' and sale_id='$sale_id'");
+    $query = mysqli_query("select payment_amount from   where id='$id' and sale_id='$sale_id'");
 
     if (mysql_num_rows($query) > 0)
     {
@@ -783,7 +783,7 @@ function sale_suspended_save($items,$customer_id,$employee_id,$dr_id,$sucursal_i
         //$sale_id = db->insert_id();
 
     }
-    $resultado=mysql_query("INSERT INTO ospos_sales_suspended (".implode(', ', array_keys($sales_data)).") VALUES ('".implode("', '", array_values($sales_data))."')");
+    $resultado=mysqli_query("INSERT INTO ospos_sales_suspended (".implode(', ', array_keys($sales_data)).") VALUES ('".implode("', '", array_values($sales_data))."')");
 
    //echo "INSERT INTO ospos_sales_suspended (".implode(', ', array_keys($sales_data)).") VALUES ('".implode("', '", array_values($sales_data))."')";
     $valor_ant=get_payments_anticipos_total();
@@ -794,7 +794,7 @@ function sale_suspended_save($items,$customer_id,$employee_id,$dr_id,$sucursal_i
 /*
         $filtro="";
         $valor_ant=0;
-        $query = mysql_query("select max(id) as valor, payment_type from ospos_sales_suspended_payments
+        $query = mysqli_query("select max(id) as valor, payment_type from ospos_sales_suspended_payments
         where sale_id='$sale_id'  and payment_type='".$payment['payment_type']."'");
 
         while($row = mysql_fetch_object($query))
@@ -802,7 +802,7 @@ function sale_suspended_save($items,$customer_id,$employee_id,$dr_id,$sucursal_i
             $filtro.= ($filtro!=''?' or ':''). " id='".$row->valor."'";
         }
         if($filtro!=""){
-            $query = mysql_query("select * from ospos_sales_suspended_payments where sale_id='$sale_id' and ( $filtro ) ");
+            $query = mysqli_query("select * from ospos_sales_suspended_payments where sale_id='$sale_id' and ( $filtro ) ");
             $row = mysql_fetch_object($query);
             $valor_ant=$row->payment_amount;
         }
@@ -824,7 +824,7 @@ function sale_suspended_save($items,$customer_id,$employee_id,$dr_id,$sucursal_i
         $valor_ant=$valor_ant+$payment['payment_type'] ;
 
 
-        $resultado=mysql_query("INSERT INTO ospos_sales_suspended_payments (".implode(', ', array_keys($sales_payments_data)).") VALUES ('".implode("', '", array_values($sales_payments_data))."')");
+        $resultado=mysqli_query("INSERT INTO ospos_sales_suspended_payments (".implode(', ', array_keys($sales_payments_data)).") VALUES ('".implode("', '", array_values($sales_payments_data))."')");
 
     }
 
@@ -847,7 +847,7 @@ function sale_suspended_save($items,$customer_id,$employee_id,$dr_id,$sucursal_i
         );
 
     //    db->insert('sales_suspended_items',$sales_items_data);
-        $resultado=mysql_query("INSERT INTO ospos_sales_suspended_items (".implode(', ', array_keys($sales_items_data)).") VALUES ('".implode("', '", array_values($sales_items_data))."')");
+        $resultado=mysqli_query("INSERT INTO ospos_sales_suspended_items (".implode(', ', array_keys($sales_items_data)).") VALUES ('".implode("', '", array_values($sales_items_data))."')");
 
         $customer = get_customer_info($customer_id);
         if ($customer_id == -1 )
@@ -864,7 +864,7 @@ function sale_suspended_save($items,$customer_id,$employee_id,$dr_id,$sucursal_i
                 );
                 //db->insert('sales_suspended_items_taxes', );
 
-                $resultado=mysql_query("INSERT INTO ospos_sales_suspended_items_taxes (".implode(', ', array_keys($sales_items_taxes)).") VALUES ('".implode("', '", array_values($sales_items_taxes))."')");
+                $resultado=mysqli_query("INSERT INTO ospos_sales_suspended_items_taxes (".implode(', ', array_keys($sales_items_taxes)).") VALUES ('".implode("', '", array_values($sales_items_taxes))."')");
 
             }
         }
@@ -876,15 +876,15 @@ function sale_suspended_save($items,$customer_id,$employee_id,$dr_id,$sucursal_i
 function sales_suspended_delete($sale_id,$venta='')
 {
 
-    ////$resultados=mysql_query("delete from sales_suspended_payments', array('sale_id' => $sale_id));
+    ////$resultados=mysqli_query("delete from sales_suspended_payments', array('sale_id' => $sale_id));
 
     if($venta==''){
-        $resultados=mysql_query("delete from ospos_sales_suspended_items_taxes where sale_id=$sale_id");
-        $resultados=mysql_query("delete from ospos_sales_suspended_items where sale_id=$sale_id");
-        $resultados=mysql_query("delete from ospos_sales_suspended where sale_id=$sale_id");
+        $resultados=mysqli_query("delete from ospos_sales_suspended_items_taxes where sale_id=$sale_id");
+        $resultados=mysqli_query("delete from ospos_sales_suspended_items where sale_id=$sale_id");
+        $resultados=mysqli_query("delete from ospos_sales_suspended where sale_id=$sale_id");
         return mysql_error();
     } else {
-        $resultados=mysql_query("update ospos_sales_suspended set pos_cierre='$venta' where sale_id=$sale_id");
+        $resultados=mysqli_query("update ospos_sales_suspended set pos_cierre='$venta' where sale_id=$sale_id");
         return mysql_error();
 
     }
@@ -895,7 +895,7 @@ function get_sale_payments($sale_id)
 /*
     $id=array();
     $filtro="";
-    $query = mysql_query("select max(id) as valor, payment_type from ospos_sales_suspended_payments where sale_id='$sale_id' group by payment_type ");
+    $query = mysqli_query("select max(id) as valor, payment_type from ospos_sales_suspended_payments where sale_id='$sale_id' group by payment_type ");
 
     while($row = mysql_fetch_object($query))
     {
@@ -903,7 +903,7 @@ function get_sale_payments($sale_id)
     }
   */
     //$query=array();
-    $query = mysql_query("select * from ospos_sales_suspended_payments where sale_id='$sale_id'  ");
+    $query = mysqli_query("select * from ospos_sales_suspended_payments where sale_id='$sale_id'  ");
     return $query;
 }
 
@@ -969,7 +969,7 @@ while($row= mysql_fetch_object($pagos)){
 function suspended_get_sale_items($sale_id)
 {
     global $practica_id;
-    $resultado= mysql_query("SELECT * FROM `ospos_sales_suspended_items`
+    $resultado= mysqli_query("SELECT * FROM `ospos_sales_suspended_items`
         WHERE sale_id=$sale_id and `practica_id` ='$practica_id'");
     if(mysql_num_rows($resultado)>0)
     {
@@ -980,7 +980,7 @@ function suspended_get_sale_items($sale_id)
 }
 function sales_suspended_info($sale_id)
 {
-    $query = mysql_query("select * from ospos_sales_suspended where sale_id='$sale_id'");
+    $query = mysqli_query("select * from ospos_sales_suspended where sale_id='$sale_id'");
     return mysql_fetch_object($query);
 }
 switch($a){
@@ -1002,7 +1002,7 @@ switch($a){
 
         $likes=multilike("name",$search);
 
-        $resultado= mysql_query("SELECT * FROM ospos_items
+        $resultado= mysqli_query("SELECT * FROM ospos_items
         WHERE $likes  and `practica_id` ='$practica_id' and deleted=0");
 
         while($row= mysql_fetch_array($resultado)){
@@ -1022,7 +1022,7 @@ switch($a){
 
         $likes=multilike("concat_ws(nombre,' ',apellidop,' ',apellidom)",$search);
 
-        $resultado= mysql_query("SELECT * FROM `ospos_expedientes`
+        $resultado= mysqli_query("SELECT * FROM `ospos_expedientes`
         WHERE $likes  and `practica_id` ='$practica_id'");
 
         while($row= mysql_fetch_array($resultado)){
@@ -1057,7 +1057,7 @@ switch($a){
                 $search=htmlspecialchars_decode($_REQUEST['q']);
                 $likes=multilike("concat_ws(nombre,' ', apellidop,' ',apellidom)",$search);
 
-                $resultado= mysql_query("SELECT *
+                $resultado= mysqli_query("SELECT *
 from     `users`
     INNER JOIN `ospos_people`
         ON (`users`.`id` = `ospos_people`.`person_id`)
@@ -1091,13 +1091,13 @@ WHERE (  `users`.`eliminado`='' ) and $likes  and ospos_people.`practica_id` ='$
                 $search=htmlspecialchars_decode($_REQUEST['q']);
                 $suggestions=array();
                 $likes=multilike("nombre",$search);
-                $resultado= mysql_query("SELECT * FROM `referidos` WHERE $likes  and `practica_id` ='$practica_id'  and activo=1");
+                $resultado= mysqli_query("SELECT * FROM `referidos` WHERE $likes  and `practica_id` ='$practica_id'  and activo=1");
                 while($row= mysql_fetch_array($resultado)){
                     $suggestions[]=  $row['id'].'|'.$row['nombre'];
                 }
         $likes=multilike("concat(`users`.`nombre`,'', `users`.`apellidop`, ' ' , `users`.`apellidom`)",$search);
 
-                $resultado= mysql_query("SELECT `referidos`.`id`,'' , concat(`users`.`nombre`,'', `users`.`apellidop`, ' ' , `users`.`apellidom`) as doctornombre
+                $resultado= mysqli_query("SELECT `referidos`.`id`,'' , concat(`users`.`nombre`,'', `users`.`apellidop`, ' ' , `users`.`apellidom`) as doctornombre
               FROM     `referidos`
               inner JOIN `users`
               ON (`referidos`.`practica_id` = `users`.`practica_id`) AND (`users`.`id` = `referidos`.`doctor`)
@@ -1137,7 +1137,7 @@ WHERE (  `users`.`eliminado`='' ) and $likes  and ospos_people.`practica_id` ='$
 
         $likes=$search==''?' 1=1 ':multilike("nombre",$search);
 
-        $resultado= mysql_query("SELECT * FROM `ospos_sucursales`
+        $resultado= mysqli_query("SELECT * FROM `ospos_sucursales`
         WHERE $likes and  FIND_IN_SET('".$id_empleado_online."', personal_ids)
         and practica_id ='$practica_id'
         ");
@@ -1283,7 +1283,7 @@ break;
 }
 case 'complete': {
 
-        $resultado= mysql_query("SELECT * FROM practica WHERE id='$practica_id'");
+        $resultado= mysqli_query("SELECT * FROM practica WHERE id='$practica_id'");
         $row=mysql_fetch_array($resultado);
 
 
@@ -1370,7 +1370,7 @@ case 'complete': {
             //
             // proceso de comisiones de los doctores
             {
-                $sql = mysql_query("SELECT  comision,materiales,tipo,porcentaje,comision_tipo FROM ospos_doctores
+                $sql = mysqli_query("SELECT  comision,materiales,tipo,porcentaje,comision_tipo FROM ospos_doctores
                 WHERE eliminado=0 and area_servicio=2 AND practica_id='$practica_id' AND id_doctor='$dr_id' AND FIND_IN_SET('".$servicio['item_id']."',array_area_serv)");
                 $registro=mysql_num_rows($sql);
                 if($registro>0){
@@ -1388,7 +1388,7 @@ case 'complete': {
                     // area_servicio=1
                     // eliminado =0 por null sp
                     //
-                    $sql = mysql_query("SELECT  comision,materiales,tipo,porcentaje,comision_tipo FROM ospos_doctores
+                    $sql = mysqli_query("SELECT  comision,materiales,tipo,porcentaje,comision_tipo FROM ospos_doctores
                             WHERE eliminado=0 and area_servicio=1 AND practica_id='$practica_id' AND id_doctor='$dr_id'
                             AND FIND_IN_SET('".$itemespecialidad."',array_area_serv)");
                     $registro=mysql_num_rows($sql);
@@ -1407,11 +1407,11 @@ case 'complete': {
 
                 if($comision!=0){
 
-                    $sql = mysql_query("SELECT * FROM ospos_items WHERE item_id='".$servicio['item_id']."'");
+                    $sql = mysqli_query("SELECT * FROM ospos_items WHERE item_id='".$servicio['item_id']."'");
                     $row = mysql_fetch_assoc($sql);
                     $materiales_usados=0;
     //                    echo "SELECT * FROM materiales WHERE FIND_IN_SET(id,".$row['materiales'].") <br>";
-                    $sql2 = mysql_query("SELECT * FROM materiales WHERE FIND_IN_SET(id,'".$row['materiales']."')");
+                    $sql2 = mysqli_query("SELECT * FROM materiales WHERE FIND_IN_SET(id,'".$row['materiales']."')");
                     while($row2 = mysql_fetch_assoc($sql2)){
                         $materiales_usados=$materiales_usados+$row2["precio"]*$row2["unidad_compra"]/$row2["unidad_trabajo"];
                     }
@@ -1453,7 +1453,7 @@ case 'complete': {
                 $comision_tipo=1;
 
 
-                $sql = mysql_query("SELECT  comision,materiales,tipo,porcentaje,comision_tipo FROM ospos_referido_comisiones
+                $sql = mysqli_query("SELECT  comision,materiales,tipo,porcentaje,comision_tipo FROM ospos_referido_comisiones
             WHERE eliminado=0 and area_servicio=2 AND practica_id='$practica_id' AND id_referido='$referido_id' AND FIND_IN_SET('".$servicio['item_id']."',array_area_serv)");
             $registro=mysql_num_rows($sql);
             if($registro>0){
@@ -1471,7 +1471,7 @@ case 'complete': {
                 // area_servicio=1
                 // eliminado =0 por null sp
                 //
-                $sql = mysql_query("SELECT  comision,materiales,tipo,porcentaje,comision_tipo FROM ospos_referido_comisiones
+                $sql = mysqli_query("SELECT  comision,materiales,tipo,porcentaje,comision_tipo FROM ospos_referido_comisiones
                         WHERE eliminado=0 and area_servicio=1 AND practica_id='$practica_id' AND id_referido='$referido_id'
                         AND FIND_IN_SET('".$itemespecialidad."',array_area_serv)");
                 $registro=mysql_num_rows($sql);
@@ -1490,10 +1490,10 @@ case 'complete': {
 
             if($comision!=0){
 
-                $sql = mysql_query("SELECT * FROM ospos_items WHERE item_id='".$servicio['item_id']."'");
+                $sql = mysqli_query("SELECT * FROM ospos_items WHERE item_id='".$servicio['item_id']."'");
                 $row = mysql_fetch_assoc($sql);
                 $materiales_usados=0;
-                $sql2 = mysql_query("SELECT * FROM materiales WHERE FIND_IN_SET(id,'".$row['materiales']."')");
+                $sql2 = mysqli_query("SELECT * FROM materiales WHERE FIND_IN_SET(id,'".$row['materiales']."')");
                 while($row2 = mysql_fetch_assoc($sql2)){
                     $materiales_usados=$materiales_usados+$row2["precio"]*$row2["unidad_compra"]/$row2["unidad_trabajo"];
                 }
@@ -1630,7 +1630,7 @@ case 'complete': {
             return;
         }
 
-        $resultado= mysql_query("SELECT * FROM practica WHERE id='$practica_id'");
+        $resultado= mysqli_query("SELECT * FROM practica WHERE id='$practica_id'");
         $row=mysql_fetch_array($resultado);
 
 
@@ -1768,7 +1768,7 @@ function _reload()
     $data['payments']=get_payments();
     $data['payments_anticipos']=get_payments_anticipos();
 
-    $resultado= mysql_query("SELECT nombre_opcion FROM lista_opciones WHERE grupo='forma_pago' and activo='1' order by id");
+    $resultado= mysqli_query("SELECT nombre_opcion FROM lista_opciones WHERE grupo='forma_pago' and activo='1' order by id");
     while($row= mysql_fetch_array($resultado)){
         $data['payment_options'][$row['nombre_opcion']]=$row['nombre_opcion'];
     }

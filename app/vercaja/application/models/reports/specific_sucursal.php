@@ -39,7 +39,7 @@ class Specific_sucursal extends Report
 		$data['summary'] = $this->db->get()->result_array();
 		$data['details'] = array();
 		
-                $sql=mysql_query("Select *  FROM especialidades WHERE practica_id='1'");
+                $sql=mysqli_query("Select *  FROM especialidades WHERE practica_id='1'");
                 while($row=mysql_fetch_assoc($sql)){
                     $especialidades[$row["id"]]=$row["especialidad"];
                 }

@@ -5,12 +5,12 @@
      $dbtype = "MySQL";
 include("../../db.php");
 $res = $con;
-$sql = mysql_query("SELECT practica_id,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 
 $id = $row["id"];
-$sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id=$practica_id AND personal_ids LIKE '%$id%'") or die();
+$sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id=$practica_id AND personal_ids LIKE '%$id%'") or die();
 $sucursales = array();
 while ($row = mysql_fetch_assoc($sql)){
     $sucursales = array_merge($sucursales,explode(",",$row["personal_ids"]));
@@ -18,7 +18,7 @@ while ($row = mysql_fetch_assoc($sql)){
 $sucursales = implode(",",$sucursales);
 
 $drsarray = array();
-$sql = mysql_query("SELECT * FROM users WHERE practica_ID='$practica_id' AND id IN ($sucursales) ORDER BY apellidop");
+$sql = mysqli_query("SELECT * FROM users WHERE practica_ID='$practica_id' AND id IN ($sucursales) ORDER BY apellidop");
             if ($sql){
                 $rows = mysql_num_rows($sql);
                 while ($row = mysql_fetch_assoc($sql)){
@@ -30,7 +30,7 @@ $personal_ids = implode(",",$drsarray);
 
 
 if (empty($practica_id)) {
-    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('No practica ID from eventr_tree_db.php','error')");
+    mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('No practica ID from eventr_tree_db.php','error')");
     die();
 }
 
@@ -38,7 +38,7 @@ function addPracticaID($action){
     global $practica_id;
     $action->set_value("practica_id",$practica_id);
         $pid = $action->get_value("section2_id");
-        $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' AND id=$pid");
+        $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' AND id=$pid");
         $row = mysql_fetch_assoc($sql);
     $action->set_value("telefono",$row["telefono"]);
     $action->set_value("celular",$row["celular"]);

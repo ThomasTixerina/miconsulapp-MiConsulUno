@@ -3,15 +3,15 @@ if(isset($_POST['servicio']))
 {
     $servicio = htmlspecialchars_decode($_POST['servicio']);
     include("../db.php");
-    $sql = mysql_query("SELECT practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+    $sql = mysqli_query("SELECT practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
 
-    $sql = mysql_query("SELECT * FROM ospos_items WHERE deleted=0 and item_id='$servicio' AND practica_id='$practica_id'");
+    $sql = mysqli_query("SELECT * FROM ospos_items WHERE deleted=0 and item_id='$servicio' AND practica_id='$practica_id'");
     if ($sql){
         $row = mysql_fetch_assoc($sql);
-        $sql = mysql_query("SELECT * FROM materiales WHERE id IN (".$row["materiales"].") AND practica_id='$practica_id' ORDER BY material");
+        $sql = mysqli_query("SELECT * FROM materiales WHERE id IN (".$row["materiales"].") AND practica_id='$practica_id' ORDER BY material");
     
         if ($sql){
             //$option .= '<option value="">-- Selecciona un servicio --</option>';

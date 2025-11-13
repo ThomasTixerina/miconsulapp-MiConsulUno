@@ -1,12 +1,12 @@
 <?php
 try {
     include("../../db.php");
-    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Entered events_tree_db2.php','info')");
+    mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Entered events_tree_db2.php','info')");
     include ('../codebase/connector/scheduler_connector.php');
         //include ('../common/config.php');
     $dbtype = "MySQL";
 } catch(Exception $e) {
-    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Error when importing libraries from events_tree_db2.php: ','info')");
+    mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Error when importing libraries from events_tree_db2.php: ','info')");
 }
 
 
@@ -18,7 +18,7 @@ function addPracticaID($action){
     $action->set_value("practica_id",$practica_id);
         $pid = $action->get_value("section2_id");
 //        $pid = $action->get_value("section2_id");
-        $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' AND id=$pid");
+        $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' AND id=$pid");
         $row = mysql_fetch_assoc($sql);
 //    $action->set_value("telefono",$row["telefono"]);
     $action->set_value("telefono",$action->get_value("section2_id"));
@@ -28,17 +28,17 @@ function addPracticaID($action){
 
 
 $res = $con;
-mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here from events_tree_db2.php','info')");
-$sql = mysql_query("SELECT practica_id,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Here from events_tree_db2.php','info')");
+$sql = mysqli_query("SELECT practica_id,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 // $practica_id = $row["practica_id"];
 $practica_id = $_SESSION["practica_id"];
 
 if (empty($practica_id)) {
-    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('No practica ID from eventr_tree_db2.php','error')");
+    mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('No practica ID from eventr_tree_db2.php','error')");
     // die();
 }else{
-    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Practica found correctly for event_tree_db2.php','info')");
+    mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Practica found correctly for event_tree_db2.php','info')");
 }
 
 
@@ -79,7 +79,7 @@ if(isset($_REQUEST['finicio'])){
        $filtro.=" and section_id='$doctores'"; 
         
     } else {
-       $sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' and id in ($sucursales)");
+       $sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' and id in ($sucursales)");
         if ($sql){
             $personal = '';
             while ($row = mysql_fetch_assoc($sql)){
@@ -99,7 +99,7 @@ if(isset($_REQUEST['finicio'])){
             }
         }
 
-        $resultado = mysql_query("SELECT id, eliminado FROM users WHERE (cargo=2 or  cargo=4) and id IN ($id_empleados)");
+        $resultado = mysqli_query("SELECT id, eliminado FROM users WHERE (cargo=2 or  cargo=4) and id IN ($id_empleados)");
         $id_empleados='';
         if ($resultado){
             while ($row = mysql_fetch_assoc($resultado)){

@@ -58,7 +58,7 @@ FROM
   
 //    echo "malo 1";
 
-//        $sql=mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'");
+//        $sql=mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'");
 //        echo "SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'";
 //        $row=mysql_fetch_assoc($sql);
 //        $practica_id = $query["practica_id"];
@@ -68,8 +68,8 @@ FROM
 //    echo "<br>select *  FROM especialidades WHERE practica_id='$practica_id'";
         
         
-//        $sql=mysql_query("select *  FROM especialidades WHERE practica_id='$practica_id'");
-        $sql=mysql_query("select *  FROM especialidades ");
+//        $sql=mysqli_query("select *  FROM especialidades WHERE practica_id='$practica_id'");
+        $sql=mysqli_query("select *  FROM especialidades ");
         while($row=mysql_fetch_assoc($sql)){
             $especialidades[$row["id"]]=$row["especialidad"];
         }

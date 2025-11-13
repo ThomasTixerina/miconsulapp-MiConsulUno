@@ -136,7 +136,7 @@ $(document).ready(function() {
 	</script>
     
     <?php
-    $sql = mysql_query("SELECT * FROM cat_tipo_usuarios WHERE practica_id='$practica_id' AND cat='4'");
+    $sql = mysqli_query("SELECT * FROM cat_tipo_usuarios WHERE practica_id='$practica_id' AND cat='4'");
     if ($sql){
         $cargos = array();
         while ($row = mysql_fetch_assoc($sql)){
@@ -206,7 +206,7 @@ $(document).ready(function() {
 					</td>
 					<td class="field">
                         <?php
-                        $sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id'");
+                        $sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id'");
                         if ($sql){
                             $sucursales = array();
                             while ($row = mysql_fetch_assoc($sql)){

@@ -2,7 +2,7 @@
 if (!defined('MSD_VERSION')) die('No direct access.');
 $sysaction=(isset($_GET['dosys'])) ? $_GET['dosys'] : 0;
 $msg="";
-$res=@mysql_query("SHOW VARIABLES LIKE 'datadir'",$config['dbconnection']);
+$res=@mysqli_query("SHOW VARIABLES LIKE 'datadir'",$config['dbconnection']);
 if ($res)
 {
 	$row=mysql_fetch_array($res);
@@ -12,7 +12,7 @@ switch ($sysaction)
 {
 	case 1: //FLUSH PRIVILEGES
 		$msg="&gt; operating FLUSH PRIVILEGES<br>";
-		$res=@mysql_query("FLUSH PRIVILEGES",$config['dbconnection']);
+		$res=@mysqli_query("FLUSH PRIVILEGES",$config['dbconnection']);
 		$meldung=mysql_error($config['dbconnection']);
 		if ($meldung!="")
 		{
@@ -25,7 +25,7 @@ switch ($sysaction)
 		break;
 	case 2: //FLUSH STATUS
 		$msg="&gt; operating FLUSH STATUS<br>";
-		$res=@mysql_query("FLUSH STATUS",$config['dbconnection']);
+		$res=@mysqli_query("FLUSH STATUS",$config['dbconnection']);
 		$meldung=mysql_error($config['dbconnection']);
 		if ($meldung!="")
 		{
@@ -38,7 +38,7 @@ switch ($sysaction)
 		break;
 	case 3: //FLUSH HOSTS
 		$msg="&gt; operating FLUSH HOSTS<br>";
-		$res=@mysql_query("FLUSH HOSTS",$config['dbconnection']);
+		$res=@mysqli_query("FLUSH HOSTS",$config['dbconnection']);
 		$meldung=mysql_error($config['dbconnection']);
 		if ($meldung!="")
 		{
@@ -52,7 +52,7 @@ switch ($sysaction)
 		break;
 	case 4: //SHOW MASTER LOGS
 		$msg="> operating SHOW MASTER LOGS<br>";
-		$res=@mysql_query("SHOW MASTER LOGS",$config['dbconnection']);
+		$res=@mysqli_query("SHOW MASTER LOGS",$config['dbconnection']);
 		$meldung=mysql_error($config['dbconnection']);
 		if ($meldung!="")
 		{
@@ -78,7 +78,7 @@ switch ($sysaction)
 		break;
 	case 5: //RESET MASTER
 		$msg="&gt; operating RESET MASTER<br>";
-		$res=@mysql_query("RESET MASTER",$config['dbconnection']);
+		$res=@mysqli_query("RESET MASTER",$config['dbconnection']);
 		$meldung=mysql_error($config['dbconnection']);
 		if ($meldung!="")
 		{

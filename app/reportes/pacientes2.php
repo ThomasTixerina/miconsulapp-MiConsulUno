@@ -1,14 +1,14 @@
 <?php
 
 include ("../db.php");
-mysql_query("INSERT INTO logging(log_text, error_type) VALUES('IN pacientes2.php','info')");
+mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('IN pacientes2.php','info')");
 
 $name = $_POST["name"];
 $father_lastname = $_POST["father_lastname"];
 $mother_lastname = $_POST["mother_lastname"];
 
 $practica_id = $_SESSION["practica_id"];
-mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Practica found correctly for pacientes2.php','info')");
+mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Practica found correctly for pacientes2.php','info')");
 
 $query = "SELECT * FROM ospos_people
         INNER JOIN `ospos_expedientes`
@@ -24,15 +24,15 @@ $query = "SELECT * FROM ospos_people
         and `ospos_expedientes`.`practica_id` = $practica_id
         ORDER BY `ospos_expedientes`.`apellidop` ASC";
 
-$expendientes_result = mysql_query($query);
+$expendientes_result = mysqli_query($query);
 
 if ($expendientes_result === false){
     echo_json("error","Error llamando a pacientes2.php | DB Error: " . mysql_error());
     $safe_log_text = mysql_real_escape_string(mysql_error());
-    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+    mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
     die();
 } else {
-    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Retrieved data for autocomplete pacientes2.php', 'info')");
+    mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Retrieved data for autocomplete pacientes2.php', 'info')");
 }
 
 $suggestions = array();

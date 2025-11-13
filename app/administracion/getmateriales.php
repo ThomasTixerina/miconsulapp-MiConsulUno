@@ -1,13 +1,13 @@
 <?php
     include ("../db.php");
-    $sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+    $sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
     
-    $sql = mysql_query("SELECT * FROM materiales WHERE practica_id='$practica_id' AND eliminado='' ORDER BY categoria,material");
+    $sql = mysqli_query("SELECT * FROM materiales WHERE practica_id='$practica_id' AND eliminado='' ORDER BY categoria,material");
     if ($sql){
-        $sqlcat = mysql_query("SELECT * FROM cat_materiales WHERE practica_id='$practica_id'");
+        $sqlcat = mysqli_query("SELECT * FROM cat_materiales WHERE practica_id='$practica_id'");
         if ($sqlcat){
             $categorias = array();
             while ($rowcat = mysql_fetch_assoc($sqlcat)){

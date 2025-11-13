@@ -63,7 +63,7 @@ WHERE sale_time BETWEEN  '{$inputs['start_date']}' AND '{$inputs['end_date']} 23
         $data['summary'] = $resultado->result_array();
         $data['details'] = array();
         
-        $sql=mysql_query("select *  FROM especialidades ");
+        $sql=mysqli_query("select *  FROM especialidades ");
         while($row=mysql_fetch_assoc($sql)){
             $especialidades[$row["id"]]=$row["especialidad"];
         }
@@ -137,7 +137,7 @@ WHERE sale_time BETWEEN  '{$inputs['start_date']}' AND '{$inputs['end_date']} 23
 	
 	public function getData_suspended(array $inputs)
 	{
-            /*$sql = mysql_query("SELECT ospos_sales_items_temp.sale_id, sum(distinct total) as total, sum(distinct quantity_purchased) as quantity_purchased, sum(distinct comision) as comision, sum(restamaterial) as restamaterial FROM ospos_sales_items_temp LEFT OUTER JOIN ospos_sales_comisiones ON ospos_sales_items_temp.sale_id=ospos_sales_comisiones.sale_id group by ospos_sales_items_temp.sale_id");
+            /*$sql = mysqli_query("SELECT ospos_sales_items_temp.sale_id, sum(distinct total) as total, sum(distinct quantity_purchased) as quantity_purchased, sum(distinct comision) as comision, sum(restamaterial) as restamaterial FROM ospos_sales_items_temp LEFT OUTER JOIN ospos_sales_comisiones ON ospos_sales_items_temp.sale_id=ospos_sales_comisiones.sale_id group by ospos_sales_items_temp.sale_id");
 
             while($row = mysql_fetch_assoc($sql)){
             

@@ -14,12 +14,12 @@ defined('_JEXEC') or die;
 
 <?php
     include("db.php");
-    $sql = mysql_query("SELECT practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+    $sql = mysqli_query("SELECT practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
     if ($sql){
-        $sql = mysql_query("SELECT * FROM practica WHERE id='$practica_id'");
+        $sql = mysqli_query("SELECT * FROM practica WHERE id='$practica_id'");
         $row = mysql_fetch_assoc($sql);
     
 ?>

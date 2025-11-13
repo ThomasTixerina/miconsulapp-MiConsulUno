@@ -4,19 +4,19 @@ if(isset($_GET['id']))
     $servicio_id = $_GET["id"];
 
 include ("../db.php");
-$sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 if (empty($practica_id)) die();
 
-$sql = mysql_query("SELECT * FROM especialidades WHERE practica_id=1");//'$practica_id'");
+$sql = mysqli_query("SELECT * FROM especialidades WHERE practica_id=1");//'$practica_id'");
 if ($sql){
     $especialidades = array();
     while ($row = mysql_fetch_assoc($sql)){
         $especialidades[$row["id"]] = utf8_encode($row["especialidad"]);
     }
 }
-$sql = mysql_query("SELECT * FROM ospos_items WHERE deleted=0 and practica_id='$practica_id' AND eliminado='' ORDER BY especialidad,name");
+$sql = mysqli_query("SELECT * FROM ospos_items WHERE deleted=0 and practica_id='$practica_id' AND eliminado='' ORDER BY especialidad,name");
 if ($sql){
     $especialidad = "";
     $count = 1;
@@ -38,19 +38,19 @@ if ($sql){
 
 
 
-$sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 if (empty($practica_id)) die();
 
 function servicio_a_materiales($servicio){
     global $practica_id;
-    $sql = mysql_query("SELECT * FROM ospos_items WHERE deleted=0 and item_id='$servicio' AND practica_id='$practica_id'");
+    $sql = mysqli_query("SELECT * FROM ospos_items WHERE deleted=0 and item_id='$servicio' AND practica_id='$practica_id'");
     if ($sql){
         $row = mysql_fetch_assoc($sql);
         $materiales = $row['materiales']==""?"''":$row['materiales'];
         $materiales = implode(",",array_filter(explode(",",$materiales)));
-        $sql = mysql_query("SELECT * FROM materiales WHERE id IN (".$materiales.") AND practica_id='$practica_id' ORDER BY material") or die(mysql_error());
+        $sql = mysqli_query("SELECT * FROM materiales WHERE id IN (".$materiales.") AND practica_id='$practica_id' ORDER BY material") or die(mysql_error());
     
         if ($sql){
             //$option .= '<option value="">-- Selecciona un servicio --</option>';
@@ -67,7 +67,7 @@ function servicio_a_materiales($servicio){
 }
 
 
-$sql = mysql_query("SELECT * FROM especialidades WHERE practica_id=1");//'$practica_id'");
+$sql = mysqli_query("SELECT * FROM especialidades WHERE practica_id=1");//'$practica_id'");
 if ($sql){
     $especialidades = array();
     while ($row = mysql_fetch_assoc($sql)){
@@ -76,7 +76,7 @@ if ($sql){
 }
 
 foreach ($servicioslista as $servicio_id){
-$sql = mysql_query("SELECT * FROM ospos_items WHERE deleted=0 and item_id='$servicio_id' AND practica_id='$practica_id' ORDER BY especialidad");
+$sql = mysqli_query("SELECT * FROM ospos_items WHERE deleted=0 and item_id='$servicio_id' AND practica_id='$practica_id' ORDER BY especialidad");
 $row = mysql_fetch_assoc($sql);
 if ($row){
     ?>
@@ -105,7 +105,7 @@ if ($row){
                     $restamaterial=0;
                     $materiales = $row['materiales']==""?"''":$row['materiales'];
                     $materiales = implode(",",array_filter(explode(",",$materiales)));
-                    $sql2 = mysql_query("SELECT * FROM materiales WHERE id IN (".$materiales.") AND practica_id='".$practica_id."'");
+                    $sql2 = mysqli_query("SELECT * FROM materiales WHERE id IN (".$materiales.") AND practica_id='".$practica_id."'");
                     while($row2 = mysql_fetch_assoc($sql2)){
                         if ($row2["unidad_trabajo"]>0){
                         $restamaterial=$restamaterial+$row2["precio"]*$row2["unidad_compra"]/$row2["unidad_trabajo"];

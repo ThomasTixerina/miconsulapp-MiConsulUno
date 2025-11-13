@@ -23,7 +23,7 @@
 				}
 				//$query = "SELECT * FROM especialidades WHERE practica_id=".$_SESSION["practica_id"]." order by especialidad ASC";
 				$query = "SELECT * FROM especialidades WHERE practica_id=".$_SESSION["practica_id"]."  order by especialidad ASC";
-				$result = mysql_query( $query );
+				$result = mysqli_query( $query );
 				$cadena = "<ul><li><b>&Aacute;reas</b></li>";
 				while($row = mysql_fetch_assoc($result)){
 					$cadena .= '<li style="margin-left:20px;"><input type="checkbox" name="'.$i.'_servicio[]" id="'.$i.'_servicio[]" '.(in_array($row['id'], $especialidades) ? "checked" : '').' onchange="actualizarListaMateriales('.$i.', \''.$doctor.'\');" value="'.$row['id'].'"/>'.utf8_encode($row['especialidad']).'</li>';
@@ -43,7 +43,7 @@
                 $especialidad = "";
 				foreach($especialidades as $especialidad){
 					$query = "SELECT * FROM ospos_items WHERE practica_id = ".$_SESSION["practica_id"]." and especialidad = ".$especialidad." order by name ASC";
-					$result = mysql_query( $query );
+					$result = mysqli_query( $query );
                     //echo $value;
 					$j=0;
 					while($row = mysql_fetch_assoc($result)){
@@ -68,7 +68,7 @@
                 $especialidad = "";
 				foreach($especialidades as $especialidad){
 					$query = "SELECT * FROM ospos_items WHERE practica_id = ".$_SESSION["practica_id"]." and especialidad = ".$especialidad." order by name ASC";
-					$result = mysql_query( $query );
+					$result = mysqli_query( $query );
                     //echo $value;
 					$j=0;
 					while($row = mysql_fetch_assoc($result)){
@@ -109,7 +109,7 @@
 			//echo var_dump($categorias);
             foreach($categorias as $categoria){
 				$query = "SELECT * FROM materiales WHERE practica_id = ".$_SESSION["practica_id"]." and categoria = ".$categoria." order by material ASC";
-				$result = mysql_query( $query );
+				$result = mysqli_query( $query );
 				$num_materiales = 0;
 				while($row = mysql_fetch_assoc($result)){
 				    echo "$categoria ";
@@ -132,7 +132,7 @@
 	//Carga los datos en un arreglo para el grid
 	function cargarGrid(){
 		$query = "SELECT * FROM ospos_referido_comisiones WHERE practica_id=".$_SESSION["practica_id"]." and eliminado=0";
-		$result = mysql_query($query);
+		$result = mysqli_query($query);
         
 		$arreglo = array(""); $i=0;
         $texto='';
@@ -182,7 +182,7 @@
 		$fields = array("id", "practica_id", "id_doctor", "comision", "area_servicio", "array_area_serv", "materiales", "tipo", "porcentaje", "lista","puesto");
 		
 		$query = "SELECT * FROM ospos_doctores WHERE id=".$id;
-		$result = mysql_query($query);
+		$result = mysqli_query($query);
 		$fila = array();
 		while($row = mysql_fetch_assoc($result)){
 			$i=0;
@@ -206,7 +206,7 @@
 		}
 		//Modificar este renglón para las practica_id
 		$query = "INSERT INTO ospos_doctores (id, practica_id, ".$txt_fields.") VALUES (NULL, '".$_SESSION["practica_id"]."', ".$txt_values.")";
-		if(mysql_query($query))
+		if(mysqli_query($query))
 			return true;
 		else
 			return false;
@@ -220,14 +220,14 @@
 		}
 		//Modificar este renglón para las practica_id
 		$query = "UPDATE ospos_doctores SET ".$txt_fields." where id=".$arreglo[0];
-		if(mysql_query($query))
+		if(mysqli_query($query))
 			return true;
 		else
 			return false;	
 	}
 	function deleteRow($id){
 		$query = "UPDATE ospos_doctores SET eliminado=1 WHERE id=".$id." AND practica_id=".$_SESSION["practica_id"] ;
-		if(mysql_query($query))
+		if(mysqli_query($query))
 			return true;
 		else
 			return false;

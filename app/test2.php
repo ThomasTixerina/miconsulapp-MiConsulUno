@@ -5,16 +5,16 @@ session_start();
 include ("db.php");
 
 
-    mysql_query("SET AUTOCOMMIT=0");
-    mysql_query("START TRANSACTION");
+    mysqli_query("SET AUTOCOMMIT=0");
+    mysqli_query("START TRANSACTION");
     
     
 $practica_id=36;
        
         function array_categorias(){
             global $practica_id;
-            $sql = mysql_query("SELECT * FROM cat_materiales WHERE practica_id='$practica_id'") or die(mysql_error());
-            $sql2 = mysql_query("SELECT * FROM cat_materiales WHERE practica_id=1") or die(mysql_error());
+            $sql = mysqli_query("SELECT * FROM cat_materiales WHERE practica_id='$practica_id'") or die(mysql_error());
+            $sql2 = mysqli_query("SELECT * FROM cat_materiales WHERE practica_id=1") or die(mysql_error());
             if ($sql){
                 $categorias = array();
                 while ($row = mysql_fetch_assoc($sql)){
@@ -27,7 +27,7 @@ $practica_id=36;
         
         
         function copy_master_table($table,$practica_id){
-            $sql = mysql_query("SELECT * FROM $table WHERE practica_id='1'");
+            $sql = mysqli_query("SELECT * FROM $table WHERE practica_id='1'");
             while ($row = mysql_fetch_assoc($sql)){
                 $row["practica_id"] = $practica_id;
                 switch ($table){
@@ -41,7 +41,7 @@ $practica_id=36;
                 unset($row["supplier_id"]);
                 unset($row["item_number"]);
                 $sql2 = "INSERT INTO $table (".mysql_real_escape_string(implode(',',array_keys($row))).") VALUES (".("'".implode('\',\'',array_values($row))."'").")";
-                mysql_query($sql2) or die(mysql_error());
+                mysqli_query($sql2) or die(mysql_error());
                 echo mysql_insert_id();
             }
         }
@@ -65,7 +65,7 @@ $practica_id=36;
 		'address_1'=>"'".$direccion."'"
     );
     
-    $ospospeople = mysql_query("INSERT INTO ospos_people (".implode(',',array_keys($person_data)).") VALUES (".implode(',',array_values($person_data)).")") or die();
+    $ospospeople = mysqli_query("INSERT INTO ospos_people (".implode(',',array_keys($person_data)).") VALUES (".implode(',',array_values($person_data)).")") or die();
 	$inserted_id = mysql_insert_id();
     $employee_data=array(
         'practica_id'=>"'".$practica_id."'",
@@ -73,23 +73,23 @@ $practica_id=36;
 		'username'=>"'".$username."'",
 		'password'=>"'".$password."'"
 	);
-    $osposemployees = mysql_query("INSERT INTO ospos_employees (".implode(',',array_keys($employee_data)).") VALUES (".implode(',',array_values($employee_data)).")") or die();
+    $osposemployees = mysqli_query("INSERT INTO ospos_employees (".implode(',',array_keys($employee_data)).") VALUES (".implode(',',array_values($employee_data)).")") or die();
     //$inserted_id = mysql_insert_id();
-    $ospospermissions = mysql_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('sales','$inserted_id')") or die();
-    $ospospermissions2 = mysql_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('customers','$inserted_id')") or die();
+    $ospospermissions = mysqli_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('sales','$inserted_id')") or die();
+    $ospospermissions2 = mysqli_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('customers','$inserted_id')") or die();
     if ($cargo=="1" || $cargo=="2" || $cargo=="3"){
-        $ospospermissions3 = mysql_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('reports','$inserted_id')") or die();
+        $ospospermissions3 = mysqli_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('reports','$inserted_id')") or die();
     } else {
         $ospospermissions3 = 1;
     }
     
-    $osposusers = mysql_query("INSERT INTO users (practica_id, cargo, nombre, apellidop, apellidom, email, username, password, direccion, telefono, celular, telefonoalt, nacimiento, genero, eliminado) 
+    $osposusers = mysqli_query("INSERT INTO users (practica_id, cargo, nombre, apellidop, apellidom, email, username, password, direccion, telefono, celular, telefonoalt, nacimiento, genero, eliminado) 
         VALUES ( '$practica_id', '$cargo', '$nombre', '$apellidop', '$apellidom', '$email', '$username', '$password', '$direccion', '$telefono', '$celular', '$telefonoalt', '$nacimiento', '$genero', '')")
          or die();
     if ($osposusers && $ospospeople && $osposemployees && $ospospermissions && $ospospermissions2 && $ospospermissions3){
-        //mysql_query("COMMIT");
+        //mysqli_query("COMMIT");
     } else {        
-        mysql_query("ROLLBACK");
+        mysqli_query("ROLLBACK");
     }
     echo $username;
 ?>

@@ -9,7 +9,7 @@
 include("../db.php");
 include("../codigos.php");
 
-$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo = $row["cargo"];
@@ -84,7 +84,7 @@ include("partes/header.php");
 
     $headers=array('Fecha', "Num venta","Sucursal","cobro","doctor","paciente"
     ,"especialidad","descripcion","cantidad"
-    , "precio","descuento","IVA","total","C. servicion","C. Material","Forma de pago","Comentarios","Estatus","Cancelo","Comentario de la Cancelación");
+    , "precio","descuento","IVA","total","C. servicion","C. Material","Forma de pago","Comentarios","Estatus","Cancelo","Comentario de la Cancelaciï¿½n");
 
     $finicio=$_POST['finicio'];
     $ffinal=$_POST['ffinal'];
@@ -106,7 +106,7 @@ include("partes/header.php");
     }
 
 
-    $sql = mysql_query("SELECT
+    $sql = mysqli_query("SELECT
     DATE_FORMAT(`ospos_sales`.`sale_time`, '%d-%m-%Y') AS fecha
     , `ospos_sales`.`sale_id` as id_venta
     , `ospos_sucursales`.`nombre`  as sucursal

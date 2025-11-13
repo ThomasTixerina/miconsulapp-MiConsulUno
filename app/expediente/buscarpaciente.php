@@ -4,14 +4,14 @@ if(isset($_POST['apellido'])){
     include("../db.php");
     include("../codigos.php");
     $apellido = htmlspecialchars_decode($_POST['apellido']);
-    $sql = mysql_query("SELECT practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+    $sql = mysqli_query("SELECT practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
     if ($sql){
         $likes=multilike("concat_ws(nombre,' ',apellidop,' ',apellidom)",$apellido);
 
-        $sql = mysql_query("SELECT * FROM ospos_expedientes 
+        $sql = mysqli_query("SELECT * FROM ospos_expedientes 
         WHERE $likes AND practica_id='$practica_id'");
         if (mysql_num_rows($sql)>0){
                 while ($row = mysql_fetch_assoc($sql)){

@@ -4,13 +4,13 @@
     session_start();
         ?><tr class="info"><td class="adminheading">Sucursales</td></tr>
         <?php
-    $sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+    $sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
 
 
-    $sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' ORDER BY nombre");
+    $sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' ORDER BY nombre");
     $rows = mysql_num_rows($sql);
     if ($rows>0){
         ?><tr class="warning">
@@ -23,7 +23,7 @@
         ?><tr><td>No existen sucursales dadas de alta en la base de datos.</td></tr><?php
     }
 
-$sql3 = mysql_query("SELECT userlimit FROM practica WHERE id='$practica_id'");
+$sql3 = mysqli_query("SELECT userlimit FROM practica WHERE id='$practica_id'");
 if ($sql3){
     $row3 = mysql_fetch_assoc($sql3);
     $userlimit = $row3["userlimit"];

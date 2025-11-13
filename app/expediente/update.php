@@ -1,7 +1,7 @@
 <?php
 header('Content-Type: text/html; charset=utf-8');
 include ("../db.php");
-$sql = mysql_query("SELECT practica_id, id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id, id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $person_id = $row["id"];
@@ -48,27 +48,27 @@ if (in_array($id,$person_data_keys)){
 }
 
 
-mysql_query("SET AUTOCOMMIT=0");
-mysql_query("START TRANSACTION");
+mysqli_query("SET AUTOCOMMIT=0");
+mysqli_query("START TRANSACTION");
 
 
-$sql = mysql_query("SELECT $id FROM ospos_expedientes WHERE  practica_id='$practica_id' and id='$expediente_id'") or die("No existe expediente");
+$sql = mysqli_query("SELECT $id FROM ospos_expedientes WHERE  practica_id='$practica_id' and id='$expediente_id'") or die("No existe expediente");
 $row = mysql_fetch_assoc($sql);
 $anterior = $row["$id"];
 
 
 if (in_array($id,$person_data_keys)){
-    $ospospeople = mysql_query("UPDATE ospos_people SET $id2 = '$value' WHERE practica_id='$practica_id' and person_id='$expediente_id'") or die(mysql_error());
+    $ospospeople = mysqli_query("UPDATE ospos_people SET $id2 = '$value' WHERE practica_id='$practica_id' and person_id='$expediente_id'") or die(mysql_error());
 }
 
 
 
-$osposexpedientes = mysql_query("
+$osposexpedientes = mysqli_query("
 INSERT INTO trazabilidad
             (practica_id, `person_id`, `expediente_id`, `cambio`, `fecha`)
 VALUES ( '$practica_id', '$person_id', '$expediente_id', '".htmlDiff($anterior,$value)."', NOW());") or die(mysql_error());
 
-$osposexpedientes = mysql_query("UPDATE ospos_expedientes SET $id = '$value' WHERE practica_id='$practica_id' and id='$expediente_id'") or die(mysql_error());
+$osposexpedientes = mysqli_query("UPDATE ospos_expedientes SET $id = '$value' WHERE practica_id='$practica_id' and id='$expediente_id'") or die(mysql_error());
 
 $goaheadpeople="no";
 
@@ -78,11 +78,11 @@ if(in_array($id,$person_data_keys) && $ospospeople){
 
 if ($osposexpedientes && ($goaheadpeople = "yes" || !in_array($id,$person_data_keys))){
 //echo "commit";
-    mysql_query("COMMIT");
+    mysqli_query("COMMIT");
 } else {      
 //echo "rollback";
   
-    mysql_query("ROLLBACK");
+    mysqli_query("ROLLBACK");
 }
     
 print str_replace("\n", "<br>\n",htmlentities($value));

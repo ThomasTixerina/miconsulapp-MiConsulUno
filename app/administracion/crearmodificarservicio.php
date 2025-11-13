@@ -1,7 +1,7 @@
 <?php
 if(isset($_POST['servicio_id'])){
     include("../db.php");
-    $sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+    $sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
@@ -29,7 +29,7 @@ $costo=$_POST['costo'];
 $descuento_efectivo=$_POST['descuento_efectivo'];
 $servicio_id=$_POST['servicio_id'];
 
-    mysql_query("UPDATE ospos_items SET duracion='$duracion', especialidad='$especialidad', 
+    mysqli_query("UPDATE ospos_items SET duracion='$duracion', especialidad='$especialidad', 
     unit_price='$unit_price', opciones_pago='$opciones_pago', iva='".($iva==''?0:$iva)."', meses='$meses', costo='$costo', descuento_efectivo='$descuento_efectivo' WHERE 
     item_id='$servicio_id' AND practica_id='$practica_id'") or die();
 

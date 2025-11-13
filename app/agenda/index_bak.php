@@ -1,12 +1,12 @@
 <?php
 include("../db.php");
-$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo = $row["cargo"];
 
 $id = $row["id"];
-$sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id=$practica_id AND personal_ids LIKE '%$id%'") or die();
+$sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id=$practica_id AND personal_ids LIKE '%$id%'") or die();
 $sucursales = array();
 while ($row = mysql_fetch_assoc($sql)){
     $sucursales = array_merge($sucursales,explode(",",$row["personal_ids"]));
@@ -146,7 +146,7 @@ $Colors  =  ARRAY(
 		pacientes = [
 			<?php
 			$pacientesarray = array();
-            $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' ORDER BY apellidop");
+            $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' ORDER BY apellidop");
             if ($sql){
                 $rows = mysql_num_rows($sql);
                 while ($row = mysql_fetch_assoc($sql)){
@@ -166,7 +166,7 @@ $Colors  =  ARRAY(
                         $cargos[3]="Recepcionistas";
                         $cargos[4]="Doctores";
 			$drsarray = array();
-            $sql = mysql_query("SELECT * FROM users WHERE practica_ID='$practica_id' AND id IN ($sucursales) ORDER BY apellidop,eliminado");
+            $sql = mysqli_query("SELECT * FROM users WHERE practica_ID='$practica_id' AND id IN ($sucursales) ORDER BY apellidop,eliminado");
             if ($sql){
                 //$rows = mysql_num_rows($sql);
                 $set=array();
@@ -268,7 +268,7 @@ $Colors  =  ARRAY(
                             all:true,
                                 <?php
                                 $pacientesarray = array();
-                                $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' ORDER BY apellidop");
+                                $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' ORDER BY apellidop");
                                 if ($sql){
                                     $rows = mysql_num_rows($sql);
                                     while ($row = mysql_fetch_assoc($sql)){
@@ -282,7 +282,7 @@ $Colors  =  ARRAY(
                             all:true,
                                 <?php
                                 $drsarray = array();
-                                $sql = mysql_query("SELECT * FROM users WHERE practica_ID='$practica_id' AND eliminado='' ORDER BY apellidop");
+                                $sql = mysqli_query("SELECT * FROM users WHERE practica_ID='$practica_id' AND eliminado='' ORDER BY apellidop");
                                 if ($sql){
                                     $rows = mysql_num_rows($sql);
                                     while ($row = mysql_fetch_assoc($sql)){
@@ -527,7 +527,7 @@ $Colors  =  ARRAY(
                                         </option>
 <?php
 			$pacientesarray = array();
-            $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' ORDER BY apellidop");
+            $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' ORDER BY apellidop");
             if ($sql){
                 $rows = mysql_num_rows($sql);
                 while ($row = mysql_fetch_assoc($sql)){
@@ -547,7 +547,7 @@ $Colors  =  ARRAY(
                                         </option>
 <?php
 			$drsarray = array();
-            $sql = mysql_query("SELECT * FROM users WHERE practica_ID='$practica_id' AND eliminado='' ORDER BY apellidop");
+            $sql = mysqli_query("SELECT * FROM users WHERE practica_ID='$practica_id' AND eliminado='' ORDER BY apellidop");
             if ($sql){
                 $rows = mysql_num_rows($sql);
                 while ($row = mysql_fetch_assoc($sql)){

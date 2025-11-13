@@ -12,14 +12,14 @@ header('Content-Type: text/html; charset=iso-8859-1');
     <tr>
         <th>Fecha</th>
         <th>Paciente</th>
-        <th>Atendió</th>
-        <th>Ubicación</th>
+        <th>Atendiï¿½</th>
+        <th>Ubicaciï¿½n</th>
         <th>Comentarios</th>
         <th>Sumar Anticipo</th>
     </tr>
     <?php
     //foreach ($suspended_sales as $suspended_sale)
-    $query = mysql_query("select * from ospos_sales_suspended where practica_id='$practica_id' and pos_cierre is null");
+    $query = mysqli_query("select * from ospos_sales_suspended where practica_id='$practica_id' and pos_cierre is null");
     while($suspended_sale = mysql_fetch_array($query))
     {
         ?>

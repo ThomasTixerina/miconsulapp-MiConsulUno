@@ -2,7 +2,7 @@
 include("../db.php");
 ?>
 <?php
-$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo_id = $row["cargo"];
@@ -17,7 +17,7 @@ if(isset($_POST['actualizar'])){
     
     $direccion=$_POST['direccion'];
     $id_colonia=$_POST['id_colonia'];
-    $sql = mysql_query("SELECT `id`, `cp`, `colonia`, `municipio`, `estado` FROM colonias where id='$id_colonia'") or die(mysql_error());
+    $sql = mysqli_query("SELECT `id`, `cp`, `colonia`, `municipio`, `estado` FROM colonias where id='$id_colonia'") or die(mysql_error());
     $row = mysql_fetch_assoc($sql);
     $city= $row['municipio'];
     $state= $row['estado'];    
@@ -26,7 +26,7 @@ if(isset($_POST['actualizar'])){
 
     $id=$_POST['expediente'];
 
-    $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE id='$id' AND practica_id='$practica_id'") or die(echo_json("error","Falta de colonia"));
+    $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE id='$id' AND practica_id='$practica_id'") or die(echo_json("error","Falta de colonia"));
     $row = mysql_fetch_assoc($sql);
     $adireccion= $row['direccion'];
     $acity= $row['municipio'];
@@ -37,15 +37,15 @@ if(isset($_POST['actualizar'])){
     $ubicacion1=$direccion.",".$colonia.",".$city.",".$state.",CP.".$cp;
     $ubicacion2=$adireccion.",".$acolonia.",".$acity.",".$astate.",CP.".$acp;
     
-    mysql_query("SET AUTOCOMMIT=0");
-    mysql_query("START TRANSACTION");
+    mysqli_query("SET AUTOCOMMIT=0");
+    mysqli_query("START TRANSACTION");
 
     
     
     
     
  
-$osposexpedientes = mysql_query("
+$osposexpedientes = mysqli_query("
 INSERT INTO trazabilidad
             (practica_id, `person_id`, `expediente_id`, `cambio`, `fecha`)
 VALUES ( '$practica_id', '$user_id', '$id', '".htmlDiff($ubicacion2,$ubicacion1)."', NOW());") or die(mysql_error());
@@ -55,11 +55,11 @@ VALUES ( '$practica_id', '$user_id', '$id', '".htmlDiff($ubicacion2,$ubicacion1)
     
     $id=$_POST['expediente'];
     
-    $osposexpedientes = mysql_query("update  ospos_expedientes set direccion='$direccion', colonia='$colonia',id_colonia='$id_colonia',municipio='$city',estado='$state',cp='$cp' where practica_id='$practica_id' and id='$id'")
+    $osposexpedientes = mysqli_query("update  ospos_expedientes set direccion='$direccion', colonia='$colonia',id_colonia='$id_colonia',municipio='$city',estado='$state',cp='$cp' where practica_id='$practica_id' and id='$id'")
         or die(echo_json("error","No fue posible la colonia nueva."));
 //    echo "update  ospos_expedientes set colonia='$colonia',id_colonia='$id_colonia',municipio='$city',estado='$state',cp='$cp' where practica_id='$practica_id' and id='$id'";
     if ($osposexpedientes){
-        mysql_query("COMMIT");
+        mysqli_query("COMMIT");
         echo '<div>Se actualizo correctamente la direcci&oacute;n</div>
         <script type="text/javascript">
            window.top.location.reload();
@@ -68,7 +68,7 @@ VALUES ( '$practica_id', '$user_id', '$id', '".htmlDiff($ubicacion2,$ubicacion1)
         
         ';
     } else {        
-        mysql_query("ROLLBACK");
+        mysqli_query("ROLLBACK");
         echo '<div>Error al actualizar actualizo correctamente la direcci&oacute;n</div>';
     }    
     
@@ -76,7 +76,7 @@ VALUES ( '$practica_id', '$user_id', '$id', '".htmlDiff($ubicacion2,$ubicacion1)
 } else{
 $id = $_GET["id"];
     
-        $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE id='$id' AND practica_id='$practica_id'");
+        $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE id='$id' AND practica_id='$practica_id'");
         $row = mysql_fetch_assoc($sql);
         $nombrepaciente = htmlentities($row["apellidop"]).' '.htmlentities($row["apellidom"]).', '.htmlentities($row["nombre"]);
         $expcreado = date("j \d\e M, Y (g:ia)",strtotime(htmlentities($row["fecha"])));
@@ -84,7 +84,7 @@ $id = $_GET["id"];
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Modificación de colonia</title>
+  <title>Modificaciï¿½n de colonia</title>
     <script type="text/javascript" src="../js/jquery.1.9.1.min.js"></script>
     <script type="text/javascript" src="../js/jquery-migrate1.1.1.js"></script>
 <link rel="stylesheet" type="text/css" media="screen" href="../css/buttons.css" />

@@ -3,7 +3,7 @@
 include("../db.php");
 include("../codigos.php");
 
-$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo = $row["cargo"];
@@ -262,7 +262,7 @@ if($_GET['action']=='save'){
     $zip= '';
 
     // colonias
-    $sql = mysql_query("SELECT `id`, `cp`, `colonia`, `municipio`, `estado`,`pais` FROM colonias where id='".$_POST['id_colonia']."'");
+    $sql = mysqli_query("SELECT `id`, `cp`, `colonia`, `municipio`, `estado`,`pais` FROM colonias where id='".$_POST['id_colonia']."'");
     if(mysql_num_rows($sql)>0){
         $row = mysql_fetch_assoc($sql);
         $city= $row['municipio'];
@@ -293,10 +293,10 @@ if($_GET['action']=='save'){
         'comments'=>$_POST['comments']
     );
 	
-	$resultado=mysql_query("INSERT INTO ospos_people (".implode(', ', array_keys($customers)).") VALUES ('".implode("', '", array_values($customers))."')");
+	$resultado=mysqli_query("INSERT INTO ospos_people (".implode(', ', array_keys($customers)).") VALUES ('".implode("', '", array_values($customers))."')");
 
     if(!mysql_error()){
-        $resultado=mysql_query("select max(person_id) from ospos_people where practica_id='$practica_id' and first_name='".strtoupper($_POST['first_name'])."' and  last_name='".strtoupper($_POST['last_name'])."' and phone_number='".$_POST['phone_number']."';");
+        $resultado=mysqli_query("select max(person_id) from ospos_people where practica_id='$practica_id' and first_name='".strtoupper($_POST['first_name'])."' and  last_name='".strtoupper($_POST['last_name'])."' and phone_number='".$_POST['phone_number']."';");
         $row = mysql_fetch_array($resultado);
         $persona_id=$row[0];
 
@@ -326,7 +326,7 @@ if($_GET['action']=='save'){
         'fecha'=>date("Y-m-d H:i:s")
     );
     
-	$resultado=mysql_query("INSERT INTO ospos_expedientes (".implode(', ', array_keys($expedientes_data)).") VALUES ('".implode("', '", array_values($expedientes_data))."')");
+	$resultado=mysqli_query("INSERT INTO ospos_expedientes (".implode(', ', array_keys($expedientes_data)).") VALUES ('".implode("', '", array_values($expedientes_data))."')");
 
 
     if(($_POST['first_name']!='')&&($_POST['last_name']!='') && $persona_id!='')

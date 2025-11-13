@@ -4,7 +4,7 @@ header('Content-Type: text/html; charset=utf-8');
 session_start();
 include ("db.php");
 
-$sql3 = mysql_query("SELECT userlimit,nombre FROM practica WHERE id='".$_SESSION["practica_id"]."'");
+$sql3 = mysqli_query("SELECT userlimit,nombre FROM practica WHERE id='".$_SESSION["practica_id"]."'");
 if (mysql_num_rows($sql3)>0){
     $row3 = mysql_fetch_assoc($sql3);
     $userlimit = $row3["userlimit"];
@@ -115,29 +115,29 @@ if (isset($_POST['nombre']) &&
     $password = md5($_POST['password']);
 
     //Check to see if username exists
-    $sql = mysql_query("SELECT * FROM users WHERE username = '" . $username ."'");
+    $sql = mysqli_query("SELECT * FROM users WHERE username = '" . $username ."'");
     if (mysql_num_rows($sql) > 0)
     {
         die(echo_json("error","Ya existe alguien registrado con ese nombre de usuario: <i>$username</i>."));
     }
-    $sql = mysql_query("SELECT * FROM users WHERE email = '" . $email . "'");
+    $sql = mysqli_query("SELECT * FROM users WHERE email = '" . $email . "'");
     if (mysql_num_rows($sql) > 0)
     {
         die(echo_json("error","Ya existe alguien registrado con ese correo electr&oacute;nico."));
     }
 
 
-    mysql_query("SET AUTOCOMMIT=0");
-    mysql_query("START TRANSACTION");
+    mysqli_query("SET AUTOCOMMIT=0");
+    mysqli_query("START TRANSACTION");
     
     
     if ($_SESSION["practica_id"]<>""){
         $practica_id = $_SESSION["practica_id"];
     } else {
-        $ospospractica = mysql_query("INSERT INTO practica (nombre, direccion, telefono, admin) 
+        $ospospractica = mysqli_query("INSERT INTO practica (nombre, direccion, telefono, admin) 
         VALUES ( '$nombrecon', '$direccioncon', '$telefonocon', '$username')") or
         die(echo_json("error","No fue posible registrar a $nombrecon en la base de datos."));
-        //$sql = mysql_query("SELECT * FROM practica WHERE admin = '" . $username . "'");
+        //$sql = mysqli_query("SELECT * FROM practica WHERE admin = '" . $username . "'");
         //$row = mysql_fetch_assoc($sql);
         //$practica_id = $row["id"];
         $practica_id = mysql_insert_id($con);
@@ -145,8 +145,8 @@ if (isset($_POST['nombre']) &&
         
         function array_categorias(){
             global $practica_id;
-            $sql = mysql_query("SELECT * FROM cat_materiales WHERE practica_id='$practica_id'") or die(echo_json("error","Error en la base de datos."));
-            $sql2 = mysql_query("SELECT * FROM cat_materiales WHERE practica_id=1") or die(echo_json("error","Error en la base de datos."));
+            $sql = mysqli_query("SELECT * FROM cat_materiales WHERE practica_id='$practica_id'") or die(echo_json("error","Error en la base de datos."));
+            $sql2 = mysqli_query("SELECT * FROM cat_materiales WHERE practica_id=1") or die(echo_json("error","Error en la base de datos."));
             if ($sql){
                 $categorias = array();
                 while ($row = mysql_fetch_assoc($sql)){
@@ -158,8 +158,8 @@ if (isset($_POST['nombre']) &&
         }
         function array_materiales(){
             global $practica_id;
-            $sql = mysql_query("SELECT * FROM materiales WHERE practica_id='$practica_id'") or die(echo_json("error","Error en la base de datos."));
-            $sql2 = mysql_query("SELECT * FROM materiales WHERE practica_id=1") or die(echo_json("error","Error en la base de datos."));
+            $sql = mysqli_query("SELECT * FROM materiales WHERE practica_id='$practica_id'") or die(echo_json("error","Error en la base de datos."));
+            $sql2 = mysqli_query("SELECT * FROM materiales WHERE practica_id=1") or die(echo_json("error","Error en la base de datos."));
             if ($sql){
                 $categorias = array();
                 while ($row = mysql_fetch_assoc($sql)){
@@ -181,7 +181,7 @@ if (isset($_POST['nombre']) &&
         
         
         function copy_master_table($table,$practica_id){
-            $sql = mysql_query("SELECT * FROM $table WHERE practica_id='1'");
+            $sql = mysqli_query("SELECT * FROM $table WHERE practica_id='1'");
             //$i=0;
             while ($row = mysql_fetch_assoc($sql)){
                 $row["practica_id"] = $practica_id;
@@ -197,55 +197,55 @@ if (isset($_POST['nombre']) &&
                 unset($row["supplier_id"]);
                 unset($row["item_number"]);
                 $sql2 = "INSERT INTO $table (".mysql_real_escape_string(implode(',',array_keys($row))).") VALUES (".("'".implode('\',\'',array_values($row))."'").")";
-                mysql_query($sql2) or die(echo_json("error","No fue posible registrar una copia de la base de datos maestra."));
+                mysqli_query($sql2) or die(echo_json("error","No fue posible registrar una copia de la base de datos maestra."));
                 
                 //echo $table=="ospos_items"?($i==0?$sql2:""):"";
                 //$i++;
             }
         }
 
-        $result = mysql_query("CALL copy_cat_materiales($practica_id)");
+        $result = mysqli_query("CALL copy_cat_materiales($practica_id)");
         if ($result === false){
             echo_json("error","Error llamando al SP copy_cat_materiales | DB Error: " . mysql_error());
             $safe_log_text = mysql_real_escape_string(mysql_error());
-            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+            mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
         }else{
-            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP copy_cat_materiales','success')");
+            mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP copy_cat_materiales','success')");
         }
-        $result = mysql_query("CALL copy_cat_tipo_usuarios($practica_id)");
+        $result = mysqli_query("CALL copy_cat_tipo_usuarios($practica_id)");
         if ($result === false){
             echo_json("error","Error llamando al SP copy_cat_tipo_usuarios | DB Error: " . mysql_error());
             $safe_log_text = mysql_real_escape_string(mysql_error());
-            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+            mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
         }else{
-            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP copy_cat_tipo_usuarios','success')");
+            mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP copy_cat_tipo_usuarios','success')");
         }
-        $result = mysql_query("CALL copy_especialidades($practica_id)");
+        $result = mysqli_query("CALL copy_especialidades($practica_id)");
         if ($result === false){
             echo_json("error","Error llamando al SP copy_especialidades | DB Error: " . mysql_error());
             $safe_log_text = mysql_real_escape_string(mysql_error());
-            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+            mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
         }else{
-            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP copy_especialidades','success')");
+            mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP copy_especialidades','success')");
         }
         if($_POST['db']=="1"){
 
-            $result = mysql_query("CALL copy_materiales($practica_id)");
+            $result = mysqli_query("CALL copy_materiales($practica_id)");
             if ($result === false){
                 echo_json("error","Error llamando al SP copy_materiales | DB Error: " . mysql_error());
                 $safe_log_text = mysql_real_escape_string(mysql_error());
-                mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+                mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
             }else{
-                mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP copy_materiales','success')");
+                mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP copy_materiales','success')");
             }
 
-            $result = mysql_query("CALL copy_ospos_items($practica_id)");
+            $result = mysqli_query("CALL copy_ospos_items($practica_id)");
             if ($result === false){
                 echo_json("error","Error llamando al SP copy_ospos_items | DB Error: " . mysql_error());
                 $safe_log_text = mysql_real_escape_string(mysql_error());
-                mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+                mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
             }else{
-                mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP copy_ospos_items','success')");
+                mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully called SP copy_ospos_items','success')");
             }
 
         }
@@ -264,7 +264,7 @@ if (isset($_POST['nombre']) &&
 		'address_1'=>"'".$direccion."'"
     );
     
-    $ospospeople = mysql_query("INSERT INTO ospos_people (".implode(',',array_keys($person_data)).") VALUES (".implode(',',array_values($person_data)).")")
+    $ospospeople = mysqli_query("INSERT INTO ospos_people (".implode(',',array_keys($person_data)).") VALUES (".implode(',',array_values($person_data)).")")
         or die(echo_json("error","Error al registrar a $nombre $apellidop en la base de datos."));
 	$inserted_id = mysql_insert_id();
         
@@ -272,18 +272,18 @@ if (isset($_POST['nombre']) &&
         $practica_id = $_SESSION["practica_id"];
         $sucursales = explode(",",$sucursal_id);
         foreach($sucursales as $value){
-            $sql = mysql_query("SELECT personal_ids FROM ospos_sucursales WHERE id='$value' AND practica_id='$practica_id'") or die(echo_json("error","123"));
+            $sql = mysqli_query("SELECT personal_ids FROM ospos_sucursales WHERE id='$value' AND practica_id='$practica_id'") or die(echo_json("error","123"));
             $row = mysql_fetch_assoc($sql);
             $personal_ids_orig = explode(",",$row["personal_ids"]);
             $pids = array_push($personal_ids_orig,(string)$inserted_id);
             $personal_ids_orig = array_unique($personal_ids_orig);
             $personal_ids = trim(str_replace(",,",",",implode(",",$personal_ids_orig)),",");
-            mysql_query("UPDATE ospos_sucursales SET personal_ids='$personal_ids' WHERE id='$value' AND practica_id='$practica_id'") or die(echo_json("error","aaa"));
+            mysqli_query("UPDATE ospos_sucursales SET personal_ids='$personal_ids' WHERE id='$value' AND practica_id='$practica_id'") or die(echo_json("error","aaa"));
             //echo $personal_ids;
             
         }
     } else {
-    $ospossucursal = mysql_query("INSERT INTO ospos_sucursales (nombre, direccion, telefono, practica_id, personal_ids)
+    $ospossucursal = mysqli_query("INSERT INTO ospos_sucursales (nombre, direccion, telefono, practica_id, personal_ids)
         VALUES ('$nombrecon', '$direccioncon', '$telefonocon', '$practica_id', '$inserted_id')") or
         die(echo_json("error","No fue posible registrar a $nombrecon en la base de datos."));
     }
@@ -294,27 +294,27 @@ if (isset($_POST['nombre']) &&
 		'username'=>"'".$username."'",
 		'password'=>"'".$password."'"
 	);
-    $osposemployees = mysql_query("INSERT INTO ospos_employees (".implode(',',array_keys($employee_data)).") VALUES (".implode(',',array_values($employee_data)).")")
+    $osposemployees = mysqli_query("INSERT INTO ospos_employees (".implode(',',array_keys($employee_data)).") VALUES (".implode(',',array_values($employee_data)).")")
         or die(echo_json("error","Error al registrar a ".$employee_data["username"].mysql_error()." en la base de datos."));
     //$inserted_id = mysql_insert_id();
-    $ospospermissions = mysql_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('sales','$inserted_id')")
+    $ospospermissions = mysqli_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('sales','$inserted_id')")
         or die(echo_json("error","Error al registrar los permisos en la base de datos."));
-    $ospospermissions2 = mysql_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('customers','$inserted_id')")
+    $ospospermissions2 = mysqli_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('customers','$inserted_id')")
         or die(echo_json("error","Error al registrar los permisos en la base de datos."));
     if ($cargo=="1" || $cargo=="2"){
-        $ospospermissions3 = mysql_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('reports','$inserted_id')")
+        $ospospermissions3 = mysqli_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('reports','$inserted_id')")
             or die(echo_json("error","Error al registrar los permisos en la base de datos."));
     } else {
         $ospospermissions3 = 1;
     }
     
-    $osposusers = mysql_query("INSERT INTO users (id,practica_id, cargo, nombre, apellidop, apellidom, email, username, password, direccion, telefono, celular, telefonoalt, nacimiento, genero,registerdate, eliminado) 
+    $osposusers = mysqli_query("INSERT INTO users (id,practica_id, cargo, nombre, apellidop, apellidom, email, username, password, direccion, telefono, celular, telefonoalt, nacimiento, genero,registerdate, eliminado) 
         VALUES ('$inserted_id', '$practica_id', '$cargo', '$nombre', '$apellidop', '$apellidom', '$email', '$username', '$password', '$direccion', '$telefono', '$celular', '$telefonoalt', '$nacimiento', '$genero', '$registerdate', '')")
          or die(echo_json("error","Error al registrar a $nombre $apellidop en la base de datos."));
     if ($osposusers && $ospospeople && $osposemployees && $ospospermissions && $ospospermissions2 && $ospospermissions3){
-        mysql_query("COMMIT");
+        mysqli_query("COMMIT");
     } else {        
-        mysql_query("ROLLBACK");
+        mysqli_query("ROLLBACK");
     }
     send_welcome($nombre,$apellidop,$genero,$username,$email,$nombre_clinica);
     echo echo_json("ok",$username);

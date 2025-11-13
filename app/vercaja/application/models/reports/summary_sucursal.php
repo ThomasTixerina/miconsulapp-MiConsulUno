@@ -14,7 +14,7 @@ class Summary_sucursal extends Report
 	
 	public function getData(array $inputs)
 	{
-            /*$sql = mysql_query("SELECT * FROM ospos_sales_items_temp");
+            /*$sql = mysqli_query("SELECT * FROM ospos_sales_items_temp");
             $row = mysql_fetch_assoc($sql);
             echo var_dump($row);
             while($row = mysql_fetch_assoc($sql)){

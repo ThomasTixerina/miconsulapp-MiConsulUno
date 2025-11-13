@@ -9,14 +9,14 @@
 include("../db.php");
 include("../codigos.php");
 
-$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo = $row["cargo"];
 $id = $row["id"];
 
 
-$sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id=$practica_id AND personal_ids LIKE '%$id%'") or die();
+$sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id=$practica_id AND personal_ids LIKE '%$id%'") or die();
 $sucursales = array();
 while ($row = mysql_fetch_assoc($sql)){
 //    $sucursales_ = array_merge($sucursales,explode(",",$row["personal_ids"]));
@@ -24,7 +24,7 @@ while ($row = mysql_fetch_assoc($sql)){
 }
 
 
-$sql = mysql_query("SELECT * FROM especialidades WHERE practica_id='$practica_id' ORDER BY especialidad") or die();
+$sql = mysqli_query("SELECT * FROM especialidades WHERE practica_id='$practica_id' ORDER BY especialidad") or die();
 $especialidades = array();
 while ($row = mysql_fetch_assoc($sql)){
 //    $sucursales_ = array_merge($sucursales,explode(",",$row["personal_ids"]));
@@ -59,7 +59,7 @@ include("partes/header.php");
 
     $sucursal_id=$_POST['sucursales'];
 
-    $sql = mysql_query("SELECT nombre FROM ospos_sucursales WHERE id='$sucursal_id'");
+    $sql = mysqli_query("SELECT nombre FROM ospos_sucursales WHERE id='$sucursal_id'");
     $row=mysql_fetch_array($sql);
     $sucursal_info=$row[0];
 
@@ -67,7 +67,7 @@ include("partes/header.php");
 
 
 
-    $sql = mysql_query("SELECT
+    $sql = mysqli_query("SELECT
     `ospos_sales_suspended`.`sale_id`
     , CONCAT( `ospos_expedientes`.`nombre`,' ', `ospos_expedientes`.`apellidop`, ' ',`ospos_expedientes`.`apellidom`) AS nombre
     , `ospos_sales_suspended`.`practica_id`
@@ -91,7 +91,7 @@ WHERE DATE(`ospos_sales_suspended_payments`.fecha) = '$dia'
     }
 
 
-    $sql = mysql_query("
+    $sql = mysqli_query("
     SELECT
         opciones.id,
         opciones.nombre_opcion,
@@ -124,7 +124,7 @@ WHERE DATE(`ospos_sales_suspended_payments`.fecha) = '$dia'
 
 
 
-    $sql = mysql_query("
+    $sql = mysqli_query("
     SELECT
         opciones.id,
         opciones.nombre_opcion,
@@ -151,7 +151,7 @@ while ($row=mysql_fetch_array($sql)){
 
 
 // todas las formas de cobrar
-    $sql = mysql_query("SELECT
+    $sql = mysqli_query("SELECT
 `lista_opciones`.`id`
 ,`lista_opciones`.`nombre_opcion`
 FROM `lista_opciones`
@@ -168,7 +168,7 @@ ORDER BY `lista_opciones`.`id`;");
 
 
 // comisiones
-    $sql = mysql_query("SELECT
+    $sql = mysqli_query("SELECT
     `ospos_sales`.`sucursal_id`
     , CONCAT( `users`.`nombre`,' '    , `users`.`apellidop`,' '    , `users`.`apellidom`) AS nombre
     , SUM(`ospos_sales_items`.`comision_servicio`) AS servicio
@@ -197,7 +197,7 @@ GROUP BY `ospos_sales`.`sucursal_id`, `ospos_sales`.`dr_id`, `users`.`nombre`, `
         $comisiones[]=$row;
     }
 
-    $sql = mysql_query("SELECT
+    $sql = mysqli_query("SELECT
      `referidos`.`doctor`
     , CONCAT( `users`.`nombre`,' '    , `users`.`apellidop`,' '    , `users`.`apellidom`) AS nombre
     , SUM(`ospos_sales_items`.`referido_servicio`) as rs

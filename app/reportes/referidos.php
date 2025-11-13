@@ -9,7 +9,7 @@
 include("../db.php");
 include("../codigos.php");
 
-$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo = $row["cargo"];
@@ -140,7 +140,7 @@ include("partes/header.php");
     $referidos=$_POST['referidos'];
 
 
-    $sql = mysql_query("SELECT
+    $sql = mysqli_query("SELECT
 `ospos_sales`.`sucursal_id`
   ,`ospos_sucursales`.`nombre`  as sucursal
     , `referidos`.`nombre`
@@ -183,7 +183,7 @@ FROM
     foreach($data['summary'] as $key=>$value)
     {
       //  print_r($value);
-        $sql = mysql_query("SELECT
+        $sql = mysqli_query("SELECT
     `ospos_sales_items`.`sale_id`
     , `ospos_items`.`name`
     , `ospos_sales_items`.`quantity_purchased`
@@ -242,6 +242,6 @@ FROM
 
 
 
-    tabulador_d('Reporte comisión por referido','<a href="'.$_SERVER['PHP_SELF'].'" >Regresar</a>',$headers,$summary_data,$details_data,$excel);
+    tabulador_d('Reporte comisiï¿½n por referido','<a href="'.$_SERVER['PHP_SELF'].'" >Regresar</a>',$headers,$summary_data,$details_data,$excel);
 }
 ?>

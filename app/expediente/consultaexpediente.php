@@ -42,13 +42,13 @@ if ($_GET["id"]<>""){
 <?php
     include("db.php");
     $id = htmlspecialchars_decode($_GET['id']);
-    $sql = mysql_query("SELECT cargo,practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+    $sql = mysqli_query("SELECT cargo,practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     $cargo_id = $row["cargo"];
     if (empty($practica_id)) die();
     if ($sql){
-        $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE id='$id' AND practica_id='$practica_id'");
+        $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE id='$id' AND practica_id='$practica_id'");
         $row = mysql_fetch_assoc($sql);
         $nombrepaciente = htmlentities($row["apellidop"]).' '.htmlentities($row["apellidom"]).', '.htmlentities($row["nombre"]);
         $expcreado = date("j \d\e M, Y (g:ia)",strtotime(htmlentities($row["fecha"])));

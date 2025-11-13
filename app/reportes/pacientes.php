@@ -9,14 +9,14 @@
 include("../db.php");
 include("../codigos.php");
 
-$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo = $row["cargo"];
 $id = $row["id"];
 
 
-$sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id=$practica_id AND personal_ids LIKE '%$id%'") or die();
+$sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id=$practica_id AND personal_ids LIKE '%$id%'") or die();
 $sucursales = array();
 while ($row = mysql_fetch_assoc($sql)){
 //    $sucursales_ = array_merge($sucursales,explode(",",$row["personal_ids"]));
@@ -24,7 +24,7 @@ while ($row = mysql_fetch_assoc($sql)){
 }
 
 
-$sql = mysql_query("SELECT * FROM especialidades WHERE practica_id='$practica_id' ORDER BY especialidad") or die();
+$sql = mysqli_query("SELECT * FROM especialidades WHERE practica_id='$practica_id' ORDER BY especialidad") or die();
 $especialidades = array();
 while ($row = mysql_fetch_assoc($sql)){
 //    $sucursales_ = array_merge($sucursales,explode(",",$row["personal_ids"]));
@@ -179,7 +179,7 @@ include("partes/header.php");
     $especialidades_tx.=')';
 
 
-    $sql = mysql_query("SELECT
+    $sql = mysqli_query("SELECT
      CONCAT( `ospos_expedientes`.`nombre`,' ', `ospos_expedientes`.`apellidop`,' ', `ospos_expedientes`.`apellidom`) AS paciente
     , `ospos_sales`.`sale_id`   AS pos
     , `ospos_items`.`name`   AS servicio

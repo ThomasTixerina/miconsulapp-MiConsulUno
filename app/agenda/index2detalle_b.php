@@ -16,7 +16,7 @@ $ffinal=$_REQUEST['ffinal'];
 
 
 
-$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 
@@ -123,7 +123,7 @@ if (empty($practica_id)) die();
             {
                 $filtro=($pacientes!='todos'?"and id='$pacientes'":""); 
                 $pacientesarray = array();
-                $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' $filtro ORDER BY apellidop");
+                $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' $filtro ORDER BY apellidop");
                         if ($sql){
                             $rows = mysql_num_rows($sql);
                             while ($row = mysql_fetch_assoc($sql)){
@@ -147,7 +147,7 @@ if (empty($practica_id)) die();
                    $filtro=" and id='$doctores'"; 
                     
                 } else {
-                   $sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' and id in ($sucursales)");
+                   $sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' and id in ($sucursales)");
                     if ($sql){
                         $personal = '';
                         while ($row = mysql_fetch_assoc($sql)){
@@ -167,7 +167,7 @@ if (empty($practica_id)) die();
                         }
                     }
 
-                    $resultado = mysql_query("SELECT id, eliminado FROM users WHERE ( cargo=2 or cargo=4) and id IN ($id_empleados)");
+                    $resultado = mysqli_query("SELECT id, eliminado FROM users WHERE ( cargo=2 or cargo=4) and id IN ($id_empleados)");
                     $id_empleados='';
                          if ($resultado){
                             while ($row = mysql_fetch_assoc($resultado)){
@@ -182,7 +182,7 @@ if (empty($practica_id)) die();
 
                    $drsarray = array();
 //                   echo "//SELECT * FROM users WHERE practica_id='$practica_id'  and eliminado=''  $filtro ORDER BY apellidop";
-                    $sql = mysql_query("SELECT * FROM users WHERE practica_id='$practica_id'  and eliminado=''  $filtro ORDER BY apellidop");
+                    $sql = mysqli_query("SELECT * FROM users WHERE practica_id='$practica_id'  and eliminado=''  $filtro ORDER BY apellidop");
                          if ($sql){
                             $rows = mysql_num_rows($sql);
                             while ($row = mysql_fetch_assoc($sql)){

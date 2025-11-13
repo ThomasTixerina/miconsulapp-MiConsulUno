@@ -1,7 +1,7 @@
 <?php
 header('Content-Type: text/html; charset=iso-8859-1');
 include("../db.php");
-$sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 if (empty($practica_id)) die();
@@ -9,7 +9,7 @@ if (empty($practica_id)) die();
 $numero= htmlentities($_POST['numero']);
 
 
-$sql = mysql_query("SELECT
+$sql = mysqli_query("SELECT
     `events_tt`.`start_date` AS fecha
     , CONCAT( `users`.`nombre`,' ' , `users`.`apellidop`,' ', `users`.`apellidom`) AS doctor
     , CONCAT( `ospos_expedientes`.`nombre`,' ' , `ospos_expedientes`.`apellidop`,' ' , `ospos_expedientes`.`apellidom`) AS paciente

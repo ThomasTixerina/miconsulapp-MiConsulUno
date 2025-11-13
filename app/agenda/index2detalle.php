@@ -1,6 +1,6 @@
 <?php
 include "../db.php";
-mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Entered index2detalle.php','info')");
+mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Entered index2detalle.php','info')");
 // variables 
 $listsucursal = htmlspecialchars_decode($_REQUEST['listsucursal']);
 $pacientes = $_REQUEST['pacientes'];
@@ -14,22 +14,22 @@ $cargos[2] = "Encargados";
 $cargos[3] = "Recepcionistas";
 $cargos[4] = "Doctores";
 
-mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here index2detalle.php','info')");
+mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Here index2detalle.php','info')");
 
-$sql = mysql_query("SELECT practica_id, cargo, id FROM users WHERE username = '" . $_SESSION["username"] . "' AND  password = '" . $_SESSION["password"] . "'") or die();
+$sql = mysqli_query("SELECT practica_id, cargo, id FROM users WHERE username = '" . $_SESSION["username"] . "' AND  password = '" . $_SESSION["password"] . "'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 
-mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here 2 index2detalle.php','info')");
+mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Here 2 index2detalle.php','info')");
 
 $cargo = $row["cargo"];
 $id = $row["id"];
 
 if (empty($practica_id)){
-    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Empty practica_id from index2detalle.php','error')");
+    mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Empty practica_id from index2detalle.php','error')");
     die();
 }else{
-    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Gathered practica_id successfully from index2detalle.php','info')");
+    mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Gathered practica_id successfully from index2detalle.php','info')");
 }
    
 ?>
@@ -160,13 +160,13 @@ if (empty($practica_id)){
 
         elements = [
             <?php
-            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here 4 index2detalle.php','info')");
+            mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Here 4 index2detalle.php','info')");
             $drsarray = array();
 
             if ($doctores != 'todos') {
                 $filtro = " and id='$doctores'";
             } else {
-                $sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' and id in ($sucursales)");
+                $sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' and id in ($sucursales)");
                 if ($sql) {
                     $personal = '';
                     while ($row = mysql_fetch_assoc($sql)) {
@@ -186,7 +186,7 @@ if (empty($practica_id)){
                     }
                 }
 
-                $resultado = mysql_query("SELECT id, eliminado FROM users WHERE ( cargo=2 or cargo=4) and id IN ($id_empleados)");
+                $resultado = mysqli_query("SELECT id, eliminado FROM users WHERE ( cargo=2 or cargo=4) and id IN ($id_empleados)");
                 $id_empleados = '';
                 if ($resultado) {
                     while ($row = mysql_fetch_assoc($resultado)) {
@@ -201,7 +201,7 @@ if (empty($practica_id)){
 
             $drsarray = array();
             //                   echo "//SELECT * FROM users WHERE practica_id='$practica_id'  and eliminado=''  $filtro ORDER BY apellidop";
-            $sql = mysql_query("SELECT * FROM users WHERE practica_id='$practica_id'  and eliminado=''  $filtro ORDER BY apellidop");
+            $sql = mysqli_query("SELECT * FROM users WHERE practica_id='$practica_id'  and eliminado=''  $filtro ORDER BY apellidop");
             if ($sql) {
                 $rows = mysql_num_rows($sql);
                 while ($row = mysql_fetch_assoc($sql)) {
@@ -550,7 +550,7 @@ $datos[] = array('key' => "red", 'label' => "Rojo");
 $datos[] = array('key' => "teal", 'label' => "Turquesa");
 $datos[] = array('key' => "#cccc00", 'label' => "Amarillo");
 
-mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In datos array from index2detalle.php','info')");
+mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('In datos array from index2detalle.php','info')");
 
 ?>
 
@@ -577,7 +577,7 @@ mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In datos array fr
         <label for="custom2">Hora </label>
         <select type="text" name="hora1" id="hora1" class="validate[required] ">
             <?php 
-            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In option selector from index2detalle.php','info')");
+            mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('In option selector from index2detalle.php','info')");
             for ($x = 8; $x < 22; $x++) {
                 echo "<option value='" . ($x < 10 ? '0' : '') . $x . ":00'>" . ($x < 10 ? '0' : '') . $x . ":00</option>";
                 echo "<option value='" . ($x < 10 ? '0' : '') . $x . ":15'>" . ($x < 10 ? '0' : '') . $x . ":15</option>";
@@ -588,7 +588,7 @@ mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In datos array fr
             ?> a
             <select type="text" name="hora2" id="hora2" class="validate[required] ">
                 <?php 
-                mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In option selector 2 from index2detalle.php','info')");
+                mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('In option selector 2 from index2detalle.php','info')");
                 for ($x = 8; $x < 22; $x++) {
                     echo "<option value='" . ($x < 10 ? '0' : '') . $x . ":00'>" . ($x < 10 ? '0' : '') . $x . ":00</option>";
                     echo "<option value='" . ($x < 10 ? '0' : '') . $x . ":15'>" . ($x < 10 ? '0' : '') . $x . ":15</option>";
@@ -613,7 +613,7 @@ mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In datos array fr
                 <label for="custom1">Color</label>
                 <select type="text" name="color" id="color" class="validate[required] ">
                     <?php
-                    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In foreach datos as clave from index2detalle.php','info')");
+                    mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('In foreach datos as clave from index2detalle.php','info')");
                     foreach ($datos as $clave => $fila) {
                         echo "<option value='" . $fila['key'] . "'>" . $fila['label'] . "</option>";
                     }

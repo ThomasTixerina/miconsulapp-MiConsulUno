@@ -11,7 +11,7 @@
 		$resultados = "[";
 		$quey = "SELECT * FROM ospos_expedientes where practica_id = 1 and( nombre LIKE '%".$paciente."%' or  apellidop LIKE '%".$paciente."%' or  apellidom LIKE '%".$paciente."%')";
 		$i = 0;
-		$result = mysql_query( $quey );
+		$result = mysqli_query( $quey );
 		
 		while ( $row = mysql_fetch_assoc( $result )){
 			//`id`, `practica_id`, `estatus`, `prioridad`, `fecha`, `nombre`, `apellidop`, `apellidom`, `direccion`, `telefono`, `celular`, `telefono2`, `ocupacion`, `nacimiento`, `genero`, `marital`, `peso`, `estatura`, `ref_nombre`, `ref_telefono`, `familiar_nombre`, `familiar_telefono`, `familiar_parentezco`, `motivo_consulta`, `padecimiento_actual`, `antec_personales`, `antec_familiares`, `presion`, `frecuencia_c`, `frecuencia_r`, `temperatura`, `constitucion`, `piel`, `cabeza`, `ojos`, `auditivo`, `respiratorio`, `cardiovascular`, `linfatico`, `renal`, `gastrointestinal`, `genitourinario`, `musculoesqueletico`, `endocrino`, `nervioso`, `odontograma`

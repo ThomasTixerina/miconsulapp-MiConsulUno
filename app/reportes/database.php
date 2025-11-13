@@ -3,7 +3,7 @@
 include("../db.php");
 include("../codigos.php");
 
-$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo = $row["cargo"];
@@ -24,7 +24,7 @@ switch($detalle){
         $search=htmlspecialchars_decode($_REQUEST['q']);
 
 
-        $resultado= mysql_query("SELECT * from `ospos_expedientes`
+        $resultado= mysqli_query("SELECT * from `ospos_expedientes`
          WHERE `practica_id` ='$practica_id' and id='$search'  ");
 
        $row= mysql_fetch_array($resultado);
@@ -37,7 +37,7 @@ switch($detalle){
 
         $likes=multilike("concat_ws(nombre,' ',apellidop,' ',apellidom)",$search);
 
-        $resultado= mysql_query("SELECT * FROM    `ospos_people`
+        $resultado= mysqli_query("SELECT * FROM    `ospos_people`
       INNER JOIN `ospos_expedientes`
         ON (`ospos_people`.`person_id` = `ospos_expedientes`.`id`)
         WHERE $likes  and `ospos_expedientes`.`practica_id` ='$practica_id'
@@ -61,7 +61,7 @@ switch($detalle){
 
         $likes=multilike("concat_ws(nombre,' ',apellidop,' ',apellidom)",$search);
 
-        $resultado= mysql_query("SELECT * FROM `users`
+        $resultado= mysqli_query("SELECT * FROM `users`
         WHERE $likes  and `practica_id` ='$practica_id' ORDER BY `apellidop` ASC");
 
         while($row= mysql_fetch_array($resultado)){
@@ -79,14 +79,14 @@ switch($detalle){
     case 'referidos':{
         $search=htmlspecialchars_decode($_REQUEST['q']);
         $likes=multilike("nombre",$search);
-        $resultado= mysql_query("SELECT `id`, `practica_id`, `nombre`, `ubicacion`, `activo` from referidos
+        $resultado= mysqli_query("SELECT `id`, `practica_id`, `nombre`, `ubicacion`, `activo` from referidos
         WHERE $likes  and `practica_id` ='$practica_id' and activo=1 ORDER BY `nombre` ASC");
         $suggestions[]=  '0|Todos';
         while($row= mysql_fetch_array($resultado)){
             $suggestions[]=  $row['id'].'|'.$row['nombre'].'('.$row['ubicacion'].')';
         }
         $likes=multilike("concat(`users`.`nombre`,' ', `users`.`apellidop`, ' ' , `users`.`apellidom`)",$search);
-        $resultado= mysql_query("SELECT `referidos`.`id` , concat(`users`.`nombre`,' ', `users`.`apellidop`, ' ' , `users`.`apellidom`) as doctornombre
+        $resultado= mysqli_query("SELECT `referidos`.`id` , concat(`users`.`nombre`,' ', `users`.`apellidop`, ' ' , `users`.`apellidom`) as doctornombre
               FROM     `referidos`
               inner JOIN `users`
               ON (`referidos`.`practica_id` = `users`.`practica_id`)
@@ -120,7 +120,7 @@ $drsarray = array();
 if($doctores!='todos'){
     $filtro=" and id='$doctores'";
 } else {
-    $sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' and id in ($sucursales)");
+    $sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' and id in ($sucursales)");
     if ($sql){
         $personal = '';
         while ($row = mysql_fetch_assoc($sql)){
@@ -140,7 +140,7 @@ if($doctores!='todos'){
         }
     }
 
-    $resultado = mysql_query("SELECT id, eliminado FROM users WHERE ( cargo=2 or cargo=4) and id IN ($id_empleados)");
+    $resultado = mysqli_query("SELECT id, eliminado FROM users WHERE ( cargo=2 or cargo=4) and id IN ($id_empleados)");
     $id_empleados='';
     if ($resultado){
         while ($row = mysql_fetch_assoc($resultado)){
@@ -155,7 +155,7 @@ if($doctores!='todos'){
 
         $suggestions = array();
 //                   echo "//SELECT * FROM users WHERE practica_id='$practica_id'  and eliminado=''  $filtro ORDER BY apellidop";
-$sql = mysql_query("SELECT * FROM users WHERE practica_id='$practica_id'  and eliminado='' and $likes $filtro ORDER BY apellidop");
+$sql = mysqli_query("SELECT * FROM users WHERE practica_id='$practica_id'  and eliminado='' and $likes $filtro ORDER BY apellidop");
 if ($sql){
     $rows = mysql_num_rows($sql);
     while ($row = mysql_fetch_assoc($sql)){
@@ -169,7 +169,7 @@ if ($sql){
     case 'eldoctor':{
 
         $search=htmlspecialchars_decode($_REQUEST['q']);
-        $resultado= mysql_query("SELECT * FROM `users`  WHERE `practica_id` ='$practica_id' and id='$search' ");
+        $resultado= mysqli_query("SELECT * FROM `users`  WHERE `practica_id` ='$practica_id' and id='$search' ");
 
         $row= mysql_fetch_array($resultado);
         echo $row['nombre'].' '. $row['apellidop'].' '.$row['apellidom'];

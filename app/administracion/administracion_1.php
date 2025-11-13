@@ -4,7 +4,7 @@ defined('_JEXEC') or die;
 
 include("db.php");
 
-$sql = mysql_query("SELECT practica_id,cargo FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id,cargo FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 if ($row["cargo"]<>"1") die;
@@ -133,11 +133,11 @@ else if ($_GET["t"]=="materiales"){ //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
 }
 else if ($_GET["t"]=="especialidades"){  //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@   ESPECIALIDADES
-    $sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+    $sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
-    $sql = mysql_query("SELECT * FROM especialidades WHERE practica_id=1 ORDER BY especialidad");
+    $sql = mysqli_query("SELECT * FROM especialidades WHERE practica_id=1 ORDER BY especialidad");
     if ($sql){
         echo '<ul id="especialidades"><li class="adminheading"><b>Especialidades:</b></li>';
         while ($row = mysql_fetch_assoc($sql)){
@@ -462,7 +462,7 @@ $(document).ready(function() {
 	</script>
     
     <?php
-    $sql = mysql_query("SELECT * FROM cat_tipo_usuarios WHERE practica_id='$practica_id'");
+    $sql = mysqli_query("SELECT * FROM cat_tipo_usuarios WHERE practica_id='$practica_id'");
     if ($sql){
         $cargos = array();
         while ($row = mysql_fetch_assoc($sql)){
@@ -532,7 +532,7 @@ $(document).ready(function() {
 					</td>
 					<td class="field">
                         <?php
-                        $sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id'");
+                        $sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id'");
                         if ($sql){
                             $sucursales = array();
                             while ($row = mysql_fetch_assoc($sql)){
@@ -814,7 +814,7 @@ else if ($_GET["t"]=="doctores"){  //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ 
                   <optgroup label="Seleccione el doctor">
                   <?php
                     $query = "SELECT id, nombre, apellidop, apellidom FROM users where cargo in (1,2,4) and practica_id='$practica_id'";
-                    $result = mysql_query( $query );
+                    $result = mysqli_query( $query );
                     while($row = mysql_fetch_assoc($result)){
                         echo '<option value="'.$row['id'].'" '.((isset($_POST['line']) && $_POST['line'] == $row['id'] ) ? 'selected' : '' ).'>'.utf8_encode($row['nombre']).' '.utf8_encode($row['apellidop']).' '.utf8_encode($row['apellidom']).'</option>';
                     }

@@ -11,7 +11,7 @@ function addPracticaID($action){
     global $practica_id;
     $action->set_value("practica_id",$practica_id);
         $pid = $action->get_value("section2_id");
-        $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' AND id=$pid");
+        $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' AND id=$pid");
         $row = mysql_fetch_assoc($sql);
     $action->set_value("telefono",$row["telefono"]);
     $action->set_value("celular",$row["celular"]);
@@ -20,7 +20,7 @@ function addPracticaID($action){
 
 
 $res = $con;
-$sql = mysql_query("SELECT practica_id,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 if (empty($practica_id)) die();
@@ -56,13 +56,13 @@ if(isset($_REQUEST['finicio'])){
 
     $filtro.=($pacientes!='todos'?"and section2_id='$pacientes'":""); 
 
-    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('HERE', 'info')");
+    mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('HERE', 'info')");
 
     if($doctores!='todos'){
        $filtro.=" and section_id='$doctores'"; 
         
     } else {
-       $sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' and id in ($sucursales)");
+       $sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' and id in ($sucursales)");
         if ($sql){
             $personal = '';
             while ($row = mysql_fetch_assoc($sql)){
@@ -82,7 +82,7 @@ if(isset($_REQUEST['finicio'])){
             }
         }
 
-        $resultado = mysql_query("SELECT id, eliminado FROM users WHERE (cargo=2 or  cargo=4) and id IN ($id_empleados)");
+        $resultado = mysqli_query("SELECT id, eliminado FROM users WHERE (cargo=2 or  cargo=4) and id IN ($id_empleados)");
         $id_empleados='';
         if ($resultado){
             while ($row = mysql_fetch_assoc($resultado)){

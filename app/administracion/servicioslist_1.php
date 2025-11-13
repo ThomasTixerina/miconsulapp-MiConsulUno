@@ -1,11 +1,11 @@
 <?php
 include("db.php");
-$sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 if (empty($practica_id)) die();
 
-$sql = mysql_query("SELECT * FROM especialidades WHERE practica_id=1");//'$practica_id'");
+$sql = mysqli_query("SELECT * FROM especialidades WHERE practica_id=1");//'$practica_id'");
 if ($sql){
     $especialidades = array();
     while ($row = mysql_fetch_assoc($sql)){

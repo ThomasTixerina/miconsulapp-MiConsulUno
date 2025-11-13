@@ -1,6 +1,6 @@
 <?php
 include("../db.php");
-$sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 if (empty($practica_id)) die();
@@ -19,7 +19,7 @@ if( $nombre=='' || $apellidop==''  || $apellidom==''   ||
 
 
 
-$sql = mysql_query("SELECT * FROM ospos_expedientes WHERE practica_id='$practica_id'
+$sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE practica_id='$practica_id'
                     and (nombre='$nombre' and apellidop='$apellidop' and apellidom='$apellidom' ) ");
 $numero = mysql_num_rows($sql);
 
@@ -28,7 +28,7 @@ if ($numero>0){
      exit();
 }else {
     if($email=='' || $email=='na' || $email=='NA' || $email=='Email') exit();
-    $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE practica_id='$practica_id' and email='$email'");
+    $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE practica_id='$practica_id' and email='$email'");
     $numero = mysql_num_rows($sql);
      if ($numero>0){
          echo 'correo';

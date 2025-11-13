@@ -1,6 +1,6 @@
 <?php
 include("../db.php");
-$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo_id = $row["cargo"];
@@ -13,7 +13,7 @@ if(isset($_POST['password'])){
     $email=mysql_real_escape_string($_POST['email']);
     $nacimiento=mysql_real_escape_string($_POST['nacimiento']);
 
-    $sql2 = mysql_query("update users set password='$pass',email='$email' ,nacimiento='$nacimiento'  WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'");
+    $sql2 = mysqli_query("update users set password='$pass',email='$email' ,nacimiento='$nacimiento'  WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'");
 
     if(!$sql){
         $contenido=array();
@@ -22,7 +22,7 @@ if(isset($_POST['password'])){
         echo echo_json("error","No se recibio correctamente");
     } else{
 
-    $sql2 = mysql_query("update ospos_employees set password='$pass'  WHERE person_id='".$user_id."' ");
+    $sql2 = mysqli_query("update ospos_employees set password='$pass'  WHERE person_id='".$user_id."' ");
 
        echo echo_json("ok","Se grabo correctamente.");
     }

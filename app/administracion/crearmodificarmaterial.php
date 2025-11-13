@@ -1,7 +1,7 @@
 <?php
 if(isset($_POST['material_id'])){
     include("../db.php");
-    $sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+    $sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
@@ -18,7 +18,7 @@ if(isset($_POST['material_id'])){
     $fields = $fields."practica_id";
     $values = $values."'".$practica_id."'";
     
-    mysql_query("UPDATE materiales SET material='$material', categoria='$categoria', precio='$precio', unidad_trabajo='$unidad_trabajo', unidad_compra='$unidad_compra', unidad_compra_desc='$unidad_compra_desc' WHERE id='$material_id' AND practica_id='$practica_id'");
+    mysqli_query("UPDATE materiales SET material='$material', categoria='$categoria', precio='$precio', unidad_trabajo='$unidad_trabajo', unidad_compra='$unidad_compra', unidad_compra_desc='$unidad_compra_desc' WHERE id='$material_id' AND practica_id='$practica_id'");
     echo mysql_error();
     echo utf8_encode($material)." ";
 }

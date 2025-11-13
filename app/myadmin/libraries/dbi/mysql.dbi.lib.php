@@ -214,11 +214,11 @@ function PMA_DBI_select_db($dbname, $link = null)
 function PMA_DBI_real_query($query, $link, $options)
 {
     if ($options == ($options | PMA_DBI_QUERY_STORE)) {
-        return mysql_query($query, $link);
+        return mysqli_query($query, $link);
     } elseif ($options == ($options | PMA_DBI_QUERY_UNBUFFERED)) {
         return mysql_unbuffered_query($query, $link);
     } else {
-        return mysql_query($query, $link);
+        return mysqli_query($query, $link);
     }
 }
 

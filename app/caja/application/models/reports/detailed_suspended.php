@@ -26,7 +26,7 @@ class Detailed_suspended extends Report
             $this->load->model('Employee');
 		$data['user_info']=$this->Employee->get_logged_in_employee_info();
                 $practica_id = $data['user_info']->practica_id;
-            /*$sql = mysql_query("SELECT ospos_sales_items_temp.sale_id, sum(distinct total) as total, sum(distinct quantity_purchased) as quantity_purchased, sum(distinct comision) as comision, sum(restamaterial) as restamaterial FROM ospos_sales_items_temp LEFT OUTER JOIN ospos_sales_comisiones ON ospos_sales_items_temp.sale_id=ospos_sales_comisiones.sale_id group by ospos_sales_items_temp.sale_id");
+            /*$sql = mysqli_query("SELECT ospos_sales_items_temp.sale_id, sum(distinct total) as total, sum(distinct quantity_purchased) as quantity_purchased, sum(distinct comision) as comision, sum(restamaterial) as restamaterial FROM ospos_sales_items_temp LEFT OUTER JOIN ospos_sales_comisiones ON ospos_sales_items_temp.sale_id=ospos_sales_comisiones.sale_id group by ospos_sales_items_temp.sale_id");
 
             while($row = mysql_fetch_assoc($sql)){
             

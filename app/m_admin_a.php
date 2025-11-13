@@ -552,7 +552,7 @@ function dbq($s){
 
 function db_query($sql, $dbh1=NULL, $skiperr=0){
  $dbh1=db_checkconnect($dbh1, $skiperr);
- $sth=@mysql_query($sql, $dbh1);
+ $sth=@mysqli_query($sql, $dbh1);
  if (!$sth && $skiperr) return;
  if (!$sth) die("Error in DB operation:<br>\n".mysql_error($dbh1)."<br>\n$sql");
  return $sth;

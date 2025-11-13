@@ -168,11 +168,11 @@ class DBIMysql implements DBIExtension
     public function realQuery($query, $link, $options)
     {
         if ($options == ($options | DatabaseInterface::QUERY_STORE)) {
-            return mysql_query($query, $link);
+            return mysqli_query($query, $link);
         } elseif ($options == ($options | DatabaseInterface::QUERY_UNBUFFERED)) {
             return mysql_unbuffered_query($query, $link);
         } else {
-            return mysql_query($query, $link);
+            return mysqli_query($query, $link);
         }
     }
 

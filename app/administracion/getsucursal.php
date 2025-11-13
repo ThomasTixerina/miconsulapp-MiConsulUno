@@ -3,13 +3,13 @@ if(isset($_POST['id']))
 {
     $id = substr(htmlspecialchars_decode($_POST['id']),11);
     include("../db.php");
-    $sql = mysql_query("SELECT practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+    $sql = mysqli_query("SELECT practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
 
     
-    $sql = mysql_query("SELECT * FROM ospos_sucursales WHERE id='$id' AND practica_id='$practica_id'");
+    $sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE id='$id' AND practica_id='$practica_id'");
     if ($sql && mysql_num_rows($sql)>0){
         $row = mysql_fetch_assoc($sql);
         ?>

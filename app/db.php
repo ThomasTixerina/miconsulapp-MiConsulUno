@@ -40,13 +40,13 @@ if (!function_exists('user_login')){
         $username = mysql_real_escape_string($username);
         $password = md5($password);
         //begin the query
-        $sql = mysql_query("SELECT * FROM users WHERE username = '".$username."' AND password = '".$password."' LIMIT 1") or die(mysql_error());
+        $sql = mysqli_query("SELECT * FROM users WHERE username = '".$username."' AND password = '".$password."' LIMIT 1") or die(mysql_error());
         
         //check to see how many rows were returned
         $rows = mysql_num_rows($sql);
         $row = mysql_fetch_assoc($sql);
 
-        $sql = mysql_query("SELECT * FROM practica WHERE id='".$row["practica_id"]."'");
+        $sql = mysqli_query("SELECT * FROM practica WHERE id='".$row["practica_id"]."'");
         $rowscon = mysql_num_rows($sql);
         $rowcon = mysql_fetch_assoc($sql);
         if ($rows<=0 || $rowscon<=0){
@@ -71,7 +71,7 @@ if (!function_exists('user_login')){
 if (!function_exists('DBGetField')){
     function DBGetField($table, $field, $condition = 1){
     	$query = "SELECT ".$field." FROM ".$table." WHERE ".$condition ;
-    	$row = mysql_fetch_array(mysql_query($query));
+    	$row = mysql_fetch_array(mysqli_query($query));
     	return $row[$field];
     }
 }
@@ -82,8 +82,8 @@ if (!function_exists('getAllFieldInArray')) {
     	$i=0;
     	$query = "SELECT ".$field." from ".$table." WHERE ".$condition;
         $log_query = "INSERT INTO logging(log_text, error_type) VALUES('Reading into table " . $table . "', 'info')";
-        mysql_query($log_query); 
-    	$result = mysql_query($query);
+        mysqli_query($log_query); 
+    	$result = mysqli_query($query);
     	while($row = mysql_fetch_assoc($result)){
     		$arrayFields[$i] = $row[$field];
     		$i++;
