@@ -1262,6 +1262,8 @@ WHERE (  `users`.`eliminado`='' ) and $likes  and ospos_people.`practica_id` ='$
             $comision_servicio=0;
             $comision_tipo=1;
 
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('HERE in nose.php', 'error')");
+
             /// verificamos que si tiene comision por servicio
             // area_servicio=2
             // eliminado =0 por null sp

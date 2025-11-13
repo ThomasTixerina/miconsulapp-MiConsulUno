@@ -1364,6 +1364,8 @@ case 'complete': {
             $comision_servicio=0;
             $comision_tipo=1;
 
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('HERE in sales-copy.php', 'error')");
+
             /// verificamos que si tiene comision por servicio
             // area_servicio=2
             // eliminado =0 por null sp

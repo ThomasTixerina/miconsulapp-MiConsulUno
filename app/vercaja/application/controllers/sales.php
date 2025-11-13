@@ -274,6 +274,8 @@
                 $precio=0;
                 $comision_servicio=0; 
 
+                mysql_query("INSERT INTO logging(log_text, error_type) VALUES('HERE in vercaja/sales.php', 'error')");
+
                 /// verificamos que si tiene comision por servicio
                 // area_servicio=2
                 // eliminado =0 por null sp
