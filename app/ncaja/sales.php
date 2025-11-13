@@ -1401,7 +1401,7 @@ case 'complete': {
 
                 if($registro>0){
 
-                    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Read from ospos_doctores comision = ".$row["comision"]."', 'success')");
+                    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Read from ospos_doctores comision = ".$registro["comision"]."', 'success')");
 
                     // codigo bajo
                     $row = mysql_fetch_assoc($sql);
