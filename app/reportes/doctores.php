@@ -217,7 +217,7 @@ FROM
             and `ospos_sales`.`sucursal_id`='{$row['sucursal_id']}'
             and `referidos`.`doctor`='{$row['dr_id']}'
             and ospos_sales.status=1
-            GROUP BY `referidos`.`doctor`;
+            GROUP BY `referidos`.`doctor`, users`.`nombre`, `users`.`apellidop`, `users`.`apellidom`;
 
                 ");
 
