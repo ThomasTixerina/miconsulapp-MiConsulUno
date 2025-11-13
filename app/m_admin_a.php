@@ -510,7 +510,7 @@ function print_cfg(){
 function db_connect($nodie=0){
  global $dbh,$DB,$err_msg;
 
- $dbh=@mysqli_connect($DB['host'].($DB['port']?":$DB[port]":''),$DB['user'],$DB['pwd']);
+ $dbh=@mysql_connect($DB['host'].($DB['port']?":$DB[port]":''),$DB['user'],$DB['pwd']);
  if (!$dbh) {
     $err_msg='Cannot connect to the database because: '.mysql_error();
     if (!$nodie) die($err_msg);
