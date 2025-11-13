@@ -10,7 +10,7 @@
 include("../codigos.php");
 include("../db.php");
 
-$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 // $practica_id = $row["practica_id"];
 $practica_id = $_SESSION["practica_id"];
@@ -18,7 +18,7 @@ $cargo = $row["cargo"];
 $id = $row["id"];
 
 
-$sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id=$practica_id AND personal_ids LIKE '%$id%'") or die();
+$sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id=$practica_id AND personal_ids LIKE '%$id%'") or die();
 $sucursales = array();
 while ($row = mysql_fetch_assoc($sql)){
 //    $sucursales_ = array_merge($sucursales,explode(",",$row["personal_ids"]));
@@ -26,7 +26,7 @@ while ($row = mysql_fetch_assoc($sql)){
 }
 
 
-$sql = mysqli_query("SELECT * FROM especialidades WHERE practica_id='$practica_id' ORDER BY especialidad") or die();
+$sql = mysql_query("SELECT * FROM especialidades WHERE practica_id='$practica_id' ORDER BY especialidad") or die();
 $especialidades = array();
 while ($row = mysql_fetch_assoc($sql)){
 //    $sucursales_ = array_merge($sucursales,explode(",",$row["personal_ids"]));
@@ -167,15 +167,15 @@ include("partes/header.php");
                 `especialidades`.`especialidad`,
                 `ospos_items`.`name`,
                 `ospos_sucursales`.`nombre`;";
-    $sql = mysqli_query($query);
+    $sql = mysql_query($query);
 
 
     if ($sql === false){
         $safe_log_text = mysql_real_escape_string(mysql_error());
-        mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
         die("Error al recuperar datos de ospos_sales_items");
     }else {
-        mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully retrieved data from ospos_sales_items','success')");
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully retrieved data from ospos_sales_items','success')");
     }
 
     $datos = array();
@@ -201,14 +201,14 @@ include("partes/header.php");
                     and `ospos_sales`.practica_id= $practica_id
                     GROUP BY `ospos_sales`.practica_id;";
 
-    $total_sql = mysqli_query($total_query);
+    $total_sql = mysql_query($total_query);
 
     if ($total_sql === false){
         $safe_log_text = mysql_real_escape_string(mysql_error());
-        mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
         die("A critical database error occurred: " . $db_error);
     }else {
-        mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully retrieved data from ospos_sales_items total','success')");
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully retrieved data from ospos_sales_items total','success')");
     }
 
     $summary_data = array();

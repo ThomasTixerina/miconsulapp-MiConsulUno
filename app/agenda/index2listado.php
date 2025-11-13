@@ -2,7 +2,7 @@
     header("Content-Type: text/html; charset=iso-8859-1");    
 include("../db.php");
 
-$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo = $row["cargo"];
@@ -64,7 +64,7 @@ $colores['#cccc00']='#000000';
                 } 
                 
                 {
-                   $sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' and id in ($sucursales)");
+                   $sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' and id in ($sucursales)");
                     if ($sql){
                         $personal = '';
                         while ($row = mysql_fetch_assoc($sql)){
@@ -102,7 +102,7 @@ $colores['#cccc00']='#000000';
   ';
 
 
-                    $sql = mysqli_query("SELECT
+                    $sql = mysql_query("SELECT
     `events_tt`.`color`
     , DATE_FORMAT(`events_tt`.`start_date`, '%d-%m-%Y <br> %H:%i:%s') AS dd
     , CONCAT(`ospos_expedientes`.`apellidop` ,' ',`ospos_expedientes`.`apellidom`,' ', `ospos_expedientes`.`nombre`) AS paciente

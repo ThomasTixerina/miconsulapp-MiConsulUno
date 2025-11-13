@@ -460,7 +460,7 @@ $by_name=$resultado->result();
 		$query = $this->db->get_where('employees', array('username' => $username,'password'=>($password), 'deleted'=>0), 1);
 		if ($query->num_rows() ==1)
 		{
-                        $sql = mysqli_query("SELECT * FROM users WHERE username='$username'" );
+                        $sql = mysql_query("SELECT * FROM users WHERE username='$username'" );
                         $rowsql = mysql_fetch_assoc($sql);
                         $cargo = $rowsql["cargo"];
 			$row=$query->row();

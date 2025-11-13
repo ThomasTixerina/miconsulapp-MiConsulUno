@@ -62,7 +62,7 @@ class Customers extends Person_controller
         $zip= '';  
         
     // colonias
-        $sql = mysqli_query("SELECT `id`, `cp`, `colonia`, `municipio`, `estado`,`pais` FROM colonias where id='".$this->input->post('id_colonia')."'");
+        $sql = mysql_query("SELECT `id`, `cp`, `colonia`, `municipio`, `estado`,`pais` FROM colonias where id='".$this->input->post('id_colonia')."'");
         if(mysql_num_rows($sql)>0){    
         $row = mysql_fetch_assoc($sql);
         $city= $row['municipio'];

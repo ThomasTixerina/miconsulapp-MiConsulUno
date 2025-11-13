@@ -3,7 +3,7 @@ $id = htmlspecialchars_decode($_GET['id']);
 if ($_GET["crearplan"]=="1"){
     include ("../db.php");
     
-    $sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+    $sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
@@ -31,8 +31,8 @@ if ($_GET["crearplan"]=="1"){
 
 
 
-    mysqli_query("INSERT INTO plandetx ($fields) VALUES ($values)") or die();
-    $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE id = '$id' AND  practica_id = '$practica_id'") or die();
+    mysql_query("INSERT INTO plandetx ($fields) VALUES ($values)") or die();
+    $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE id = '$id' AND  practica_id = '$practica_id'") or die();
     $row = mysql_fetch_assoc($sql);
     $nombre = $row["nombre"];
     $apellidop = $row["apellidop"];
@@ -40,7 +40,7 @@ if ($_GET["crearplan"]=="1"){
 
     $plan_nombre=$_POST['plan_nombre'];
 
-    $osposexpedientes = mysqli_query("
+    $osposexpedientes = mysql_query("
 INSERT INTO trazabilidad
             (practica_id, `person_id`, `expediente_id`, `cambio`, `fecha`)
 VALUES ( '$practica_id', '".$_SESSION["userid"]."', '$id', 'Se agrego plan: $plan_nombre', NOW());") or die(mysql_error());
@@ -51,7 +51,7 @@ VALUES ( '$practica_id', '".$_SESSION["userid"]."', '$id', 'Se agrego plan: $pla
 } else {
 if ($_POST){
 	include ("../db.php");
-	$sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+	$sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 	$row = mysql_fetch_assoc($sql);
 	$practica_id = $row["practica_id"];
 	if (empty($practica_id)) die();
@@ -71,7 +71,7 @@ if ($_POST){
 	$values = $values.",'".$_SESSION["userid"]."'";
 	$fields = $fields.",fecha";
 	$values = $values.",'".date("Y-m-d H:i:s")."'";
-	mysqli_query("INSERT INTO plandetx ($fields) VALUES ($values)") or die();
+	mysql_query("INSERT INTO plandetx ($fields) VALUES ($values)") or die();
 	echo $nombre." ".$apellidop.(isset($apellidom)?" ".$apellidom:"");
 	
 	
@@ -141,7 +141,7 @@ $(document).ready(function() {
 
 
 <?php
-$sql = mysqli_query("SELECT practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+$sql = mysql_query("SELECT practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 if (empty($practica_id)) die();
@@ -331,7 +331,7 @@ if (data!='') {
 $zonas='                <select id="zona" multiple size="10" >
 ';
 
-$sql = mysqli_query("SELECT * FROM `cat_zonas` WHERE  practica_id='$practica_id' ORDER BY nivel");
+$sql = mysql_query("SELECT * FROM `cat_zonas` WHERE  practica_id='$practica_id' ORDER BY nivel");
 if (mysql_num_rows($sql)>0){
     while ($row = mysql_fetch_assoc($sql)){
         $zonas .= '<option value="'.$row['id_pra'].'">'.htmlentities($row["categoria"]).'</option>';

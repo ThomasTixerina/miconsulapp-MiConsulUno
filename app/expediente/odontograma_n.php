@@ -83,12 +83,12 @@ function checar($cual){
 $id=161;
     define("_CONS",true);
     include("db.php");
-    $sql = mysqli_query("SELECT * FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+    $sql = mysql_query("SELECT * FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
     if ($sql){
-        $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE id='$id' AND practica_id='$practica_id'");
+        $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE id='$id' AND practica_id='$practica_id'");
         if (mysql_num_rows($sql)>0){
             $row = mysql_fetch_assoc($sql);
             $odontograma = explode(",",rtrim($row["odontograma"],","));

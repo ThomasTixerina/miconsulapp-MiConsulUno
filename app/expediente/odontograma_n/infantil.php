@@ -3,7 +3,7 @@ defined('_JEXEC') or die;
 include("db.php");
 ?>
 <?php
-$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo_id = $row["cargo"];

@@ -54,7 +54,7 @@
               <option value="0">Seleccione el doctorss</option>
               <?php
 				$query = "SELECT id, nombre FROM users where cargo in (1,4) and practica_id=".$_SESSION["practica_id"]."";
-				$result = mysqli_query( $query );
+				$result = mysql_query( $query );
 				while($row = mysql_fetch_assoc($result)){
 					echo '<option value="'.$row['id'].'" '.((isset($_POST['line']) && $_POST['line'] == $row['id'] ) ? 'selected' : '' ).'>'.$row['nombre'].'</option>';
 				}

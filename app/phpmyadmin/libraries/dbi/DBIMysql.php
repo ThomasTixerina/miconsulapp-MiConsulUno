@@ -168,11 +168,11 @@ class DBIMysql implements DBIExtension
     public function realQuery($query, $link, $options)
     {
         if ($options == ($options | DatabaseInterface::QUERY_STORE)) {
-            return mysqli_query($query, $link);
+            return mysql_query($query, $link);
         } elseif ($options == ($options | DatabaseInterface::QUERY_UNBUFFERED)) {
             return mysql_unbuffered_query($query, $link);
         } else {
-            return mysqli_query($query, $link);
+            return mysql_query($query, $link);
         }
     }
 
@@ -369,7 +369,7 @@ class DBIMysql implements DBIExtension
      *
      * @return array meta info for fields in $result
      *
-     * @todo add missing keys like in mysqli_query (decimals)
+     * @todo add missing keys like in mysql_query (decimals)
      */
     public function getFieldsMeta($result)
     {

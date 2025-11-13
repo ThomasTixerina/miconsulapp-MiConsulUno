@@ -19,7 +19,7 @@ header('Content-Type: text/html; charset=iso-8859-1');
     </tr>
     <?php
     //foreach ($suspended_sales as $suspended_sale)
-    $query = mysqli_query("select * from ospos_sales_suspended where practica_id='$practica_id' and pos_cierre is null");
+    $query = mysql_query("select * from ospos_sales_suspended where practica_id='$practica_id' and pos_cierre is null");
     while($suspended_sale = mysql_fetch_array($query))
     {
         ?>

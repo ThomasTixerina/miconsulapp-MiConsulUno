@@ -1,6 +1,6 @@
 <?php
 include("../db.php");
-$sql = mysqli_query("SELECT practica_id,cargo FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysql_query("SELECT practica_id,cargo FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo = $row["cargo"];
@@ -71,7 +71,7 @@ if (empty($practica_id)) die();
 		pacientes = [ 
 			<?php
 			$pacientesarray = array();
-            $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' ORDER BY apellidop");
+            $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' ORDER BY apellidop");
             if ($sql){
                 $rows = mysql_num_rows($sql);
                 while ($row = mysql_fetch_assoc($sql)){
@@ -84,7 +84,7 @@ if (empty($practica_id)) die();
         elements = [
 			<?php
 			$drsarray = array();
-            $sql = mysqli_query("SELECT * FROM users WHERE practica_ID='$practica_id' ORDER BY apellidop");
+            $sql = mysql_query("SELECT * FROM users WHERE practica_ID='$practica_id' ORDER BY apellidop");
             if ($sql){
                 $rows = mysql_num_rows($sql);
                 while ($row = mysql_fetch_assoc($sql)){

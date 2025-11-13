@@ -1,7 +1,7 @@
 <?php
 if(isset($_POST['name'])){
     include("../db.php");
-    $sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+    $sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
@@ -18,31 +18,31 @@ if(isset($_POST['name'])){
     $fields = $fields."practica_id";
     $values = $values."'".$practica_id."'";
     
-    $set_autocommit = mysqli_query("SET AUTOCOMMIT=0");
+    $set_autocommit = mysql_query("SET AUTOCOMMIT=0");
     if ($set_autocommit === false){
         $safe_log_text = mysql_real_escape_string(mysql_error());
-        mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
     }else{
-        mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully changed autocommit', 'success')");
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully changed autocommit', 'success')");
     }
     
-    $start_transaction = mysqli_query("START TRANSACTION");
+    $start_transaction = mysql_query("START TRANSACTION");
     if ($set_autocommit === false){
-        mysqli_query("COMMIT");
+        mysql_query("COMMIT");
         $safe_log_text = mysql_real_escape_string(mysql_error());
-        mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
     }else{
-        mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully started transaction', 'success')");
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Successfully started transaction', 'success')");
     }
 
-    $crearservicio = mysqli_query("INSERT INTO ospos_items ($fields) VALUES ($values)") or die();
+    $crearservicio = mysql_query("INSERT INTO ospos_items ($fields) VALUES ($values)") or die();
     if ($crearservicio === false){
-        mysqli_query("ROLLBACK");
+        mysql_query("ROLLBACK");
         $safe_log_text = mysql_real_escape_string(mysql_error());
-        mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
     } else {    
-        mysqli_query("COMMIT");
-        mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('Inserted new servicio', 'success')"); 
+        mysql_query("COMMIT");
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Inserted new servicio', 'success')"); 
     }
 //    echo "INSERT INTO ospos_items ($fields) VALUES ($values)";
     echo utf8_encode($name);

@@ -14,7 +14,7 @@ for ($i=0; $i<count($databases['Name']); $i++)
 	}
 	if (isset($_POST['kill'.$i]))
 	{
-		$res=mysqli_query('DROP DATABASE `'.$databases['Name'][$i].'`') or die(mysql_error());
+		$res=mysql_query('DROP DATABASE `'.$databases['Name'][$i].'`') or die(mysql_error());
 		$dba='<p class="green">'.$lang['L_DB'].' '.$databases['Name'][$i].' '.$lang['L_INFO_DELETED'].'</p>';
 		SetDefault();
 		include ($config['files']['parameter']);
@@ -24,7 +24,7 @@ for ($i=0; $i<count($databases['Name']); $i++)
 	if (isset($_POST['optimize'.$i]))
 	{
 	    mysql_select_db($databases['Name'][$i], $config['dbconnection']);
-        $res=mysqli_query('SHOW TABLES FROM `'.$databases['Name'][$i].'`',$config['dbconnection']);
+        $res=mysql_query('SHOW TABLES FROM `'.$databases['Name'][$i].'`',$config['dbconnection']);
 		$tabellen='';
 		WHILE ($row=mysql_fetch_row($res))
 			$tabellen.='`'.$row[0].'`,';
@@ -32,7 +32,7 @@ for ($i=0; $i<count($databases['Name']); $i++)
 		if ($tabellen>"")
 		{
 			$query="OPTIMIZE TABLE ".$tabellen;
-			$res=mysqli_query($query) or die(mysql_error()."");
+			$res=mysql_query($query) or die(mysql_error()."");
 		}
 		$_GET['dbid']=$i;
 		$dba='<p class="green">'.$lang['L_DB'].' <b>'.$databases['Name'][$i].'</b> '.$lang['L_INFO_OPTIMIZED'].'.</p>';
@@ -74,7 +74,7 @@ for ($i=0; $i<count($databases['Name']); $i++)
 	else
 	{
 		mysql_select_db($databases['Name'][$i],$config['dbconnection']);
-		$tabellen=mysqli_query('SHOW TABLES FROM `'.$databases['Name'][$i].'`',$config['dbconnection']);
+		$tabellen=mysql_query('SHOW TABLES FROM `'.$databases['Name'][$i].'`',$config['dbconnection']);
 		$num_tables=mysql_num_rows($tabellen);
 		$tpl->assign_block_vars('ROW',array(
 			'ROWCLASS' => $rowclass,
@@ -101,7 +101,7 @@ if (isset($_GET['dbid']))
 	$dbid=$_GET['dbid'];
 
 	$numrows=0;
-	$res=@mysqli_query("SHOW TABLE STATUS FROM `".$databases['Name'][$dbid]."`");
+	$res=@mysql_query("SHOW TABLE STATUS FROM `".$databases['Name'][$dbid]."`");
 	mysql_select_db($databases['Name'][$dbid]);
 	if ($res) $numrows=mysql_num_rows($res);
 	$tpl->assign_vars(array(
@@ -123,7 +123,7 @@ if (isset($_GET['dbid']))
 			$row=mysql_fetch_array($res,MYSQL_ASSOC);
 			// Get nr of records -> need to do it this way because of incorrect returns when using InnoDBs
 			$sql_2="SELECT count(*) as `count_records` FROM `".$databases['Name'][$dbid]."`.`".$row['Name']."`";
-			$res2=@mysqli_query($sql_2);
+			$res2=@mysql_query($sql_2);
 			if ($res2===false)
 			{
 				$row['Rows']=0;
@@ -163,13 +163,13 @@ if (isset($_GET['dbid']))
 
 				if ($checkit==$row['Name']||$repair==1)
 				{
-					$tmp_res=mysqli_query("REPAIR TABLE `".$row['Name']."`");
+					$tmp_res=mysql_query("REPAIR TABLE `".$row['Name']."`");
 				}
 
 				if (($checkit==$row['Name']||$checkit=='ALL'))
 				{
 					// table needs to be checked
-					$tmp_res=mysqli_query('CHECK TABLE `'.$row['Name'].'`');
+					$tmp_res=mysql_query('CHECK TABLE `'.$row['Name'].'`');
 					if ($tmp_res)
 					{
 						$tmp_row=mysql_fetch_row($tmp_res);
@@ -186,9 +186,9 @@ if (isset($_GET['dbid']))
                 if ($enableKeys==$row['Name'] || $enableKeys=="ALL")
                 {
                     $sSql= "ALTER TABLE `".$databases['Name'][$dbid]."`.`".$row['Name']."` ENABLE KEYS";
-                    $tmp_res=mysqli_query($sSql);
+                    $tmp_res=mysql_query($sSql);
                 }
-                $res3=mysqli_query('SHOW INDEX FROM `'.$databases['Name'][$dbid]."`.`".$row['Name']."`");
+                $res3=mysql_query('SHOW INDEX FROM `'.$databases['Name'][$dbid]."`.`".$row['Name']."`");
                 WHILE ($row3 = mysql_fetch_array($res3, MYSQL_ASSOC))
                 {
                     if ($row3['Comment']=="disabled") {

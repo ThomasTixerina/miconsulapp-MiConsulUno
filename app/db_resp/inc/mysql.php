@@ -261,15 +261,15 @@ function MSD_mysql_connect($encoding='utf8', $keycheck_off=false, $actual_table=
 
 	if ($config['mysql_standard_character_set'] != $encoding)
 	{
-		$set_encoding=@mysqli_query('SET NAMES \'' . $encoding . '\'',$config['dbconnection']);
+		$set_encoding=@mysql_query('SET NAMES \'' . $encoding . '\'',$config['dbconnection']);
 		if ($set_encoding === false) $config['mysql_can_change_encoding']=false;
 		else $config['mysql_can_change_encoding']=true;
 	}
 	if ($keycheck_off) {
 	    // only called with this param when restoring
-	    mysqli_query('SET FOREIGN_KEY_CHECKS=0',$config['dbconnection']);
+	    mysql_query('SET FOREIGN_KEY_CHECKS=0',$config['dbconnection']);
 	    // also set SQL-Mode NO_AUTO_VALUE_ON_ZERO for magento users
-	    mysqli_query('SET SQL_MODE="NO_AUTO_VALUE_ON_ZERO"', $config['dbconnection']);
+	    mysql_query('SET SQL_MODE="NO_AUTO_VALUE_ON_ZERO"', $config['dbconnection']);
 	}
 	return $config['dbconnection'];
 }
@@ -293,7 +293,7 @@ function MSD_query($query, $error_output=true)
 	global $config;
 	if (!isset($config['dbconnection'])) MSD_mysql_connect();
 	//echo "<br>Query: ".htmlspecialchars($query);
-	$res=mysqli_query($query,$config['dbconnection']);
+	$res=mysql_query($query,$config['dbconnection']);
 	if (false === $res && $error_output) SQLError($query,mysql_error($config['dbconnection']));
 	return $res;
 
@@ -383,7 +383,7 @@ function getDBInfos()
 	for ($ii=0; $ii < count($databases['multi']); $ii++)
 	{
 		$dump['dbindex']=$flipped[$databases['multi'][$ii]];
-		$tabellen=mysqli_query('SHOW TABLE STATUS FROM `' . $databases['Name'][$dump['dbindex']] . '`',$config['dbconnection']) or die('getDBInfos: ' . mysql_error());
+		$tabellen=mysql_query('SHOW TABLE STATUS FROM `' . $databases['Name'][$dump['dbindex']] . '`',$config['dbconnection']) or die('getDBInfos: ' . mysql_error());
 		$num_tables=mysql_num_rows($tabellen);
 		// Array mit den gewünschten Tabellen zusammenstellen... wenn Präfix angegeben, werden die anderen einfach nicht übernommen
 		if ($num_tables > 0)
@@ -405,7 +405,7 @@ function getDBInfos()
                         && $databases['Name'][$dump['dbindex']]!='information_schema') {
                         mysql_select_db($databases['Name'][$dump['dbindex']]);
                         $opt = 'OPTIMIZE TABLE `' . $row['Name'] . '`';
-                        $res = mysqli_query('OPTIMIZE TABLE `' . $row['Name'] . '`');
+                        $res = mysql_query('OPTIMIZE TABLE `' . $row['Name'] . '`');
                         if ($res === false) {
                             die("Error in ".$opt." -> ".mysql_error());
                         }
@@ -436,7 +436,7 @@ function getDBInfos()
 
 					// Get nr of records -> need to do it this way because of incorrect returns when using InnoDBs
 					$sql_2="SELECT count(*) as `count_records` FROM `" . $databases['Name'][$dump['dbindex']] . "`.`" . $row['Name'] . "`";
-					$res2=@mysqli_query($sql_2);
+					$res2=@mysql_query($sql_2);
 					if ($res2 === false)
 					{
 						$read_error='(' . mysql_errno() . ') ' . mysql_error();

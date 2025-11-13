@@ -1,7 +1,7 @@
 <?php
 header('Content-Type: text/html; charset=utf-8');
 include ("../db.php");
-    $sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'")
+    $sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'")
         or die(echo_json("error","Usuario/contrase&ntilde; inv&aacute;lidos. Favor de desconectarse e ingresar de nuevo."));
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
@@ -20,14 +20,14 @@ if( $nombre=='' || $apellidop==''  || $apellidom==''  || $email=='' ||
    die(echo_json("error","No se lleno correctamente el nombre y el correo electronico."));
 }
 
-$sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE practica_id='$practica_id' 
+$sql = mysql_query("SELECT * FROM ospos_expedientes WHERE practica_id='$practica_id' 
                     and (nombre='$nombre' and apellidop='$apellidop' and apellidom='$apellidom' and email='$email') ");
 $numero = mysql_num_rows($sql);
 
 if ($numero>0){
     die(echo_json("error","Ya existe ese nombre completo con el mismo correo."));
 }else {
-    $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE practica_id='$practica_id' and email='$email'");
+    $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE practica_id='$practica_id' and email='$email'");
     $numero = mysql_num_rows($sql);
      if ($numero>0){
          die(echo_json("error","Ya existe ese correo electronico registrado."));
@@ -58,7 +58,7 @@ if ($numero>0){
     $zip= '';  
     
 // colonias
-    $sql = mysqli_query("SELECT `id`, `cp`, `colonia`, `municipio`, `estado`,pais FROM colonias where id='$id_colonia'")
+    $sql = mysql_query("SELECT `id`, `cp`, `colonia`, `municipio`, `estado`,pais FROM colonias where id='$id_colonia'")
         or die(echo_json("error","Falta de colonia"));
     if(mysql_num_rows($sql)>0){    
     $row = mysql_fetch_assoc($sql);
@@ -100,10 +100,10 @@ if ($numero>0){
     );
     
     
-    mysqli_query("SET AUTOCOMMIT=0");
-    mysqli_query("START TRANSACTION");
+    mysql_query("SET AUTOCOMMIT=0");
+    mysql_query("START TRANSACTION");
 
-    $ospospeople = mysqli_query("INSERT INTO ospos_people (".implode(',',array_keys($person_data)).") VALUES (".implode(',',array_values($person_data)).")")
+    $ospospeople = mysql_query("INSERT INTO ospos_people (".implode(',',array_keys($person_data)).") VALUES (".implode(',',array_values($person_data)).")")
         or die(echo_json("error","1 No fue posible registrar el expediente de <i>$nombre $apellidop</i> en la base de datos."));
 	$customer_data=array(
         'practica_id'=>"'".$practica_id."'",
@@ -111,17 +111,17 @@ if ($numero>0){
 		'account_number'=>"NULL",
 		'taxable'=>"'1'"
 	);
-    $osposcustomers = mysqli_query("INSERT INTO ospos_customers (".implode(',',array_keys($customer_data)).") VALUES (".implode(',',array_values($customer_data)).")")
+    $osposcustomers = mysql_query("INSERT INTO ospos_customers (".implode(',',array_keys($customer_data)).") VALUES (".implode(',',array_values($customer_data)).")")
         or die(echo_json("error","2No fue posible registrar el expediente de <i>$nombre $apellidop</i> en la base de datos."));
     $fields .=",id";
     $values .=",".$customer_data['person_id'];
-    $osposexpedientes = mysqli_query("INSERT INTO ospos_expedientes ($fields) VALUES ($values)")
+    $osposexpedientes = mysql_query("INSERT INTO ospos_expedientes ($fields) VALUES ($values)")
         or die(echo_json("error","No fue posible registrar el expediente de <i>$nombre $apellidop</i> en la base de datos<br>,".mysql_error()   ." Favor de ingresar examinaci�n dental."));
     
     if ($ospospeople && $osposcustomers && $osposexpedientes){
-        mysqli_query("COMMIT");
+        mysql_query("COMMIT");
     } else {        
-        mysqli_query("ROLLBACK");
+        mysql_query("ROLLBACK");
     }
     echo (json_encode(array_merge(json_decode(echo_json("ok",$nombre." ".$apellidop.(isset($apellidom)?" ".$apellidom:"")),true),array("id"=>$customer_data["person_id"]))));
 ?>

@@ -279,7 +279,7 @@
                 // eliminado =0 por null sp
                 //
 
-                $sql = mysqli_query("SELECT  comision,materiales,tipo,porcentaje FROM ospos_doctores 
+                $sql = mysql_query("SELECT  comision,materiales,tipo,porcentaje FROM ospos_doctores 
                     WHERE eliminado=0 and area_servicio=2 AND practica_id='$practica_id' AND id_doctor='$dr_id' AND FIND_IN_SET('".$servicio['item_id']."',array_area_serv)");
                 $registro=mysql_num_rows($sql);
                 if($registro>0){
@@ -296,7 +296,7 @@
                     // area_servicio=1
                     // eliminado =0 por null sp
                     // 
-                    $sql = mysqli_query("SELECT  comision,materiales,tipo,porcentaje FROM ospos_doctores 
+                    $sql = mysql_query("SELECT  comision,materiales,tipo,porcentaje FROM ospos_doctores 
                         WHERE eliminado=0 and area_servicio=1 AND practica_id='$practica_id' AND id_doctor='$dr_id' 
                         AND FIND_IN_SET('".$itemespecialidad."',array_area_serv)");
                     $registro=mysql_num_rows($sql);
@@ -323,11 +323,11 @@
 
                 if($comision!=0){
 
-                    $sql = mysqli_query("SELECT * FROM ospos_items WHERE item_id='".$servicio['item_id']."'");
+                    $sql = mysql_query("SELECT * FROM ospos_items WHERE item_id='".$servicio['item_id']."'");
                     $row = mysql_fetch_assoc($sql);
                     $materiales_usados=0;
 //                    echo "SELECT * FROM materiales WHERE FIND_IN_SET(id,".$row['materiales'].") <br>";
-                    $sql2 = mysqli_query("SELECT * FROM materiales WHERE FIND_IN_SET(id,'".$row['materiales']."')");
+                    $sql2 = mysql_query("SELECT * FROM materiales WHERE FIND_IN_SET(id,'".$row['materiales']."')");
                     while($row2 = mysql_fetch_assoc($sql2)){
                         $materiales_usados=$materiales_usados+$row2["precio"]*$row2["unidad_compra"]/$row2["unidad_trabajo"];
                     }

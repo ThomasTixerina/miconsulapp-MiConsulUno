@@ -5,7 +5,7 @@ header('Content-type: application/json');
 include("../db.php");
 ?>
 <?php
-$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo_id = $row["cargo"];
@@ -25,7 +25,7 @@ if (empty($practica_id)) die();
  if($n==1){
     $filtro=($pacientes!='todos'?"and id='$pacientes'":""); 
     $pacientesarray = array();
-    $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' $filtro ORDER BY apellidop");
+    $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE practica_ID='$practica_id' $filtro ORDER BY apellidop");
             if ($sql){
                 $rows = mysql_num_rows($sql);
                 while ($row = mysql_fetch_assoc($sql)){
@@ -39,7 +39,7 @@ if (empty($practica_id)) die();
        $filtro="' and id='$doctores'"; 
         
     } else {
-       $sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' and id in ($sucursales)");
+       $sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' and id in ($sucursales)");
         if ($sql){
             $personal = '';
             while ($row = mysql_fetch_assoc($sql)){
@@ -63,7 +63,7 @@ if (empty($practica_id)) die();
     } 
 
        $drsarray = array();
-        $sql = mysqli_query("SELECT * FROM users WHERE practica_ID='$practica_id'  $filtro ORDER BY apellidop");
+        $sql = mysql_query("SELECT * FROM users WHERE practica_ID='$practica_id'  $filtro ORDER BY apellidop");
         if ($sql){
             $arr = array();
             while ($row = mysql_fetch_assoc($sql)){
@@ -77,7 +77,7 @@ if (empty($practica_id)) die();
        $filtro="' and id='$doctores'"; 
         
     } else {
-       $sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' and id in ($sucursales)");
+       $sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id' and id in ($sucursales)");
         if ($sql){
             $personal = '';
             while ($row = mysql_fetch_assoc($sql)){
@@ -101,7 +101,7 @@ if (empty($practica_id)) die();
     } 
 
        $drsarray = array();
-        $sql = mysqli_query("SELECT * FROM users WHERE practica_ID='$practica_id'  $filtro ORDER BY apellidop");
+        $sql = mysql_query("SELECT * FROM users WHERE practica_ID='$practica_id'  $filtro ORDER BY apellidop");
              if ($sql){
                 $rows = mysql_num_rows($sql);
                 while ($row = mysql_fetch_assoc($sql)){

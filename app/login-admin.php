@@ -5,13 +5,13 @@ include("db.php");
         $username = mysql_real_escape_string($username);
         $password = ($password);
         //begin the query
-        $sql = mysqli_query("SELECT * FROM users WHERE username = '".$username."' AND password = '".$password."' LIMIT 1") or die(mysql_error());
+        $sql = mysql_query("SELECT * FROM users WHERE username = '".$username."' AND password = '".$password."' LIMIT 1") or die(mysql_error());
         
         //check to see how many rows were returned
         $rows = mysql_num_rows($sql);
         $row = mysql_fetch_assoc($sql);
 
-        $sql = mysqli_query("SELECT * FROM practica WHERE id='".$row["practica_id"]."'");
+        $sql = mysql_query("SELECT * FROM practica WHERE id='".$row["practica_id"]."'");
         $rowscon = mysql_num_rows($sql);
         $rowcon = mysql_fetch_assoc($sql);
         if ($rows<=0 || $rowscon<=0){

@@ -2,7 +2,7 @@
 defined('_JEXEC') or die;
 
 include("db.php");
-$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo_id = $row["cargo"];
@@ -11,7 +11,7 @@ $user_id = $row["id"];
 
 
 include("miconsulnav.php");
-$sql2 = mysqli_query("SELECT * FROM cat_tipo_usuarios WHERE practica_id='$practica_id'");// or die();
+$sql2 = mysql_query("SELECT * FROM cat_tipo_usuarios WHERE practica_id='$practica_id'");// or die();
 //echo mysql_error();
 if ($sql2){
     $cargos = array();
@@ -21,7 +21,7 @@ if ($sql2){
     }
 }
 
-$sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id'");
+$sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id'");
 if ($sql){
     $sucursales = array();
     while ($row = mysql_fetch_assoc($sql)){
@@ -45,7 +45,7 @@ function listsucursales($id){
 
 
 
-$sql = mysqli_query("SELECT * FROM users WHERE id='$user_id' AND practica_id='$practica_id'");
+$sql = mysql_query("SELECT * FROM users WHERE id='$user_id' AND practica_id='$practica_id'");
 if ($sql && mysql_num_rows($sql)>0){
 $row = mysql_fetch_assoc($sql);
 ?>

@@ -3,7 +3,7 @@ if ($_POST["plan_id"]){
 	$plan_id = $_POST["plan_id"];
 	$id=$_POST["id"];
 	include("../db.php");
-	$sql = mysqli_query("SELECT practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'")
+	$sql = mysql_query("SELECT practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'")
         or die();
 	$row = mysql_fetch_assoc($sql);
 	$practica_id = $row["practica_id"];
@@ -11,21 +11,21 @@ if ($_POST["plan_id"]){
 
 
 
-        $sql = mysqli_query("SELECT * FROM practica WHERE id='$practica_id'");
+        $sql = mysql_query("SELECT * FROM practica WHERE id='$practica_id'");
         $row = mysql_fetch_assoc($sql);
         $logo=$row["logo"];
         $tex_plan=$row["plan"];
 
 
 
-        $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE id='$id' AND practica_id='$practica_id'");
+        $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE id='$id' AND practica_id='$practica_id'");
         $row = mysql_fetch_assoc($sql);
         $nombrepaciente = htmlentities($row["apellidop"].$row['doctor_id']).' '.htmlentities($row["apellidom"]).', '.htmlentities($row["nombre"]);
         $expcreado = date("j \d\e M, Y (g:ia)",strtotime(htmlentities($row["fecha"])));
         if (mysql_num_rows($sql)<=0) die("Paciente no encontrado.");
 
 
-    $sql = mysqli_query("SELECT * FROM ospos_items WHERE deleted=0 and practica_id='$practica_id'");
+    $sql = mysql_query("SELECT * FROM ospos_items WHERE deleted=0 and practica_id='$practica_id'");
     if ($sql){
         $servicios = array();
         while ($row = mysql_fetch_assoc($sql)){
@@ -34,7 +34,7 @@ if ($_POST["plan_id"]){
             $servicios[$row["item_id"]][2] = htmlentities($row["especialidad"]);
         }
     }
-    $sql = mysqli_query("SELECT * FROM `cat_zonas` WHERE  practica_id='$practica_id' ORDER BY nivel");
+    $sql = mysql_query("SELECT * FROM `cat_zonas` WHERE  practica_id='$practica_id' ORDER BY nivel");
     if (mysql_num_rows($sql)>0){
         while ($row = mysql_fetch_assoc($sql)){
             $zonas .= '<option value="'.$row['id_pra'].'">'.htmlentities($row["categoria"]).'</option>';
@@ -43,7 +43,7 @@ if ($_POST["plan_id"]){
 
     }
 
-    $sql = mysqli_query("SELECT * FROM cat_zonas WHERE practica_id='$practica_id'");
+    $sql = mysql_query("SELECT * FROM cat_zonas WHERE practica_id='$practica_id'");
     if ($sql){
         $zonas_l = array();
         while ($row = mysql_fetch_assoc($sql)){
@@ -52,7 +52,7 @@ if ($_POST["plan_id"]){
     }
 
 
-    $sql = mysqli_query("SELECT * FROM especialidades WHERE practica_id='$practica_id'");//$practica_id'");
+    $sql = mysql_query("SELECT * FROM especialidades WHERE practica_id='$practica_id'");//$practica_id'");
 	if ($sql){
 	    $especialidades = array();
 	    while ($row = mysql_fetch_assoc($sql)){
@@ -60,14 +60,14 @@ if ($_POST["plan_id"]){
 	    }
 	}
 	
-	$sql = mysqli_query("SELECT * FROM plandetx WHERE id='$plan_id' AND expediente_id='$id' AND practica_id='$practica_id'")
+	$sql = mysql_query("SELECT * FROM plandetx WHERE id='$plan_id' AND expediente_id='$id' AND practica_id='$practica_id'")
         or die("No existe un plan de tratamiento para este paciente.");
         
 	$row = mysql_fetch_assoc($sql);
         
         
                 $doctor_id = $row['doctor_id'];
-                $sql2 = mysqli_query("SELECT * FROM users WHERE id='$doctor_id' AND practica_id='$practica_id'");
+                $sql2 = mysql_query("SELECT * FROM users WHERE id='$doctor_id' AND practica_id='$practica_id'");
                 $row2 = mysql_fetch_assoc($sql2);
                 $nombredoctor = htmlentities($row2["apellidop"]).' '.htmlentities($row2["apellidom"]).', '.htmlentities($row2["nombre"]);
                 if (mysql_num_rows($sql)<=0) die("Doctor no encontrado.".$doctor_id);

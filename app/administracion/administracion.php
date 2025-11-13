@@ -5,7 +5,7 @@ defined('_JEXEC') or die;
 include("db.php");
 include("codigos.php");
 
-$sql = mysqli_query("SELECT practica_id,cargo FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+$sql = mysql_query("SELECT practica_id,cargo FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 if ($row["cargo"]<>"1") die;
@@ -23,7 +23,7 @@ function finishAjax(id, response){
 </script>
 <?php
 
-$sql = mysqli_query("SELECT permisos FROM practica WHERE id='".$practica_id."';");
+$sql = mysql_query("SELECT permisos FROM practica WHERE id='".$practica_id."';");
 $row = mysql_fetch_assoc($sql);
 $permisos=$row[0];
 
@@ -476,7 +476,7 @@ $(document).ready(function() {
 	</script>
     
     <?php
-    $sql = mysqli_query("SELECT * FROM cat_tipo_usuarios WHERE practica_id='$practica_id'");
+    $sql = mysql_query("SELECT * FROM cat_tipo_usuarios WHERE practica_id='$practica_id'");
     if ($sql){
         $cargos = array();
         while ($row = mysql_fetch_assoc($sql)){
@@ -546,7 +546,7 @@ $(document).ready(function() {
 					</td>
 					<td class="field">
                         <?php
-                        $sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id'");
+                        $sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id'");
                         if ($sql){
                             $sucursales = array();
                             while ($row = mysql_fetch_assoc($sql)){
@@ -817,7 +817,7 @@ else if ($_GET["t"]=="referido"){
                   <optgroup label="Seleccione el doctor">
                   <?php
                     $query = "SELECT id, nombre, apellidop, apellidom FROM users where cargo in (1,2,4) and practica_id='$practica_id' and eliminado=0 order by apellidop, apellidom, nombre";
-                    $result = mysqli_query( $query );
+                    $result = mysql_query( $query );
                     while($row = mysql_fetch_assoc($result)){
                         echo '<option value="'.$row['id'].'" '.((isset($_POST['line']) && $_POST['line'] == $row['id'] ) ? 'selected' : '' ).'>'.($row['apellidop']).' '.($row['apellidom']).', '.($row['nombre']).'</option>';
                     }

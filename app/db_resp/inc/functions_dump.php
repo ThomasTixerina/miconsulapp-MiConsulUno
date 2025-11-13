@@ -72,14 +72,14 @@ function GetStatusLine($kind="php")
 	$r=0;
 	$t_zeile="$mysql_commentstring\n$mysql_commentstring TABLE-INFO\r\n";
 	MSD_mysql_connect();
-	$res=mysqli_query("SHOW TABLE STATUS FROM `".$databases['Name'][$dump['dbindex']]."`");
+	$res=mysql_query("SHOW TABLE STATUS FROM `".$databases['Name'][$dump['dbindex']]."`");
 	$numrows=intval(@mysql_num_rows($res));
 	for($i=0;$i<$numrows;$i++)
 	{
 		$erg=mysql_fetch_array($res);
 		// Get nr of records -> need to do it this way because of incorrect returns when using InnoDBs
 		$sql_2="SELECT count(*) as `count_records` FROM `".$databases['Name'][$dump['dbindex']]."`.`".$erg['Name']."`";
-		$res2=@mysqli_query($sql_2);
+		$res2=@mysql_query($sql_2);
 		if ($res2===false)
 		{
 			// error reading table definition
@@ -130,7 +130,7 @@ function get_def($db,$table,$withdata=1)
 	else
 		$def.="DROP TABLE IF EXISTS `$table`;\n";
 	mysql_select_db($db);
-	$result=mysqli_query('SHOW CREATE TABLE `'.$table.'`',$config['dbconnection']);
+	$result=mysql_query('SHOW CREATE TABLE `'.$table.'`',$config['dbconnection']);
 	$row=@mysql_fetch_row($result);
 	if ($row===false) return false;
 	$def.=$row[1].';'."\n\n";
@@ -153,7 +153,7 @@ function get_content($db,$table)
 	$table_ready=0;
 	$query='SELECT * FROM `'.$table.'` LIMIT '.$dump['zeilen_offset'].','.($dump['restzeilen']+1);
 	mysql_select_db($db);
-	$result=mysqli_query($query,$config['dbconnection']);
+	$result=mysql_query($query,$config['dbconnection']);
 	$ergebnisse=@mysql_num_rows($result);
 	if ($ergebnisse!==false)
 	{
@@ -287,7 +287,7 @@ function ExecuteCommand($when)
 			{
 				if (trim($cad[$i])>'')
 				{
-					$result=@mysqli_query($cad[$i],$config['dbconnection']);
+					$result=@mysql_query($cad[$i],$config['dbconnection']);
 					
 					if ($result===false)
 					{

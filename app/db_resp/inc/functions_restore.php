@@ -276,17 +276,17 @@ function submit_create_action($sql)
 		}
 	}
 
-	$res=@mysqli_query($sql);
+	$res=@mysql_query($sql);
 	if ($res===false)
 	{
 		// erster Versuch fehlgeschlagen -> zweiter Versuch - vielleicht versteht der Server die Inline-Kommentare nicht?
 		$sql=del_inline_comments($sql);
-		$res=@mysqli_query(downgrade($sql));
+		$res=@mysql_query(downgrade($sql));
 		if ($res===false)
 		{
 			// wieder nichts. Ok, haben wir hier einen alten MySQL-Server 3.x oder 4.0.x?
 			// versuchen wir es mal mit der alten Syntax
-			$res=@mysqli_query(downgrade($sql));
+			$res=@mysql_query(downgrade($sql));
 		}
 	}
 	if ($res===false)
@@ -302,7 +302,7 @@ function get_insert_syntax($table)
 {
 	$insert='';
 	$sql='SHOW COLUMNS FROM `'.$table.'`';
-	$res=mysqli_query($sql);
+	$res=mysql_query($sql);
 	if ($res)
 	{
 		$insert='INSERT INTO `'.$table.'` (';

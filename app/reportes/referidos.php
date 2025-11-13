@@ -9,7 +9,7 @@
 include("../db.php");
 include("../codigos.php");
 
-$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo = $row["cargo"];
@@ -140,7 +140,7 @@ include("partes/header.php");
     $referidos=$_POST['referidos'];
 
 
-    $sql = mysqli_query("SELECT
+    $sql = mysql_query("SELECT
 `ospos_sales`.`sucursal_id`
   ,`ospos_sucursales`.`nombre`  as sucursal
     , `referidos`.`nombre`
@@ -183,7 +183,7 @@ FROM
     foreach($data['summary'] as $key=>$value)
     {
       //  print_r($value);
-        $sql = mysqli_query("SELECT
+        $sql = mysql_query("SELECT
     `ospos_sales_items`.`sale_id`
     , `ospos_items`.`name`
     , `ospos_sales_items`.`quantity_purchased`

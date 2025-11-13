@@ -5,7 +5,7 @@ if ($_POST){
     include ("../db.php");
 
     $evolucion=$_POST['evolucion'];
-    $sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+    $sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
@@ -29,15 +29,15 @@ if ($_POST){
     $fields = $fields.",fecha";
     $values = $values.",'".date("Y-m-d H:i:s")."'";
     
-    mysqli_query("INSERT INTO evolucion ($fields) VALUES ($values)") or die();
-    $sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE id = '$id' AND  practica_id = '$practica_id'") or die();
+    mysql_query("INSERT INTO evolucion ($fields) VALUES ($values)") or die();
+    $sql = mysql_query("SELECT * FROM ospos_expedientes WHERE id = '$id' AND  practica_id = '$practica_id'") or die();
     $row = mysql_fetch_assoc($sql);
     $nombre = $row["nombre"];
     $apellidop = $row["apellidop"];
     $apellidom = $row["apellidom"];
     echo htmlentities($nombre)." ".htmlentities($apellidop)." ".htmlentities($apellidom);
 
-    $osposexpedientes = mysqli_query("
+    $osposexpedientes = mysql_query("
 INSERT INTO trazabilidad
             (practica_id, `person_id`, `expediente_id`, `cambio`, `fecha`)
 VALUES ( '$practica_id', '".$_SESSION["userid"]."', '$id', 'Se agrego evolucion: $evolucion', NOW());") or die(mysql_error());
@@ -51,7 +51,7 @@ VALUES ( '$practica_id', '".$_SESSION["userid"]."', '$id', 'Se agrego evolucion:
 
 
 include ("db.php");
-        $sql = mysqli_query("SELECT cargo,practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+        $sql = mysql_query("SELECT cargo,practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
         $row = mysql_fetch_assoc($sql);
         $practica_id = $row["practica_id"];
         $cargo_id = $row["cargo"];
@@ -131,12 +131,12 @@ function finishAjax(id, response){
     <tr><th style="padding:10px;text-align:right;">Especialidad:</th><td>
         <?php
 
-        $sql = mysqli_query("SELECT cargo,practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+        $sql = mysql_query("SELECT cargo,practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
         $row = mysql_fetch_assoc($sql);
         $practica_id = $row["practica_id"];
 
 
-        $sql = mysqli_query("SELECT * FROM especialidades WHERE practica_id='$practica_id' ORDER BY especialidad");
+        $sql = mysql_query("SELECT * FROM especialidades WHERE practica_id='$practica_id' ORDER BY especialidad");
         if ($sql){
             $rows = mysql_num_rows($sql);
             //$row = mysql_fetch_assoc($sql);

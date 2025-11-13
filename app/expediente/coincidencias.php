@@ -3,7 +3,7 @@ include("../db.php");
 include("../codigos.php");
 header('Content-Type: text/html; charset=iso-8859-1'); 
 
-$sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 if (empty($practica_id)) die();
@@ -22,7 +22,7 @@ if( $nombre=='' || $apellidop==''  || $apellidom==''   ||
 
 
 
-$sql = mysqli_query("SELECT * FROM ospos_expedientes WHERE practica_id='$practica_id' 
+$sql = mysql_query("SELECT * FROM ospos_expedientes WHERE practica_id='$practica_id' 
                     and ((nombre like '%$nombre%' and apellidop='$apellidop' and apellidom='$apellidom') 
                     or  (nombre like '%$nombre%' and (apellidop like '%$apellidop%' or apellidom like '%$apellidom%')) 
                     or (telefono like '%$phone%' ))");

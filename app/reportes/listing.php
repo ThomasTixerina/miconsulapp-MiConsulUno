@@ -3,13 +3,13 @@ include("../db.php");
 include("../codigos.php");
 error_reporting(-1);
 
-$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo = $row["cargo"];
 $id = $row["id"];
 
-$sql = mysqli_query("SELECT permisos FROM practica WHERE id='".$practica_id."';");
+$sql = mysql_query("SELECT permisos FROM practica WHERE id='".$practica_id."';");
 $row = mysql_fetch_assoc($sql);
 $permisos=$row["permisos"];
 

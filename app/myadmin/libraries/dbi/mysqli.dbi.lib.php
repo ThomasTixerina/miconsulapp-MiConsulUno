@@ -268,7 +268,7 @@ function PMA_DBI_real_query($query, $link, $options)
         $method = 0;
     }
 
-    return mysqli_query($link, $query, $method);
+    return mysql_query($link, $query, $method);
 }
 
 /**

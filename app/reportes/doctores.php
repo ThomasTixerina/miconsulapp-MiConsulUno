@@ -9,14 +9,14 @@
 include("../db.php");
 include("../codigos.php");
 
-$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo = $row["cargo"];
 $id = $row["id"];
 
 
-$sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id=$practica_id AND personal_ids LIKE '%$id%'") or die();
+$sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id=$practica_id AND personal_ids LIKE '%$id%'") or die();
 $sucursales = array();
 while ($row = mysql_fetch_assoc($sql)){
 //    $sucursales_ = array_merge($sucursales,explode(",",$row["personal_ids"]));
@@ -24,7 +24,7 @@ while ($row = mysql_fetch_assoc($sql)){
 }
 
 
-$sql = mysqli_query("SELECT * FROM especialidades WHERE practica_id='$practica_id' ORDER BY especialidad") or die();
+$sql = mysql_query("SELECT * FROM especialidades WHERE practica_id='$practica_id' ORDER BY especialidad") or die();
 $especialidades = array();
 while ($row = mysql_fetch_assoc($sql)){
 //    $sucursales_ = array_merge($sucursales,explode(",",$row["personal_ids"]));
@@ -160,10 +160,10 @@ include("partes/header.php");
     $excel=$_POST['export_excel'];
     $doctore=$_POST['doctore'];
 
-    mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('GETTING cantidad, servicios y materiales', 'info')");
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('GETTING cantidad, servicios y materiales', 'info')");
 
 
-    $sql = mysqli_query("SELECT
+    $sql = mysql_query("SELECT
 `ospos_sales`.`sucursal_id`
   ,`ospos_sucursales`.`nombre`  as sucursal
     , CONCAT( `ospos_people`.`first_name` ,' ', `ospos_people`.`last_name` ,' ' ,`ospos_people`.`last_name2`)   AS doctor
@@ -195,9 +195,9 @@ FROM
     $datos=array();
     while ($row=mysql_fetch_array($sql))
     {
-        mysqli_query("INSERT INTO logging(log_text, error_type) VALUES('GETTING rs and rm', 'info')");
+        mysql_query("INSERT INTO logging(log_text, error_type) VALUES('GETTING rs and rm', 'info')");
 
-        $sql2 = mysqli_query("
+        $sql2 = mysql_query("
             SELECT
             `referidos`.`doctor`
             , CONCAT( `users`.`nombre`,' '    , `users`.`apellidop`,' '    , `users`.`apellidom`) AS nombre
@@ -238,7 +238,7 @@ FROM
 
     foreach($data['summary'] as $key=>$value)
     {
-        $sql = mysqli_query("SELECT
+        $sql = mysql_query("SELECT
     `ospos_sales_items`.`sale_id`
     , `ospos_items`.`name`
     , `ospos_sales_items`.`quantity_purchased`
@@ -270,7 +270,7 @@ FROM
         }
 
 
-        $sql2 = mysqli_query("
+        $sql2 = mysql_query("
         Select
             `ospos_sales_items`.`sale_id`
             , `ospos_items`.`name`

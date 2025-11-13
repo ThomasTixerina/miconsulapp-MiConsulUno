@@ -4,12 +4,12 @@ if(isset($_POST['id']))
     $id = substr(htmlspecialchars_decode($_POST['id']),5);
     include("../db.php");
     include("../codigos.php");
-    $sql = mysqli_query("SELECT practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+    $sql = mysql_query("SELECT practica_id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
     
-    $sql = mysqli_query("SELECT * FROM cat_tipo_usuarios WHERE practica_id='$practica_id'");
+    $sql = mysql_query("SELECT * FROM cat_tipo_usuarios WHERE practica_id='$practica_id'");
     if ($sql){
         $cargos = array();
         while ($row = mysql_fetch_assoc($sql)){
@@ -17,7 +17,7 @@ if(isset($_POST['id']))
             $cargos[$row["cat"]]["accesos"] = utf8_encode($row["accesos"]);
         }
     }
-    $sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id'");
+    $sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id'");
     if ($sql){
         $sucursales = array();
         while ($row = mysql_fetch_assoc($sql)){
@@ -52,7 +52,7 @@ if(isset($_POST['id']))
     }
     
     
-    $sql = mysqli_query("SELECT * FROM users WHERE id='$id' AND practica_id='$practica_id'");
+    $sql = mysql_query("SELECT * FROM users WHERE id='$id' AND practica_id='$practica_id'");
     if ($sql && mysql_num_rows($sql)>0){
         $row = mysql_fetch_assoc($sql);
         ?>

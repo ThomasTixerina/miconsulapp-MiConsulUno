@@ -3,7 +3,7 @@ include("../db.php");
 include("../codigos.php");
 ?>
 <?php
-$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
+$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username='".$_SESSION["username"]."' AND password='".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo_id = $row["cargo"];
@@ -16,7 +16,7 @@ $q=htmlspecialchars_decode($_REQUEST['q']);
         
         $query = "SELECT * FROM `colonias` WHERE $multi";
 
-        $resultset=mysqli_query($query);
+        $resultset=mysql_query($query);
 
         $suggestions = array();
         while ($row = mysql_fetch_assoc($resultset)) {

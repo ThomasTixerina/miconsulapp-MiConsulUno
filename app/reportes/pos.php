@@ -13,7 +13,7 @@ $pos = $_REQUEST['pos'];
 $acciones = (isset($_GET['accion']) ? $_GET['accion'] : '');
 
 
-$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username = '" . $_SESSION["username"] . "' AND  password = '" . $_SESSION["password"] . "'") or die();
+$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '" . $_SESSION["username"] . "' AND  password = '" . $_SESSION["password"] . "'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo = $row["cargo"];
@@ -27,7 +27,7 @@ switch ($acciones) {
     case '':
     {
 
-        $sql = mysqli_query("SELECT `sale_time`, `customer_id`, `employee_id`, `dr_id`, `sucursal_id`, `comment`,
+        $sql = mysql_query("SELECT `sale_time`, `customer_id`, `employee_id`, `dr_id`, `sucursal_id`, `comment`,
 `sale_id`, `practica_id`, `payment_type`, `status`,
 `cancela_usuario`, `cancela_comentario`, `cancela_fecha`
 FROM `ospos_sales` where sale_id='$pos'");
@@ -44,7 +44,7 @@ FROM `ospos_sales` where sale_id='$pos'");
         $c_fecha = $row[12];
 
         if ($status == 2) {
-            $sql = mysqli_query("SELECT  CONCAT( `nombre`,' ', `apellidop`, ' ',`apellidom`)   AS nombrecompleto FROM `users` where id='$c_usuario'");
+            $sql = mysql_query("SELECT  CONCAT( `nombre`,' ', `apellidop`, ' ',`apellidom`)   AS nombrecompleto FROM `users` where id='$c_usuario'");
             $row = mysql_fetch_array($sql);
             $tc_usuario = $row[0];
         } else {
@@ -53,16 +53,16 @@ FROM `ospos_sales` where sale_id='$pos'");
         }
 
 
-        $sql = mysqli_query("SELECT CONCAT( `nombre`,' ', `apellidop`,' ', `apellidom`) AS nombrecompleto FROM `ospos_expedientes` where id='$cliente'");
+        $sql = mysql_query("SELECT CONCAT( `nombre`,' ', `apellidop`,' ', `apellidom`) AS nombrecompleto FROM `ospos_expedientes` where id='$cliente'");
         $row = mysql_fetch_array($sql);
         $tcliente = $row[0];
-        $sql = mysqli_query("SELECT  CONCAT( `nombre`,' ', `apellidop`, ' ',`apellidom`)   AS nombrecompleto FROM `users` where id='$empleado'");
+        $sql = mysql_query("SELECT  CONCAT( `nombre`,' ', `apellidop`, ' ',`apellidom`)   AS nombrecompleto FROM `users` where id='$empleado'");
         $row = mysql_fetch_array($sql);
         $templeado = $row[0];
-        $sql = mysqli_query("SELECT  CONCAT( `nombre`, ' ',`apellidop`,' ', `apellidom`)   AS nombrecompleto FROM `users` where id='$dr'");
+        $sql = mysql_query("SELECT  CONCAT( `nombre`, ' ',`apellidop`,' ', `apellidom`)   AS nombrecompleto FROM `users` where id='$dr'");
         $row = mysql_fetch_array($sql);
         $tdr = $row[0];
-        $sql = mysqli_query("SELECT nombre FROM ospos_sucursales WHERE id='$sucursal'");
+        $sql = mysql_query("SELECT nombre FROM ospos_sucursales WHERE id='$sucursal'");
         $row = mysql_fetch_array($sql);
         $tsucursal = $row[0];
 
@@ -268,7 +268,7 @@ FROM `ospos_sales` where sale_id='$pos'");
     }
     case 'su_sel':
     {
-        $sql = mysqli_query("SELECT `sale_time`, `customer_id`, `employee_id`, `dr_id`, `sucursal_id`, `comment`, `sale_id`, `practica_id`, `payment_type`, `status`, `cancela_usuario`, `cancela_comentario`, `cancela_fecha`
+        $sql = mysql_query("SELECT `sale_time`, `customer_id`, `employee_id`, `dr_id`, `sucursal_id`, `comment`, `sale_id`, `practica_id`, `payment_type`, `status`, `cancela_usuario`, `cancela_comentario`, `cancela_fecha`
 FROM `ospos_sales` where sale_id='$pos'");
         $row = mysql_fetch_array($sql);
         $fecha = $row[0];
@@ -279,7 +279,7 @@ FROM `ospos_sales` where sale_id='$pos'");
         $comentarios = $row[5];
         $status = $row[8];
 
-        $sql = mysqli_query("SELECT id,nombre FROM ospos_sucursales WHERE practica_id='$practica_id'");
+        $sql = mysql_query("SELECT id,nombre FROM ospos_sucursales WHERE practica_id='$practica_id'");
         while ($row = mysql_fetch_array($sql)) {
             $suggestions[$row[0]] = $row[1];
         }
@@ -294,7 +294,7 @@ FROM `ospos_sales` where sale_id='$pos'");
         $limit = 30;
         $search = htmlspecialchars_decode($_REQUEST['q']);
         $likes = multilike("concat_ws(nombre,' ',apellidop,' ',apellidom)", $search);
-        $resultado = mysqli_query("SELECT * FROM    `ospos_people`     INNER JOIN `ospos_expedientes`
+        $resultado = mysql_query("SELECT * FROM    `ospos_people`     INNER JOIN `ospos_expedientes`
         ON (`ospos_people`.`person_id` = `ospos_expedientes`.`id`)
         WHERE $likes  and `ospos_expedientes`.`practica_id` ='$practica_id'
         ORDER BY `ospos_expedientes`.`apellidop` ASC");
@@ -312,7 +312,7 @@ FROM `ospos_sales` where sale_id='$pos'");
         $limit = 30;
         $search = htmlspecialchars_decode($_REQUEST['q']);
         $likes = multilike("concat_ws(nombre,' ',apellidop,' ',apellidom)", $search);
-        $resultado = mysqli_query("SELECT * FROM    `users`
+        $resultado = mysql_query("SELECT * FROM    `users`
         WHERE $likes  and `users`.`practica_id` ='$practica_id'
         ORDER BY `nombre` ASC");
         while ($row = mysql_fetch_array($resultado)) {
@@ -329,7 +329,7 @@ FROM `ospos_sales` where sale_id='$pos'");
         $limit = 30;
         $search = htmlspecialchars_decode($_REQUEST['q']);
         $likes = multilike("concat_ws(nombre,' ',apellidop,' ',apellidom)", $search);
-        $resultado = mysqli_query("SELECT * FROM    `users`
+        $resultado = mysql_query("SELECT * FROM    `users`
         WHERE $likes  and `users`.`practica_id` ='$practica_id'
         ORDER BY `nombre` ASC");
         while ($row = mysql_fetch_array($resultado)) {
@@ -354,8 +354,8 @@ FROM `ospos_sales` where sale_id='$pos'");
             {
                 if (is_numeric($value)) {
                     $query = "update ospos_sales set customer_id='$value' where sale_id='$q';";
-                    $rst = mysqli_query($query);
-                    $sql = mysqli_query("SELECT CONCAT( `nombre`,' ', `apellidop`,' ', `apellidom`) AS nombrecompleto FROM `ospos_expedientes` where id='$value'");
+                    $rst = mysql_query($query);
+                    $sql = mysql_query("SELECT CONCAT( `nombre`,' ', `apellidop`,' ', `apellidom`) AS nombrecompleto FROM `ospos_expedientes` where id='$value'");
                     $row = mysql_fetch_array($sql);
                     $value = $row[0];
                 }
@@ -366,8 +366,8 @@ FROM `ospos_sales` where sale_id='$pos'");
             {
                 if (is_numeric($value)) {
                     $query = "update ospos_sales set employee_id='$value' where sale_id='$q';";
-                    $rst = mysqli_query($query);
-                    $sql = mysqli_query("SELECT  CONCAT( `nombre`,' ', `apellidop`, ' ',`apellidom`)   AS nombrecompleto FROM `users` where id='$value'");
+                    $rst = mysql_query($query);
+                    $sql = mysql_query("SELECT  CONCAT( `nombre`,' ', `apellidop`, ' ',`apellidom`)   AS nombrecompleto FROM `users` where id='$value'");
                     $row = mysql_fetch_array($sql);
                     $value = $row[0];
                 }
@@ -377,8 +377,8 @@ FROM `ospos_sales` where sale_id='$pos'");
             {
                 if (is_numeric($value)) {
                     $query = "update ospos_sales set dr_id='$value' where sale_id='$q';";
-                    $rst = mysqli_query($query);
-                    $sql = mysqli_query("SELECT  CONCAT( `nombre`, ' ',`apellidop`,' ', `apellidom`)   AS nombrecompleto FROM `users` where id='$value'");
+                    $rst = mysql_query($query);
+                    $sql = mysql_query("SELECT  CONCAT( `nombre`, ' ',`apellidop`,' ', `apellidom`)   AS nombrecompleto FROM `users` where id='$value'");
                     $row = mysql_fetch_array($sql);
                     $value = $row[0];
                 }
@@ -388,9 +388,9 @@ FROM `ospos_sales` where sale_id='$pos'");
             {
                 if (is_numeric($value)) {
                     $query = "update ospos_sales set sucursal_id='$value' where sale_id='$q';";
-                    $rst = mysqli_query($query);
+                    $rst = mysql_query($query);
 
-                    $sql = mysqli_query("SELECT nombre FROM ospos_sucursales WHERE id='$value'");
+                    $sql = mysql_query("SELECT nombre FROM ospos_sucursales WHERE id='$value'");
                     $row = mysql_fetch_array($sql);
                     $value = $row[0];
                 }
@@ -399,7 +399,7 @@ FROM `ospos_sales` where sale_id='$pos'");
             case 'editable_input_c':
             {
                 $query = "update ospos_sales set comment='$value' where sale_id='$q';";
-                $rst = mysqli_query($query);
+                $rst = mysql_query($query);
 
                 break;
             }
@@ -407,9 +407,9 @@ FROM `ospos_sales` where sale_id='$pos'");
             {
                 if(check_date($value)){
                     $query = "update ospos_sales set sale_time='$value 12:34:56' where sale_id='$q';";
-                    $rst = mysqli_query($query);
+                    $rst = mysql_query($query);
                 } else {
-                    $sql = mysqli_query("SELECT sale_time FROM ospos_sales where sale_id='$q'");
+                    $sql = mysql_query("SELECT sale_time FROM ospos_sales where sale_id='$q'");
                     $row = mysql_fetch_array($sql);
                     $value = $row[0];
                 }
@@ -433,7 +433,7 @@ FROM `ospos_sales` where sale_id='$pos'");
         cancela_usuario='$id_usuario',
         status=2
         where sale_id='$pos';";
-        $rst = mysqli_query($query);
+        $rst = mysql_query($query);
         if(!mysql_error()){
             echo "<br><br>
             <div style='text-align: center'>

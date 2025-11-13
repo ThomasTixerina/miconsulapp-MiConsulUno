@@ -29,29 +29,29 @@ if (1==1)
     $password = md5("gerardo");
 
     //Check to see if username exists
-    $sql = mysqli_query("SELECT * FROM users WHERE username = '" . $username ."'");
+    $sql = mysql_query("SELECT * FROM users WHERE username = '" . $username ."'");
     if (mysql_num_rows($sql) > 0)
     {
         die();
     }
-    $sql = mysqli_query("SELECT * FROM users WHERE email = '" . $email . "'");
+    $sql = mysql_query("SELECT * FROM users WHERE email = '" . $email . "'");
     if (mysql_num_rows($sql) > 0)
     {
         die();
     }
 
 
-    mysqli_query("SET AUTOCOMMIT=0");
-    mysqli_query("START TRANSACTION");
+    mysql_query("SET AUTOCOMMIT=0");
+    mysql_query("START TRANSACTION");
     
     
     if ($_SESSION["practica_id"]<>""){
         $practica_id = $_SESSION["practica_id"];
     } else {
-        $ospospractica = mysqli_query("INSERT INTO practica (nombre, direccion, telefono, admin) 
+        $ospospractica = mysql_query("INSERT INTO practica (nombre, direccion, telefono, admin) 
         VALUES ( '$nombrecon', '$direccioncon', '$telefonocon', '$username')") or
         die();
-        //$sql = mysqli_query("SELECT * FROM practica WHERE admin = '" . $username . "'");
+        //$sql = mysql_query("SELECT * FROM practica WHERE admin = '" . $username . "'");
         //$row = mysql_fetch_assoc($sql);
         //$practica_id = $row["id"];
         $practica_id = mysql_insert_id($con);
@@ -69,7 +69,7 @@ if (1==1)
 		'address_1'=>"'".$direccion."'"
     );
     
-    $ospospeople = mysqli_query("INSERT INTO ospos_people (".implode(',',array_keys($person_data)).") VALUES (".implode(',',array_values($person_data)).")") or die();
+    $ospospeople = mysql_query("INSERT INTO ospos_people (".implode(',',array_keys($person_data)).") VALUES (".implode(',',array_values($person_data)).")") or die();
 	$inserted_id = mysql_insert_id();
     $employee_data=array(
         'practica_id'=>"'".$practica_id."'",
@@ -77,23 +77,23 @@ if (1==1)
 		'username'=>"'".$username."'",
 		'password'=>"'".$password."'"
 	);
-    $osposemployees = mysqli_query("INSERT INTO ospos_employees (".implode(',',array_keys($employee_data)).") VALUES (".implode(',',array_values($employee_data)).")") or die();
+    $osposemployees = mysql_query("INSERT INTO ospos_employees (".implode(',',array_keys($employee_data)).") VALUES (".implode(',',array_values($employee_data)).")") or die();
     //$inserted_id = mysql_insert_id();
-    $ospospermissions = mysqli_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('sales','$inserted_id')") or die();
-    $ospospermissions2 = mysqli_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('customers','$inserted_id')") or die();
+    $ospospermissions = mysql_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('sales','$inserted_id')") or die();
+    $ospospermissions2 = mysql_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('customers','$inserted_id')") or die();
     if ($cargo=="1" || $cargo=="2" || $cargo=="3"){
-        $ospospermissions3 = mysqli_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('reports','$inserted_id')") or die();
+        $ospospermissions3 = mysql_query("INSERT INTO ospos_permissions (module_id,person_id) VALUES ('reports','$inserted_id')") or die();
     } else {
         $ospospermissions3 = 1;
     }
     
-    $osposusers = mysqli_query("INSERT INTO users (practica_id, cargo, nombre, apellidop, apellidom, email, username, password, direccion, telefono, celular, telefonoalt, nacimiento, genero, eliminado) 
+    $osposusers = mysql_query("INSERT INTO users (practica_id, cargo, nombre, apellidop, apellidom, email, username, password, direccion, telefono, celular, telefonoalt, nacimiento, genero, eliminado) 
         VALUES ( '$practica_id', '$cargo', '$nombre', '$apellidop', '$apellidom', '$email', '$username', '$password', '$direccion', '$telefono', '$celular', '$telefonoalt', '$nacimiento', '$genero', '')")
          or die();
     if ($osposusers && $ospospeople && $osposemployees && $ospospermissions && $ospospermissions2 && $ospospermissions3){
-        mysqli_query("COMMIT");
+        mysql_query("COMMIT");
     } else {        
-        mysqli_query("ROLLBACK");
+        mysql_query("ROLLBACK");
     }
     echo $username;
 

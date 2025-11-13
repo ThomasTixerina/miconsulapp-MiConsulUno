@@ -1,7 +1,7 @@
 <?php
 if(isset($_POST['material_id'])){
     include("../db.php");
-    $sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+    $sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
@@ -18,7 +18,7 @@ if(isset($_POST['material_id'])){
     $fields = $fields."practica_id";
     $values = $values."'".$practica_id."'";
     
-    mysqli_query("UPDATE materiales SET eliminado='".date('Y-m-d H:i:s').", ".$_SESSION["username"]."' WHERE id='$material_id' AND practica_id='$practica_id'");
+    mysql_query("UPDATE materiales SET eliminado='".date('Y-m-d H:i:s').", ".$_SESSION["username"]."' WHERE id='$material_id' AND practica_id='$practica_id'");
     echo mysql_error();
     echo utf8_encode($material)." ";
 }

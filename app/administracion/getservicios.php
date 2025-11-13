@@ -1,11 +1,11 @@
 <?php
 include ("../db.php");
-$sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 if (empty($practica_id)) die();
 
-$sql = mysqli_query("SELECT * FROM especialidades WHERE practica_id=$practica_id");//'$practica_id'");
+$sql = mysql_query("SELECT * FROM especialidades WHERE practica_id=$practica_id");//'$practica_id'");
 if ($sql){
     $especialidades = array();
     while ($row = mysql_fetch_assoc($sql)){
@@ -13,7 +13,7 @@ if ($sql){
     }
 }
 //echo "SELECT * FROM ospos_items WHERE practica_id='$practica_id' AND eliminado='' ORDER BY especialidad,name";
-$sql = mysqli_query("SELECT * FROM ospos_items WHERE deleted=0 and practica_id='$practica_id' AND deleted=0 ORDER BY especialidad,name");
+$sql = mysql_query("SELECT * FROM ospos_items WHERE deleted=0 and practica_id='$practica_id' AND deleted=0 ORDER BY especialidad,name");
 if ($sql){
     $especialidad = "";
     $count = 1;

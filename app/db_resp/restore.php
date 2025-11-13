@@ -118,9 +118,9 @@ if ($restore['filehandle'])
 		// Disable Keys of actual table to speed up restoring
 		if (is_array($restore['tables_to_restore'])&&sizeof($restore['tables_to_restore'])>0&&in_array($restore['actual_table'],$restore['tables_to_restore']))
 		{
-			@mysqli_query('/*!40000 ALTER TABLE `'.$restore['actual_table'].'` DISABLE KEYS */;',$config['dbconnection']);
+			@mysql_query('/*!40000 ALTER TABLE `'.$restore['actual_table'].'` DISABLE KEYS */;',$config['dbconnection']);
 		}
-		elseif (sizeof($restore['tables_to_restore'])==0&&($restore['actual_table']>''&&$restore['actual_table']!='unbekannt')) @mysqli_query('/*!40000 ALTER TABLE `'.$restore['actual_table'].'` DISABLE KEYS */;',$config['dbconnection']);
+		elseif (sizeof($restore['tables_to_restore'])==0&&($restore['actual_table']>''&&$restore['actual_table']!='unbekannt')) @mysql_query('/*!40000 ALTER TABLE `'.$restore['actual_table'].'` DISABLE KEYS */;',$config['dbconnection']);
 		
 		WHILE (($a<$restore['anzahl_zeilen'])&&(!$restore['fileEOF'])&&($dauer<$restore['max_zeit'])&&!$restore['EOB'])
 		{
@@ -128,7 +128,7 @@ if ($restore['filehandle'])
 			if ($sql_command>'')
 			{
 				//WriteLog(htmlspecialchars($sql_command));
-				$res=mysqli_query($sql_command,$config['dbconnection']);
+				$res=mysql_query($sql_command,$config['dbconnection']);
 				if (!$res===false)
 				{
 					$anzsql=mysql_affected_rows($config['dbconnection']);

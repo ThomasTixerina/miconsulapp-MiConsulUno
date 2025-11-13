@@ -9,7 +9,7 @@
 include("../db.php");
 include("../codigos.php");
 
-$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo = $row["cargo"];
@@ -106,7 +106,7 @@ include("partes/header.php");
     }
 
 
-    $sql = mysqli_query("SELECT
+    $sql = mysql_query("SELECT
     DATE_FORMAT(`ospos_sales`.`sale_time`, '%d-%m-%Y') AS fecha
     , `ospos_sales`.`sale_id` as id_venta
     , `ospos_sucursales`.`nombre`  as sucursal

@@ -4,12 +4,12 @@ if(isset($_POST['material']))
 {
     $material = htmlspecialchars_decode($_POST['material']);
     include("../db.php");
-    $sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+    $sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
     
-    $sql = mysqli_query("SELECT * FROM cat_materiales WHERE practica_id='$practica_id'");
+    $sql = mysql_query("SELECT * FROM cat_materiales WHERE practica_id='$practica_id'");
     if ($sql){
         $categorias = array();
         while ($row = mysql_fetch_assoc($sql)){
@@ -18,7 +18,7 @@ if(isset($_POST['material']))
         }        
     }
     
-    $sql = mysqli_query("SELECT * FROM materiales WHERE id='$material' AND practica_id='$practica_id'");
+    $sql = mysql_query("SELECT * FROM materiales WHERE id='$material' AND practica_id='$practica_id'");
     if ($sql){
         $row = mysql_fetch_assoc($sql);
         if($row){

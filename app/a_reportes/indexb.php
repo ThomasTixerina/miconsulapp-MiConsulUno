@@ -96,7 +96,7 @@ $("#show_hide").click(function(){
 
 
                 $query=" SELECT `id` , `ospos_sucursales`.`nombre`  from ospos_sucursales where practica_id='41' order by nombre;";
-                $rst=mysqli_query($query,$con);
+                $rst=mysql_query($query,$con);
                 $sucursales='<select name="sucrusal" id="sucrusal" class="input-xlarge;" style="float:left">
 <option value="todos"  '.($sucrusal=='todos'?'selected="selected"':'').'>Todos</option>';
                 while($row=mysql_fetch_array($rst)){
@@ -106,7 +106,7 @@ $("#show_hide").click(function(){
 
 
                 $query=" SELECT `users`.`id` , CONCAT(`users`.`nombre`,' ', `users`.`apellidop`,' ', `users`.`apellidom`) as cobro from users where practica_id='41'  order by cobro;";
-                $rst=mysqli_query($query,$con);
+                $rst=mysql_query($query,$con);
                 $cobros='<select name="cobro" id="cobro" class="input-xlarge;" style="float:left">
 <option value="todos"  '.($cobro=='todos'?'selected="selected"':'').'>Todos</option>';
                 while($row=mysql_fetch_array($rst)){
@@ -117,7 +117,7 @@ $("#show_hide").click(function(){
 
                 $query=" SELECT `ospos_people`.`person_id` ,CONCAT( `ospos_people`.`first_name` ,' ', `ospos_people`.`last_name` ,' ' ,`ospos_people`.`last_name2`)  as doctor
 from ospos_people where practica_id='41'  order by doctor;";
-                $rst=mysqli_query($query,$con);
+                $rst=mysql_query($query,$con);
                 $doctors='<select name="doctor" id="doctor" class="input-xlarge;" style="float:left" >
 <option value="todos"  '.($doctor=='todos'?'selected="selected"':'').'>Todos</option>';
                 while($row=mysql_fetch_array($rst)){
@@ -303,7 +303,7 @@ FROM
    ORDER BY `ospos_sales`.`sale_id`
 
  ;" ;
-                $rst=mysqli_query($query,$con);
+                $rst=mysql_query($query,$con);
                 $contenido=array();
                 while($row = mysql_fetch_array($rst)) {
                     $contenido[]= array('Fecha' => cambiaf_a_mysql($row[0]),

@@ -89,7 +89,7 @@
                   <option value="0">Seleccione el doctor</option>
                   <?php
                     $query = "SELECT id, nombre FROM users Where practica_id = 1 and cargo = 4";
-                    $result = mysqli_query( $query );
+                    $result = mysql_query( $query );
                     while($row = mysql_fetch_assoc($result)){
                         echo '<option value="'.$row['id'].'">'.$row['nombre'].'</option>';
                     }

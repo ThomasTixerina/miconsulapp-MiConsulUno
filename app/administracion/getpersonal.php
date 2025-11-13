@@ -5,12 +5,12 @@
 ?><tr class="info"><td colspan="4" class="adminheading">Doctores/Personal</td></tr>
 <tr class="warning"><td style="text-align:left;width:300px;">Nombre</td><td style="text-align:left;">Cargo</td><td style="text-align:left;width:300px;">Ubicaci&oacute;n</td><td>Eliminar</td></tr>
 <?php
-    $sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+    $sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
 
-    $sql2 = mysqli_query("SELECT * FROM cat_tipo_usuarios WHERE practica_id='$practica_id'");// or die(mysql_error());
+    $sql2 = mysql_query("SELECT * FROM cat_tipo_usuarios WHERE practica_id='$practica_id'");// or die(mysql_error());
     if ($sql2){
         $cargos = array();
         while ($row2 = mysql_fetch_assoc($sql2)){
@@ -18,7 +18,7 @@
             //array_push($cargos,utf8_encode($row["tipo_usuario"]));
         }
     }
-    $sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id'");
+    $sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id='$practica_id'");
     if ($sql){
         $sucursales = array();
         while ($row = mysql_fetch_assoc($sql)){
@@ -35,7 +35,7 @@
         echo '</select>';
     }
 
-    $sql = mysqli_query("SELECT * FROM users WHERE practica_id='$practica_id' AND eliminado='' ORDER BY apellidop");
+    $sql = mysql_query("SELECT * FROM users WHERE practica_id='$practica_id' AND eliminado='' ORDER BY apellidop");
     if ($sql){
         $rows = mysql_num_rows($sql);
         while ($row = mysql_fetch_assoc($sql)){
@@ -53,7 +53,7 @@
         ?><tr><td colspan="3">No existe personal dado de alta en la base de datos.</td></tr><?php
     }
 
-$sql3 = mysqli_query("SELECT userlimit FROM practica WHERE id='$practica_id'");
+$sql3 = mysql_query("SELECT userlimit FROM practica WHERE id='$practica_id'");
 if ($sql3){
     $row3 = mysql_fetch_assoc($sql3);
     $userlimit = $row3["userlimit"];

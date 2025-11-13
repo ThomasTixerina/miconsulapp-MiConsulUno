@@ -21,7 +21,7 @@ if ($tblr == 'Backup')
 	$button_name='dump_tbl';
 	//Info aus der Datenbank lesen
 	MSD_mysql_connect();
-	$res=mysqli_query('SHOW TABLE STATUS FROM `' . $databases['db_actual'] . '`');
+	$res=mysql_query('SHOW TABLE STATUS FROM `' . $databases['db_actual'] . '`');
 	$numrows=mysql_num_rows($res);
 	$tbl_zeile='';
 	for ($i=0; $i < $numrows; $i++)
@@ -30,7 +30,7 @@ if ($tblr == 'Backup')
 		//v($row);	
 		// Get nr of records -> need to do it this way because of incorrect returns when using InnoDBs
 		$sql_2="SELECT count(*) as `count_records` FROM `" . $databases['db_actual'] . "`.`" . $row['Name'] . "`";
-		$res2=@mysqli_query($sql_2);
+		$res2=@mysql_query($sql_2);
 		if ($res2 === false)
 		{
 			$read_error='(' . mysql_errno() . ') ' . mysql_error();

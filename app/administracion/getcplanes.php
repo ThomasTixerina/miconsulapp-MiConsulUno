@@ -4,13 +4,13 @@
     session_start();
         ?><tr class="info"><td class="adminheading">Zona</td></tr>
         <?php
-    $sql = mysqli_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+    $sql = mysql_query("SELECT practica_id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
     $row = mysql_fetch_assoc($sql);
     $practica_id = $row["practica_id"];
     if (empty($practica_id)) die();
 
 
-    $sql = mysqli_query("SELECT * FROM cat_zonas WHERE practica_id='$practica_id' ORDER BY nivel");
+    $sql = mysql_query("SELECT * FROM cat_zonas WHERE practica_id='$practica_id' ORDER BY nivel");
     $rows = mysql_num_rows($sql);
     if ($rows>0){
         ?><tr class="warning">

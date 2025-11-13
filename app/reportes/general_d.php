@@ -9,21 +9,21 @@
 include("../db.php");
 include("../codigos.php");
 
-$sql = mysqli_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
+$sql = mysql_query("SELECT practica_id,cargo,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 $practica_id = $row["practica_id"];
 $cargo = $row["cargo"];
 $id = $row["id"];
 
 
-$sql = mysqli_query("SELECT * FROM ospos_sucursales WHERE practica_id=$practica_id AND personal_ids LIKE '%$id%'") or die();
+$sql = mysql_query("SELECT * FROM ospos_sucursales WHERE practica_id=$practica_id AND personal_ids LIKE '%$id%'") or die();
 $sucursales = array();
 while ($row = mysql_fetch_assoc($sql)){
     $sucursales[$row["id"]] = $row["nombre"];
 }
 
 
-$sql = mysqli_query("SELECT * FROM especialidades WHERE practica_id='$practica_id' ORDER BY especialidad") or die();
+$sql = mysql_query("SELECT * FROM especialidades WHERE practica_id='$practica_id' ORDER BY especialidad") or die();
 $especialidades = array();
 while ($row = mysql_fetch_assoc($sql)){
     $especialidades[$row["id"]] = $row["especialidad"];
@@ -140,7 +140,7 @@ include("partes/header.php");
         $ffinal=$y2.'-'.$m2.'-'.$d2;
     }
 
-    $sql = mysqli_query("SELECT
+    $sql = mysql_query("SELECT
     `ospos_sales`.`sale_id`  AS id
     , DATE_FORMAT(`ospos_sales`.`sale_time`, '%d-%m-%Y') AS fecha
     , CONCAT(`users`.`nombre`,' ', `users`.`apellidop`,' ', `users`.`apellidom`) AS cobro
@@ -176,7 +176,7 @@ FROM
         $datos[]=$row;
     }
 
-    $sql = mysqli_query("SELECT
+    $sql = mysql_query("SELECT
         (SUM(`ospos_sales_items`.`item_cost_price`) + SUM(`ospos_sales_items`.`iva`)  ) AS total
         FROM
         `ospos_sales`
