@@ -8,14 +8,12 @@
 
 	// Mysql
 	 $dbtype = "MySQL";
-         
-if ($_SERVER['HTTP_HOST']=="localhost" || $_SERVER['HTTP_HOST']=="192.168.0.100" || $_SERVER['HTTP_HOST']=="emmanuel"){
-	 $res=mysql_connect("localhost", "root", "sniperroms");
-	 mysql_select_db("miconsul");
-}else{
-	 $res=mysql_connect("localhost", "root", "sniperroms");
-	 mysql_select_db("miconsul");
-    
-}
+$db_host = getenv("MYSQL_HOST");
+$db_user = getenv("MYSQL_USER");
+$db_psw = getenv("MYSQL_PASSWORD");
+$db_database = getenv("MYSQL_DB");
+
+
+mysqli_connect($db_host, $db_user, $db_psw, $db_database);
 
 ?>
