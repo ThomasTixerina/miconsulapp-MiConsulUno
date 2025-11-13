@@ -84,7 +84,7 @@ $id = $_GET["id"];
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Modificación de colonia</title>
+  <title>Modificaciï¿½n de colonia</title>
     <script type="text/javascript" src="../js/jquery.1.9.1.min.js"></script>
     <script type="text/javascript" src="../js/jquery-migrate1.1.1.js"></script>
 <link rel="stylesheet" type="text/css" media="screen" href="../css/buttons.css" />

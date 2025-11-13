@@ -84,7 +84,7 @@ include("partes/header.php");
 
     $headers=array('Fecha', "Num venta","Sucursal","cobro","doctor","paciente"
     ,"especialidad","descripcion","cantidad"
-    , "precio","descuento","IVA","total","C. servicion","C. Material","Forma de pago","Comentarios","Estatus","Cancelo","Comentario de la Cancelación");
+    , "precio","descuento","IVA","total","C. servicion","C. Material","Forma de pago","Comentarios","Estatus","Cancelo","Comentario de la Cancelaciï¿½n");
 
     $finicio=$_POST['finicio'];
     $ffinal=$_POST['ffinal'];

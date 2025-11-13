@@ -75,7 +75,7 @@ FROM `ospos_sales` where sale_id='$pos'");
                         <table width="100%" style="width:100%">
                             <tr>
                                 <td width="50%" style="width:50%;vertical-align: top">
-                                        <h3>Información del POS</h3>
+                                        <h3>Informaciï¿½n del POS</h3>
 
                                         <div class="field_row clearfix">
                                             <label for="date">Fecha:</label>
@@ -144,7 +144,7 @@ FROM `ospos_sales` where sale_id='$pos'");
                                             <h3>Cancelar el POS</h3>
 
                                             <div class="field_row clearfix">
-                                                <label for="date">Motivo de la cancelación:</label>
+                                                <label for="date">Motivo de la cancelaciï¿½n:</label>
 
                                                 <div class='form_field'><textarea id="motivo" name="motivo"
                                                                                   class="validate[required]"></textarea>
@@ -159,12 +159,12 @@ FROM `ospos_sales` where sale_id='$pos'");
                                         ?>
                                         <h3>POS cancelada</h3>
                                         <div class="field_row clearfix">
-                                            <label for="date">Fecha de cancelación:</label>
+                                            <label for="date">Fecha de cancelaciï¿½n:</label>
 
                                             <div class='form_field'><?php echo $c_fecha ?></div>
                                         </div>
                                         <div class="field_row clearfix">
-                                            <label for="date">Motivo de la cancelación:</label>
+                                            <label for="date">Motivo de la cancelaciï¿½n:</label>
 
                                             <div class='form_field'><?php echo $c_comentario ?></div>
                                         </div>

@@ -369,7 +369,7 @@ class DBIMysql implements DBIExtension
      *
      * @return array meta info for fields in $result
      *
-     * @todo add missing keys like in mysqli_query (decimals)
+     * @todo add missing keys like in mysql_query (decimals)
      */
     public function getFieldsMeta($result)
     {

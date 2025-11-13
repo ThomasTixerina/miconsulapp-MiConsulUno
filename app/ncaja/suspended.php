@@ -12,8 +12,8 @@ header('Content-Type: text/html; charset=iso-8859-1');
     <tr>
         <th>Fecha</th>
         <th>Paciente</th>
-        <th>Atendió</th>
-        <th>Ubicación</th>
+        <th>Atendiï¿½</th>
+        <th>Ubicaciï¿½n</th>
         <th>Comentarios</th>
         <th>Sumar Anticipo</th>
     </tr>

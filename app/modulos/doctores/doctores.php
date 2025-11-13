@@ -50,7 +50,7 @@
           	<tr>
            	 <td width="15%">*Doctor: </td>
            	 <td width="17%">
-             	<select name="doctor" id="doctor" title="Línea" <?= ($_GET['task'] == 'view' ? 'disabled' : '' )?> >
+             	<select name="doctor" id="doctor" title="Lï¿½nea" <?= ($_GET['task'] == 'view' ? 'disabled' : '' )?> >
               <option value="0">Seleccione el doctorss</option>
               <?php
 				$query = "SELECT id, nombre FROM users where cargo in (1,4) and practica_id=".$_SESSION["practica_id"]."";
@@ -68,7 +68,7 @@
           </table>
           <table width="100%" border="0" id="table_comisiones" class="success">
          	<tr>
-              <td width="15%">*Comisión 1:</td>
+              <td width="15%">*Comisiï¿½n 1:</td>
               <td width="11%"><label for="comision_0"></label>
               <input name="id_comision_0" type="hidden" id="id_comision_0"/><br>
 
@@ -90,14 +90,14 @@
               	<input type="checkbox" name="materiales_0" id="materiales_0" onchange="showSelectMateriales(0)"/>Materiales
               	<div id="div_select_materiales_0" style="display:none;">
                 	<select name="selec_porcentaje_lista_0" id="selec_porcentaje_lista_0" onchange="cargarDivMateriales(0, this.value, '');">
-                      <option value="0">Seleccione el parámetro</option>
+                      <option value="0">Seleccione el parï¿½metro</option>
                       <option value="1">Porcentaje</option>
                       <option value="2">Lista</option>
                     </select>
                 </div>
                 <div id="div_content_materiales_0" style="border:1px solid #$cccccc; height:250px; width:300px; overflow:auto;"></div>
               </td>
-              <td width="4%"><a href="#" onclick="agregarNuevaComision();"><img src="modulos/doctores/imgs/add.png" width="32" height="32" alt="Añadir nueva comisión"/></a></td>
+              <td width="4%"><a href="#" onclick="agregarNuevaComision();"><img src="modulos/doctores/imgs/add.png" width="32" height="32" alt="Aï¿½adir nueva comisiï¿½n"/></a></td>
             </tr>
           </table>
           <br /><br />

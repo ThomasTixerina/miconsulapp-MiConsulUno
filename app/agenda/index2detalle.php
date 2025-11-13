@@ -623,15 +623,15 @@ mysql_query("INSERT INTO logging(log_text, error_type) VALUES('In datos array fr
                     <br>
                     <input type="button" name="close" value="Close" id="close"
                         class="dhx_btn_set dhx_left_btn_set dhx_cancel_btn_set" style='width:100px;'
-                        onclick="close_form()">
+                        onclick="test_malfunction()">
 
                     <input type="button" name="delete" value="Delete" id="delete"
                         class="dhx_btn_set dhx_left_btn_set dhx_delete_btn_set" style='width:100px;'
-                        onclick="delete_event()">
+                        onclick="test_malfunction()">
 
                     <input type="button" name="save" value="Save" id="save"
                         class="dhx_btn_set dhx_left_btn_set dhx_save_btn_set" style='width:100px;'
-                        onclick="save_form()">
+                        onclick="test_malfunction()">
 
     </div>
 </body>

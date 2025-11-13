@@ -242,6 +242,6 @@ FROM
 
 
 
-    tabulador_d('Reporte comisión por referido','<a href="'.$_SERVER['PHP_SELF'].'" >Regresar</a>',$headers,$summary_data,$details_data,$excel);
+    tabulador_d('Reporte comisiï¿½n por referido','<a href="'.$_SERVER['PHP_SELF'].'" >Regresar</a>',$headers,$summary_data,$details_data,$excel);
 }
 ?>

@@ -163,7 +163,8 @@ FROM
     and  `ospos_sales`.practica_id='$practica_id'
     and ospos_sales.status=1
     and `ospos_sales`.`sucursal_id`='$sucursales'
-    GROUP BY `ospos_sales`.`sale_id`;
+    GROUP BY `ospos_sales`.`sale_id`, `users`.`nombre`, `users`.`apellidop`, `users`.`apellidom`,  `ospos_expedientes`.`nombre`, `ospos_expedientes`.`apellidop`, `ospos_expedientes`.`apellidom`,
+    `ospos_people`.`first_name`, `ospos_people`.`last_name`, `ospos_people`.`last_name2`, `ospos_sales`.`payment_type`, `ospos_sales`.`comment`;
 ;");
     $datos=array();
     while ($row=mysql_fetch_row($sql))
