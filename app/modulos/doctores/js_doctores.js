@@ -42,7 +42,7 @@
 					for(i=0; i<ids.length; i++){
 						idss.push(ids[i]);
 						if(i>0){
-							agregarNuevaComision(); //Añade un renglón vacío a la tabla, despues se llena con los datos
+							agregarNuevaComision(); //Aï¿½ade un renglï¿½n vacï¿½o a la tabla, despues se llena con los datos
 						}
 					llenarRenglonTabla(idss,i);
 					}
@@ -87,7 +87,7 @@
 					  }
 
 				  }
-				  llenarRenglonTabla(idss, i+1); //Funcion recursiva, llamandose a si misma, al momento de terminar de cargar los datos de 1 renglón.
+				  llenarRenglonTabla(idss, i+1); //Funcion recursiva, llamandose a si misma, al momento de terminar de cargar los datos de 1 renglï¿½n.
 			  },"json"
 		  );
 		}
@@ -188,7 +188,7 @@
 	var num_comisiones_doctor = 1;
 	var num = 1;
 	var arrayTasks = [];
-	//Añadiento una comision a un doctor
+	//Aï¿½adiento una comision a un doctor
 	function addDoctor(){
 		$('#frm_edit_dotores').each (function(){
 		  this.reset();
@@ -200,7 +200,7 @@
 		arrayTasks[0] = "add" //Definiendo que se va a realiar un insert
 	}
 	function guardarComsion(){
-		for (i=0; i<arrayTasks.length; i++){//Recorrer el número de renglones(comisiones) que se han agregado a este doctor. por default es 1
+		for (i=0; i<arrayTasks.length; i++){//Recorrer el nï¿½mero de renglones(comisiones) que se han agregado a este doctor. por default es 1
 			var doctor = $("#doctor").val();
 			var puesto = $("#puesto").val();
 			var comision = $("#comision_"+i).val();
@@ -302,7 +302,7 @@
 				$("#table_comisiones tr:eq("+i+")").remove();
 			}
 		}
-		//y resetear los valores que contiene el renglón 0.
+		//y resetear los valores que contiene el renglï¿½n 0.
 		$("#comision_0").val('');
 		$("#comision_tipo_porcentaje_0").attr('checked',false);
 		$("#area_servicio_0").val('');
@@ -317,28 +317,28 @@
 			.attr("id", "id_comision_"+id)
 			.attr("name","id_comision_"+id)
 			.val('')
-			.appendTo("#row_"+id+"_1"); //Id de donde se pondrá.
+			.appendTo("#row_"+id+"_1"); //Id de donde se pondrï¿½.
 			
 		$("#comision_0")
 			.clone()
 			.attr("id", "comision_"+id)
 			.attr("name","comision_"+id)
 			.val('')
-			.appendTo("#row_"+id+"_1"); //Id de donde se pondrá.
+			.appendTo("#row_"+id+"_1"); //Id de donde se pondrï¿½.
         $("#row_"+id+"_1").append("<br>");
 		$("#comision_tipo_porcentaje_0")
 			.clone()
 			.attr("id", "comision_tipo_porcentaje_"+id)
 			.attr("name","comision_tipo_"+id)
 			.val('1')
-			.appendTo("#row_"+id+"_1"); //Id de donde se pondrá.
+			.appendTo("#row_"+id+"_1"); //Id de donde se pondrï¿½.
             $("#row_"+id+"_1").append("Porcentaje<br>");
 		$("#comision_tipo_peso_0")
 			.clone()
 			.attr("id", "comision_tipo_peso_"+id)
 			.attr("name","comision_tipo_"+id)
 			.val('2')
-			.appendTo("#row_"+id+"_1"); //Id de donde se pondrá.
+			.appendTo("#row_"+id+"_1"); //Id de donde se pondrï¿½.
             $("#row_"+id+"_1").append("Peso");
 
 		$("#area_servicio_0")
@@ -347,13 +347,13 @@
 			.attr("name","area_servicio_"+id)
 			.val('')
 			.attr("onchange","cargarAreasOServicios("+id+",this.value,'')")
-			.appendTo("#row_"+id+"_2"); //Id de donde se pondrá.
+			.appendTo("#row_"+id+"_2"); //Id de donde se pondrï¿½.
 			
 		$("#servicios_0")
 			.clone()
 			.attr("id", "servicios_"+id)
 			.html('')
-			.appendTo("#row_"+id+"_3"); //Id de donde se pondrá.
+			.appendTo("#row_"+id+"_3"); //Id de donde se pondrï¿½.
 			
 		$("#materiales_0")
 			.clone()
@@ -361,7 +361,7 @@
 			.attr("name","materiales_"+id)
 			.attr('checked',false)
 			.attr("onchange","showSelectMateriales("+id+")")
-			.appendTo("#row_"+id+"_4"); //Id de donde se pondrá.
+			.appendTo("#row_"+id+"_4"); //Id de donde se pondrï¿½.
 			$("#row_"+id+"_4").append("Materiales");
 		
 		$("#div_select_materiales_0")
@@ -369,7 +369,7 @@
 			.attr("id", "div_select_materiales_"+id)
 			.html('')
 			.css("display","none")
-			.appendTo("#row_"+id+"_4"); //Id de donde se pondrá.
+			.appendTo("#row_"+id+"_4"); //Id de donde se pondrï¿½.
 		
 		$("#selec_porcentaje_lista_0")
 			.clone()
@@ -377,29 +377,29 @@
 			.attr("name","selec_porcentaje_lista_"+id)
 			.val('')
 			.attr("onchange","cargarDivMateriales("+id+", this.value, '')")
-			.appendTo("#div_select_materiales_"+id); //Id de donde se pondrá.
+			.appendTo("#div_select_materiales_"+id); //Id de donde se pondrï¿½.
 		
 		$("#div_content_materiales_0")
 			.clone()
 			.attr("id", "div_content_materiales_"+id)
 			.html('')
-			.appendTo("#row_"+id+"_4"); //Id de donde se pondrá.
+			.appendTo("#row_"+id+"_4"); //Id de donde se pondrï¿½.
 		
 	}
-	//Agregar nuevo renglón a la tabla y clonar los elementos.
+	//Agregar nuevo renglï¿½n a la tabla y clonar los elementos.
 	function agregarNuevaComision(){
 		num_comisiones_doctor++;
 		var row = num_comisiones_doctor - 1;
 		arrayTasks[row] = "add";
-		$("#table_comisiones tr:last").after('<tr><td>Comisión '+num_comisiones_doctor+':</td><td><div id="row_'+row+'_1"></div></td><td><div id="row_'+row+'_2"></div></td><td><div id="row_'+row+'_3"></div></td><td><div id="row_'+row+'_4"></div></td><td><a href="#" onclick="eliminarEstaComision('+row+');"><img src="modulos/doctores/imgs/less.png" width="16" height="16" /></a></td></tr>');
+		$("#table_comisiones tr:last").after('<tr><td>Comisiï¿½n '+num_comisiones_doctor+':</td><td><div id="row_'+row+'_1"></div></td><td><div id="row_'+row+'_2"></div></td><td><div id="row_'+row+'_3"></div></td><td><div id="row_'+row+'_4"></div></td><td><a href="#" onclick="eliminarEstaComision('+row+');"><img src="modulos/doctores/imgs/less.png" width="16" height="16" /></a></td></tr>');
 		clonarElementosRenglon0(row);
 		num++;
 	}
-	function eliminarEstaComision(id){ //Renglón de la tabla Html
+	function eliminarEstaComision(id){ //Renglï¿½n de la tabla Html
 		//1.- Obtener el Id de
 		var id_comision = $("#id_comision_"+id).val();
 		if(id_comision != ''){ //Tambien eliminar el renglon en la tabla.
-			if(confirm("¿Está seguro de eliminar está comisión?")){
+			if(confirm("ï¿½Estï¿½ seguro de eliminar estï¿½ comisiï¿½n?")){
 			  $.post("modulos/doctores/php_doctores.php", { accion: "deleteRow", id: i},
 				  function(data) {
 					  if(data){
@@ -423,8 +423,8 @@
 			num_comisiones_doctor--;
 		}
 	}
-	function eliminarComision(i){//Renglón de la tabla BD
-		if(confirm("¿Está seguro de eliminar esta comisión?")){
+	function eliminarComision(i){//Renglï¿½n de la tabla BD
+		if(confirm("ï¿½Estï¿½ seguro de eliminar esta comisiï¿½n 1?")){
 			$.post("modulos/doctores/php_doctores.php", { accion: "deleteRow", id: i},
 				function(data) {
 					if(data){

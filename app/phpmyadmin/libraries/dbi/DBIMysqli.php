@@ -199,7 +199,7 @@ class DBIMysqli implements DBIExtension
             $method = 0;
         }
 
-        return mysqli_query($link, $query, $method);
+        return mysql_query($link, $query, $method);
     }
 
     /**

@@ -91,24 +91,26 @@ WHERE DATE(`ospos_sales_suspended_payments`.fecha) = '$dia'
     }
 
 
-    $sql = mysql_query("SELECT
-    `lista_opciones`.`id`
-    ,`lista_opciones`.`nombre_opcion`
-    , `lista_opciones`.`tipo`
-    , SUM(`ospos_sales_payments`.`payment_amount`) as   pago
-FROM  `lista_opciones`
-    LEFT JOIN `ospos_sales_payments`
-        ON (`lista_opciones`.`nombre_opcion` = `ospos_sales_payments`.`payment_type`)
-    LEFT JOIN `ospos_sales`
-        ON (`ospos_sales_payments`.`sale_id` = `ospos_sales`.`sale_id`)
-WHERE (`lista_opciones`.`activo` =1
-    AND `lista_opciones`.`grupo` ='forma_pago')
-    AND DATE(`ospos_sales`.sale_time) = '$dia'
-    AND  `ospos_sales`.practica_id='$practica_id'
-  and `ospos_sales`.`sucursal_id`='$sucursal_id'
-  AND `ospos_sales`.`status`='1'
-    GROUP BY `lista_opciones`.`nombre_opcion`
-ORDER BY `lista_opciones`.`id`;
+    $sql = mysql_query("
+    SELECT
+        opciones.id,
+        opciones.nombre_opcion,
+        opciones.tipo,
+        SUM(payments.payment_amount) AS pago
+    FROM lista_opciones opciones
+    LEFT JOIN ospos_sales_payments payments
+        ON opciones.nombre_opcion = payments.payment_type
+    LEFT JOIN ospos_sales sales
+        ON payments.sale_id = sales.sale_id
+    WHERE
+        opciones.activo = 1
+        AND opciones.grupo = 'forma_pago'
+        AND DATE(sales.sale_time) = '$dia'
+        AND sales.practica_id = '$practica_id'
+        ANd sales.sucursal_id = '$sucursal_id'
+        AND sales.status = 1
+    GROUP BY opciones.id, opciones.nombre_opcion, opciones.tipo
+    ORDER BY opciones.id
     ");
     $datos_pago =array();
     $deposito=0;
@@ -122,22 +124,23 @@ ORDER BY `lista_opciones`.`id`;
 
 
 
-    $sql = mysql_query("SELECT
-    `lista_opciones`.`id`
-    ,`lista_opciones`.`nombre_opcion`
-    , `lista_opciones`.`tipo`
-    , SUM(`ospos_sales_suspended_payments`.`pago`) as   pago
-FROM
-    `lista_opciones`
-    LEFT JOIN `ospos_sales_suspended_payments`
-        ON (`lista_opciones`.`nombre_opcion` = `ospos_sales_suspended_payments`.`payment_type`)
-WHERE (`lista_opciones`.`activo` =1
-    AND `lista_opciones`.`grupo` ='forma_pago')
-    AND DATE(`ospos_sales_suspended_payments`.fecha) = '$dia'
-    AND  `ospos_sales_suspended_payments`.practica_id='$practica_id'
-  and `ospos_sales_suspended_payments`.`sucursal_id`='$sucursal_id'
-    GROUP BY `lista_opciones`.`nombre_opcion`
-ORDER BY `lista_opciones`.`id`;
+    $sql = mysql_query("
+    SELECT
+        opciones.id,
+        opciones.nombre_opcion,
+        opciones.tipo,
+        SUM(suspended_payments.pago) AS pago
+    FROM lista_opciones opciones
+    LEFT JOIN ospos_sales_suspended_payments suspended_payments
+        ON opciones.nombre_opcion = suspended_payments.payment_type
+    WHERE 
+        opciones.activo = 1
+        AND opciones.grupo = 'forma_pago'
+        AND DATE(suspended_payments.fecha) = '$dia'
+        AND suspended_payments.practica_id = '$practica_id'
+        AND suspended_payments.sucursal_id = '$sucursal_id'
+    GROUP BY opciones.id, opciones.nombre_opcion, opciones.tipo
+    ORDER BY opciones.id
     ");
 
 while ($row=mysql_fetch_array($sql)){
@@ -186,7 +189,7 @@ WHERE
      AND  `ospos_sales`.practica_id='$practica_id'
      AND ( `ospos_sales_items`.`comision_servicio`>0
     OR `ospos_sales_items`.`comision_materiales`>0)
-GROUP BY  `ospos_sales`.`dr_id`;");
+GROUP BY `ospos_sales`.`sucursal_id`, `ospos_sales`.`dr_id`, `users`.`nombre`, `users`.`apellidop`, `users`.`apellidom`;");
 
     $comisiones=array();
     while ($row=mysql_fetch_assoc($sql))
@@ -213,7 +216,7 @@ FROM
                 and DATE(`ospos_sales`.sale_time) ='$dia'
                 and `ospos_sales`.`sucursal_id`='$sucursal_id'
                 and ospos_sales.status=1
-                GROUP BY `referidos`.`doctor`;
+                GROUP BY `referidos`.`doctor`, `users`.`nombre`, `users`.`apellidop`, `users`.`apellidom`;
 
                 ");
 

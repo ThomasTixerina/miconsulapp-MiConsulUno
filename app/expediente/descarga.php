@@ -414,7 +414,7 @@ $plan.='</table>';
 
 $evolu= '
 <table id="planesdetx" class="table table-striped table-bordered table-hover" style="width:100%;">
-<tr class="info"><td colspan="2"><b>Evolución</b></td></tr>';
+<tr class="info"><td colspan="2"><b>Evoluciï¿½n</b></td></tr>';
 $sql = mysql_query("SELECT * FROM evolucion WHERE expediente_id='$id' AND practica_id='$practica_id' ORDER BY fecha DESC");
 if (mysql_num_rows($sql)>0){
     $i = 0;

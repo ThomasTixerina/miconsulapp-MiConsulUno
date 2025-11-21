@@ -1,9 +1,15 @@
 <?php
-	include ('../codebase/connector/scheduler_connector.php');
-	//include ('../common/config.php');
-    
-	 $dbtype = "MySQL";
-include("../../db.php");
+try {
+    include("../../db.php");
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Entered events_tree_db2.php','info')");
+    include ('../codebase/connector/scheduler_connector.php');
+        //include ('../common/config.php');
+    $dbtype = "MySQL";
+} catch(Exception $e) {
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Error when importing libraries from events_tree_db2.php: ','info')");
+}
+
+
 
 
 
@@ -22,13 +28,15 @@ function addPracticaID($action){
 
 
 $res = $con;
+mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Here from events_tree_db2.php','info')");
 $sql = mysql_query("SELECT practica_id,id FROM users WHERE username = '".$_SESSION["username"]."' AND  password = '".$_SESSION["password"]."'") or die();
 $row = mysql_fetch_assoc($sql);
 // $practica_id = $row["practica_id"];
 $practica_id = $_SESSION["practica_id"];
+
 if (empty($practica_id)) {
     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('No practica ID from eventr_tree_db2.php','error')");
-    die();
+    // die();
 }else{
     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Practica found correctly for event_tree_db2.php','info')");
 }

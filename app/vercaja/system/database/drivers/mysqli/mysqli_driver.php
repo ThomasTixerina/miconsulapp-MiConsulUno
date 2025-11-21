@@ -143,7 +143,7 @@ class CI_DB_mysqli_driver extends CI_DB {
 
 		if ($this->use_set_names === TRUE)
 		{
-			return @mysqli_query($this->conn_id, "SET NAMES '".$this->escape_str($charset)."' COLLATE '".$this->escape_str($collation)."'");
+			return @mysql_query($this->conn_id, "SET NAMES '".$this->escape_str($charset)."' COLLATE '".$this->escape_str($collation)."'");
 		}
 		else
 		{
@@ -176,7 +176,7 @@ class CI_DB_mysqli_driver extends CI_DB {
 	function _execute($sql)
 	{
 		$sql = $this->_prep_query($sql);
-		$result = @mysqli_query($this->conn_id, $sql);
+		$result = @mysql_query($this->conn_id, $sql);
 		return $result;
 	}
 

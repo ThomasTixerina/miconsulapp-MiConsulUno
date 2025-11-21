@@ -274,16 +274,28 @@ class Sales extends Secure_area
             $precio=0;
             $comision_servicio=0;
 
-            /// verificamos que si tiene comision por servicio
-            // area_servicio=2
-            // eliminado =0 por null sp
-            //
 
-            $sql = mysql_query("SELECT  comision,materiales,tipo,porcentaje FROM ospos_doctores
-                    WHERE eliminado=0 and area_servicio=2 AND practica_id='$practica_id' AND id_doctor='$dr_id' AND FIND_IN_SET('".$servicio['item_id']."',array_area_serv)");
-            $registro=mysql_num_rows($sql);
-            if($registro>0){
-                // codigo bajo
+            //Comision por servicio
+            $query = "
+            SELECT 
+                comision, materiales, tipo, porcentaje FROM ospos_doctores 
+            WHERE
+                (eliminado = 0 OR eliminado IS NULL)
+            AND 
+                area_servicio = 2 -- 2 es servicio
+            AND
+                practica_id = {$practica_id}
+            AND
+                id_doctor = {$dr_id}
+            AND
+                FIND_IN_SET('" . $servicio['item_id'] . "', array_area_serv)
+            ";
+            $sql = mysql_query(query);
+
+            $num_rows=mysql_num_rows($sql);
+            
+            if($num_rows>0){
+                // This means there is comision for 'servicio' which has bigger priority than area
                 $row = mysql_fetch_assoc($sql);
                 $comision=$row["comision"] ;
                 $materiales=$row["materiales"];
@@ -292,15 +304,27 @@ class Sales extends Secure_area
                 $area_servicio=2;
 
             } else {
-                /// verificamos que si tiene comision por servicio
-                // area_servicio=1
-                // eliminado =0 por null sp
-                //
-                $sql = mysql_query("SELECT  comision,materiales,tipo,porcentaje FROM ospos_doctores
-                        WHERE eliminado=0 and area_servicio=1 AND practica_id='$practica_id' AND id_doctor='$dr_id'
-                        AND FIND_IN_SET('".$itemespecialidad."',array_area_serv)");
-                $registro=mysql_num_rows($sql);
-                if($registro>0){
+                //Check for comision for 'area' when no comision for 'servicio' is founc
+                $query = "
+                SELECT 
+                    comision,materiales,tipo,porcentaje
+                FROM ospos_doctores
+                WHERE
+                    eliminado = 0
+                AND 
+                    area_servicio = 1 -- 1 es area
+                AND 
+                    practica_id = {$practica_id}
+                AND 
+                    id_doctor = {$dr_id}
+                AND  
+                    FIND_IN_SET('".$itemespecialidad."',array_area_serv)";
+
+                $sql = mysql_query($query);
+
+                $num_rows=mysql_num_rows($sql);
+
+                if($num_rows>0){
                     // codigo bajo
                     $row = mysql_fetch_assoc($sql);
                     $comision=$row["comision"] ;
@@ -310,47 +334,18 @@ class Sales extends Secure_area
                     $area_servicio=1;
                 }
             }
-//  echo "
-//                $area_servicio=0<br>
-//                $comision=0<br>
-//                $materiales=0<br>
-//                $tipo=0<br>
-//                $porcentaje=0<br>
-//                $restamaterial=0<br>
-//                $comision_materiales=0<br>
-//                $precio=0<br>
-//                $comision_servicio=0<br> ";
 
             if($comision!=0){
 
                 $sql = mysql_query("SELECT * FROM ospos_items WHERE deleted=0 and item_id='".$servicio['item_id']."'");
                 $row = mysql_fetch_assoc($sql);
                 $materiales_usados=0;
-//                    echo "SELECT * FROM materiales WHERE FIND_IN_SET(id,".$row['materiales'].") <br>";
+                mysql_query("INSERT INTO logging(log_text, error_type) VALUES('HERE in controllers/sales.php', 'error')");
                 $sql2 = mysql_query("SELECT * FROM materiales WHERE FIND_IN_SET(id,'".$row['materiales']."')");
                 while($row2 = mysql_fetch_assoc($sql2)){
                     $materiales_usados=$materiales_usados+$row2["precio"]*$row2["unidad_compra"]/$row2["unidad_trabajo"];
                 }
-                //                            if ($rowcomision["area_servicio"]==1){
-                //                            if (in_array($itemespecialidad,explode(",",$rowcomision["array_area_serv"]))<>1){
-                //                            continue;
-                //                            }
-                //                            $check = $itemespecialidad;
-                //                            }else if($rowcomision["area_servicio"]==2){
-                //                            if (in_array($servicio["item_id"],explode(",",$rowcomision["array_area_serv"]))<>1){
-                //                            continue;
-                //                            }
-                //                            $check = $servicio["item_id"];
-                //                            }
-                //echo in_array($check,explode(",",$rowcomision["array_area_serv"]))?"aaa":"bbb";
-                //                        if (in_array($check,explode(",",$rowcomision["array_area_serv"]))){
-                //                             COMISION SOBRE PRECIO DESCONTADO
-                //                             $comision_n = ($servicio["price"]*(1-$servicio["discount"]/100)-$restamaterial)*$rowcomision["comision"]/100*$servicio["quantity"];
-                //                            COMISION SOBRE PRECIO TOTAL
-                //                            $tempvar = ($servicio["price"]<0)?0:$restamaterial;
-                //                            $comision_n = ($servicio["price"]-$tempvar)*$rowcomision["comision"]/100*$servicio["quantity"];
-                //                            }
-                //
+                
                 if($materiales){
                     $comision_materiales= $materiales_usados*($tipo==2?1:($porcentaje/100))*$servicio["quantity"];
                 }
@@ -360,20 +355,13 @@ class Sales extends Secure_area
                 } else{
                     $precio= $servicio["price"];
                 }
-                // verificamos descuento
-//                    $descuento=$servicio["discount"]>0?(1-($servicio["discount"]/100)):1;
+                
                 $descuento=$row["descuento_efectivo"]>0?(1-($servicio["descuento_efectivo"]/100)):1;
 
                 $comision_servicio=(($precio*$descuento)-$materiales_usados)*($comision/100)*$servicio["quantity"];
 
                 unset($comision);
-                //                            if ($pagamateriales<>1){
-                //                            $restamaterial=0;
-                //                            }
-                //                            $restamaterial_fin = $restamaterial>$restamaterial_fin?$restamaterial:$restamaterial_fin;
-                //                            $comision_n_fin = $comision_n>$comision_n_fin?$comision_n:$comision_n_fin;
-
-
+                
 
                 $comision = array($servicio_id=>
                     array(

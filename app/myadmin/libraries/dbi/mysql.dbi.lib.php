@@ -475,7 +475,7 @@ function PMA_DBI_affected_rows($link = null, $get_from_cache = true)
  *
  * @return array meta info for fields in $result
  *
- * @todo add missing keys like in mysqli_query (decimals)
+ * @todo add missing keys like in mysql_query (decimals)
  */
 function PMA_DBI_get_fields_meta($result)
 {

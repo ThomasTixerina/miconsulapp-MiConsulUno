@@ -563,6 +563,27 @@ function clear_all()
 
 function save($items,$customer_id,$employee_id,$dr_id,$sucursal_id,$referido_id,$practica_id,$comment,$payments,$comisiones,$listado_servicio,$sale_id=false,$suspended_sale_id='')
 {
+
+
+    $trace = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS);
+
+    // Build readable stack string
+    $stack = "";
+    foreach ($trace as $frame) {
+        $file = isset($frame['file']) ? $frame['file'] : '[internal]';
+        $line = isset($frame['line']) ? $frame['line'] : '?';
+        $func = isset($frame['function']) ? $frame['function'] : '[unknown]';
+        $stack .= "at {$func}() in {$file}:{$line}\n";
+    }
+
+    // Optional tag
+    if ($tag === null) {
+        $tag = 'stacktrace';
+    }
+
+    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$stack', 'info')");
+
+
     if(count($items)==0)
         return -1;
 
@@ -664,9 +685,9 @@ function save($items,$customer_id,$employee_id,$dr_id,$sucursal_id,$referido_id,
         $resultado=mysql_query("INSERT INTO ospos_sales_items (".implode(', ', array_keys($sales_items_data)).") VALUES ('".implode("', '", array_values($sales_items_data))."')");
         if ($resultado === false){
             $safe_log_text = mysql_real_escape_string(mysql_error());
-            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Error while inserting into ospos_sales_comisiones from sales: " . $safe_log_text . "', 'error')");
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Error while inserting into ospos_sales_items from sales: " . $safe_log_text . "', 'error')");
         } else {
-            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Inserted sucessfully into ospos_sales_comisiones from sales', 'success')");
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Inserted sucessfully into ospos_sales_items from sales', 'success')");
         }
         //Update stock quantity
      //   $item_data = array('quantity'=>$cur_item_info->quantity - $item['quantity']);
@@ -1364,6 +1385,8 @@ case 'complete': {
             $comision_servicio=0;
             $comision_tipo=1;
 
+            mysql_query("INSERT INTO logging(log_text, error_type) VALUES('HERE in ncaja/sales.php', 'error')");
+
             /// verificamos que si tiene comision por servicio
             // area_servicio=2
             // eliminado =0 por null sp
@@ -1371,10 +1394,14 @@ case 'complete': {
             // proceso de comisiones de los doctores
             {
                 $sql = mysql_query("SELECT  comision,materiales,tipo,porcentaje,comision_tipo FROM ospos_doctores
-                WHERE eliminado=0 OR eliminado IS NULL and area_servicio IN (1,2) AND practica_id='$practica_id' AND id_doctor='$dr_id'
+                WHERE (eliminado=0 OR eliminado IS NULL) and area_servicio IN (1,2) AND practica_id='$practica_id' AND id_doctor='$dr_id'
                 AND FIND_IN_SET('".$servicio['item_id']."',array_area_serv)");
                 $registro=mysql_num_rows($sql);
+
+
                 if($registro>0){
+
+                    mysql_query("INSERT INTO logging(log_text, error_type) VALUES('Read from ospos_doctores comision = ".$registro["comision"]."', 'success')");
 
                     // codigo bajo
                     $row = mysql_fetch_assoc($sql);
@@ -1387,7 +1414,7 @@ case 'complete': {
 
                     if($comision_tipo==1){
                         $sql = mysql_query("SELECT  comision,materiales,tipo,porcentaje,comision_tipo FROM ospos_doctores
-                        WHERE eliminado=0 OR eliminado IS NULL and area_servicio IN (1,2) AND practica_id='$practica_id' AND id_doctor='$dr_id'
+                        WHERE (eliminado=0 OR eliminado IS NULL) and area_servicio IN (1,2) AND practica_id='$practica_id' AND id_doctor='$dr_id'
                         and comision_tipo=2
                         AND FIND_IN_SET('".$servicio['item_id']."',array_area_serv)");
                         $registro=mysql_num_rows($sql);
@@ -1411,7 +1438,7 @@ case 'complete': {
                     // eliminado =0 por null sp
                     //
                     $sql = mysql_query("SELECT  comision,materiales,tipo,porcentaje,comision_tipo FROM ospos_doctores
-                            WHERE eliminado=0 OR eliminado IS NULL and area_servicio IN (1,2) AND practica_id='$practica_id' AND id_doctor='$dr_id'
+                            WHERE (eliminado=0 OR eliminado IS NULL) and area_servicio IN (1,2) AND practica_id='$practica_id' AND id_doctor='$dr_id'
                             AND FIND_IN_SET('".$itemespecialidad."',array_area_serv)");
                     $registro=mysql_num_rows($sql);
                     if($registro>0){
@@ -1426,7 +1453,7 @@ case 'complete': {
 
                         if($comision_tipo==1){
                             $sql = mysql_query("SELECT  comision,materiales,tipo,porcentaje,comision_tipo FROM ospos_doctores
-                            WHERE eliminado=0 OR eliminado IS NULL and area_servicio IN (1,2) AND practica_id='$practica_id' AND id_doctor='$dr_id'
+                            WHERE (eliminado=0 OR eliminado IS NULL) and area_servicio IN (1,2) AND practica_id='$practica_id' AND id_doctor='$dr_id'
                             and comision_tipo=2
                             AND FIND_IN_SET('".$itemespecialidad."',array_area_serv)");
                             $registro=mysql_num_rows($sql);

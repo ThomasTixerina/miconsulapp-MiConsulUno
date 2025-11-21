@@ -116,7 +116,7 @@ if ($numero>0){
     $fields .=",id";
     $values .=",".$customer_data['person_id'];
     $osposexpedientes = mysql_query("INSERT INTO ospos_expedientes ($fields) VALUES ($values)")
-        or die(echo_json("error","No fue posible registrar el expediente de <i>$nombre $apellidop</i> en la base de datos<br>,".mysql_error()   ." Favor de ingresar examinación dental."));
+        or die(echo_json("error","No fue posible registrar el expediente de <i>$nombre $apellidop</i> en la base de datos<br>,".mysql_error()   ." Favor de ingresar examinaciï¿½n dental."));
     
     if ($ospospeople && $osposcustomers && $osposexpedientes){
         mysql_query("COMMIT");
