@@ -82,19 +82,23 @@ pipeline{
                     def php_container_name;
                     def php_contaier_args;
                     def php_container_port = 0;
+                    def network_name;
 
                     switch(branch) {
                         case 'main':
                             branch_name = "prod"
                             php_container_port = 9000
+                            network_name = "miconsul"
                             break
                         case 'uat':
                             branch_name = "uat"
                             php_container_port = 8000
+                            network_name = "miconsul-uat"
                             break
                         case 'dev':
                             branch_name = "dev"
                             php_container_port = 7000
+                            network_name = "miconsul-dev"
                             break
                         default:
                             echo "Found feature branch: ${branch}. Setting random port"
@@ -102,7 +106,7 @@ pipeline{
                             php_container_port = 10000
                             
                     }
-                    env.PHP_CONTAINER_ARGS = "--name ${DOCKER_CONTAINER_NAME} -d -p ${php_container_port}:80 --network miconsul-${env.BRANCH_NAME} -e MYSQL_HOST=${env.MYSQL_HOST} -e MYSQL_USER=${env.MYSQL_USER} -e MYSQL_PASSWORD=${env.MYSQL_PASSWORD} -e MYSQL_DB=${env.MYSQL_DB}"
+                    env.PHP_CONTAINER_ARGS = "--name ${DOCKER_CONTAINER_NAME} -d -p ${php_container_port}:80 --network ${network_name} -e MYSQL_HOST=${env.MYSQL_HOST} -e MYSQL_USER=${env.MYSQL_USER} -e MYSQL_PASSWORD=${env.MYSQL_PASSWORD} -e MYSQL_DB=${env.MYSQL_DB}"
                     
                     echo "Defined container name: ${DOCKER_CONTAINER_NAME}"
                     echo "Defined container args as: ${env.PHP_CONTAINER_ARGS}"
