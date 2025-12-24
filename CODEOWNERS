@@ -1,0 +1,103 @@
+# CODEOWNERS - Propietarios de Código para MiConsul V1
+# 
+# Este archivo define los propietarios de diferentes partes del código.
+# Los propietarios serán automáticamente solicitados para revisión cuando
+# se abra un Pull Request que modifique archivos en su área.
+#
+# Formato: [patrón de archivo] @usuario-github @otro-usuario
+#
+# Más información: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owners para todo el repositorio
+# Estos usuarios serán los propietarios por defecto para cualquier cosa
+# que no tenga un owner más específico
+* @ThomasTixerina
+
+# Documentación
+# Cualquier cambio en archivos de documentación requiere revisión
+/docs/ @ThomasTixerina
+README.md @ThomasTixerina
+CODE_OF_CONDUCT.md @ThomasTixerina
+
+# Configuración de GitHub
+# Templates, workflows y configuración de GitHub
+/.github/ @ThomasTixerina
+
+# Configuración de Docker y Deployment
+# Archivos relacionados con Docker, deployment y CI/CD
+Dockerfile @ThomasTixerina
+docker-compose.yml @ThomasTixerina
+Jenkinsfile @ThomasTixerina
+deployscript.sh @ThomasTixerina
+config.toml @ThomasTixerina
+
+# Base de Datos
+# Scripts de base de datos y migraciones
+/db_build/ @ThomasTixerina
+/backup_scripts/ @ThomasTixerina
+
+# Aplicación PHP - Módulos Principales
+# Código de aplicación PHP por módulos
+
+# Módulo de Administración
+/app/administracion/ @ThomasTixerina
+
+# Módulo de Agenda
+/app/agenda/ @ThomasTixerina
+
+# Módulo de Expediente Médico
+/app/expediente/ @ThomasTixerina
+
+# Módulo de Caja y Facturación
+/app/caja/ @ThomasTixerina
+
+# Módulo de Reportes
+/app/reportes/ @ThomasTixerina
+
+# Módulo de Usuarios
+/app/usuarios/ @ThomasTixerina
+
+# Archivos de Configuración Core
+/app/config.php @ThomasTixerina
+/app/db.php @ThomasTixerina
+
+# Assets y Recursos Estáticos
+/app/assets/ @ThomasTixerina
+/app/css/ @ThomasTixerina
+/app/js/ @ThomasTixerina
+/app/images/ @ThomasTixerina
+
+# Componentes Reutilizables
+/app/componentes/ @ThomasTixerina
+
+# Archivos de Seguridad Críticos
+# Estos archivos requieren revisión especial debido a implicaciones de seguridad
+/app/login.php @ThomasTixerina
+/app/logout.php @ThomasTixerina
+/app/validate.php @ThomasTixerina
+/app/recuperar.php @ThomasTixerina
+
+# Configuración de Servidor Web
+/app/my-site.conf @ThomasTixerina
+/app/web.config @ThomasTixerina
+
+# Notas:
+# 1. Puedes añadir múltiples propietarios separándolos con espacios
+#    Ejemplo: /app/expediente/ @ThomasTixerina @usuario2 @usuario3
+#
+# 2. Puedes usar equipos de GitHub si están configurados
+#    Ejemplo: /app/expediente/ @ThomasTixerina/equipo-medico
+#
+# 3. Los patrones son evaluados de arriba hacia abajo, el último match gana
+#
+# 4. Para requerir revisión de múltiples equipos, listálos todos:
+#    Ejemplo: /app/caja/ @ThomasTixerina/equipo-finanzas @ThomasTixerina/equipo-dev
+#
+# 5. Para hacer que un archivo requiera aprobación de todos los propietarios listados,
+#    configúralo en la configuración de protección de rama de GitHub
+
+# Instrucciones para actualizar este archivo:
+# 1. Cuando se añadan nuevos módulos, agrégalos aquí con sus propietarios
+# 2. Cuando cambien las responsabilidades, actualiza los propietarios
+# 3. Mantén este archivo sincronizado con la estructura del proyecto
+# 4. Documenta cualquier cambio significativo en los comentarios
