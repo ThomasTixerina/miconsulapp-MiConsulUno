@@ -2,17 +2,12 @@
 session_start();
 ob_start();
 $hasDB = false;
-if ($_SERVER['HTTP_HOST']=="localhost" || $_SERVER['HTTP_HOST']=="192.168.0.100"){
-$server = 'localhost';
-$user = 'root';
-$pass = 'leunamme';
-$db = 'miconsul';
-}else{
-    $server = 'localhost';
-$user = 'miconsul_consul';
-$pass = 'leunamme';
-$db = 'miconsul_miconsul';
-}
+
+$server = getenv("MYSQL_HOST") ?: 'mysql';
+$user = getenv("MYSQL_USER") ?: 'root';
+$pass = getenv("MYSQL_PASSWORD");
+$db = getenv("MYSQL_DB") ?: 'miconsul';
+
 $mySQL = new mysqli($server,$user,$pass,$db);
 if ($mySQL->connect_error)
 {

@@ -7,13 +7,25 @@ services:
     depends_on:
       - mysql
     environment:
-      MYSQL_HOST: localhost
+      MYSQL_HOST: mysql
       MYSQL_USER: miconsul_uno
       MYSQL_PASSWORD: Alfonso01
       MYSQL_DB: miconsul_uno
     dns:
       - 8.8.8.8
       - 8.8.4.4
+    networks:
+      - miconsul-net
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+    command: tunnel run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    networks:
+      - miconsul-net
 
   mysql:
     build: ./db_build
@@ -30,7 +42,13 @@ services:
       # - ./init:/docker-entrypoint-initdb.d - remove comment if you want volume instead of bundle the scripts
     ports:
       - "3306:3306"
+    networks:
+      - miconsul-net
 
 volumes:
   mysql_data:
   mysql_data_files:
+
+networks:
+  miconsul-net:
+    driver: bridge

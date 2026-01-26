@@ -7,14 +7,23 @@ $db_user = getenv("MYSQL_USER");
 $db_psw = getenv("MYSQL_PASSWORD");
 $db_database = getenv("MYSQL_DB");
 
-// $con=mysql_connect($db_host, $db_user, $db_psw);
-// mysql_select_db($db_database);
-if ($_SERVER['HTTP_HOST']=="localhost" || $_SERVER['HTTP_HOST']=="192.168.0.100" || $_SERVER['HTTP_HOST']=="emmanuel"){
-    $con=mysql_connect($db_host, $db_user, $db_psw);
-    mysql_select_db($db_database);
-}else{
-    $con=mysql_connect($db_host, $db_user, $db_psw);
-    mysql_select_db($db_database);
+// Conexión simplificada para Docker y Multi-tenant
+$con = mysql_connect($db_host, $db_user, $db_psw);
+if (!$con) {
+    die('No se pudo conectar: ' . mysql_error());
+}
+mysql_select_db($db_database, $con);
+mysql_set_charset('utf8', $con);
+
+// Detección de Tenant por Subdominio (Placeholder para futura implementación)
+$host = $_SERVER['HTTP_HOST'];
+$host_parts = explode('.', $host);
+if (count($host_parts) > 2) {
+    // Asumiendo estructura subdominio.dominio.com
+    $subdomain = $host_parts[0];
+    if ($subdomain != 'www' && $subdomain != 'miconsul') {
+       $_SESSION['tenant_subdomain'] = $subdomain;
+    }
 }
 
 
