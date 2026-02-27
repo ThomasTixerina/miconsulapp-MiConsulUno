@@ -19,11 +19,11 @@ ADD ./app /var/www/html
 COPY ./app/my-site.conf /etc/apache2/sites-available/my-site.conf
 # COPY ./app/zz-logging.ini /usr/local/etc/php/conf.d/
 RUN mkdir -p /etc/apache2/conf-enabled/ && \
-    echo 'SetEnv MYSQL_DB_CONNECTION ${MYSQL_DB_CONNECTION}' >> /etc/apache2/conf-enabled/environment.conf && \
-    echo 'SetEnv MYSQL_DB_NAME ${MYSQL_DB_NAME}' >> /etc/apache2/conf-enabled/environment.conf && \
-    echo 'SetEnv MYSQL_USER ${MYSQL_USER}' >> /etc/apache2/conf-enabled/environment.conf && \
-    echo 'SetEnv MYSQL_PASSWORD ${MYSQL_PASSWORD}' >> /etc/apache2/conf-enabled/environment.conf && \
-    echo 'SetEnv SITE_URL ${SITE_URL}' >> /etc/apache2/conf-enabled/environment.conf && \
+    echo 'PassEnv MYSQL_HOST' >> /etc/apache2/conf-enabled/environment.conf && \
+    echo 'PassEnv MYSQL_USER' >> /etc/apache2/conf-enabled/environment.conf && \
+    echo 'PassEnv MYSQL_PASSWORD' >> /etc/apache2/conf-enabled/environment.conf && \
+    echo 'PassEnv MYSQL_DB' >> /etc/apache2/conf-enabled/environment.conf && \
+    echo 'PassEnv SITE_URL' >> /etc/apache2/conf-enabled/environment.conf && \
     echo "ServerName localhost" >> /etc/apache2/apache2.conf && \
     a2enmod rewrite headers && \
     a2dissite 000-default && \
