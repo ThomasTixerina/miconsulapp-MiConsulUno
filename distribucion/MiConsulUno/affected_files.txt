@@ -1,0 +1,15 @@
+﻿C:\Users\user\n8n-miconsul\MiConsulUno\app\caja\application\libraries\ofc-library\JSON.php
+C:\Users\user\n8n-miconsul\MiConsulUno\app\myadmin\libraries\bfShapeFiles\ShapeFile.lib.php
+C:\Users\user\n8n-miconsul\MiConsulUno\app\myadmin\libraries\replication.inc.php
+C:\Users\user\n8n-miconsul\MiConsulUno\app\myadmin\libraries\server_privileges.lib.php
+C:\Users\user\n8n-miconsul\MiConsulUno\app\myadmin\libraries\sqlparser.lib.php
+C:\Users\user\n8n-miconsul\MiConsulUno\app\myadmin\libraries\url_generating.lib.php
+C:\Users\user\n8n-miconsul\MiConsulUno\app\myadmin\libraries\Util.class.php
+C:\Users\user\n8n-miconsul\MiConsulUno\app\myadmin\server_privileges.php
+C:\Users\user\n8n-miconsul\MiConsulUno\app\phpmyadmin\libraries\replication.inc.php
+C:\Users\user\n8n-miconsul\MiConsulUno\app\phpmyadmin\libraries\server_privileges.lib.php
+C:\Users\user\n8n-miconsul\MiConsulUno\app\phpmyadmin\libraries\URL.php
+C:\Users\user\n8n-miconsul\MiConsulUno\app\phpmyadmin\vendor\tecnickcom\tcpdf\include\tcpdf_filters.php
+C:\Users\user\n8n-miconsul\MiConsulUno\app\phpmyadmin\vendor\tecnickcom\tcpdf\include\tcpdf_images.php
+C:\Users\user\n8n-miconsul\MiConsulUno\app\phpmyadmin\vendor\tecnickcom\tcpdf\tcpdf_barcodes_1d.php
+C:\Users\user\n8n-miconsul\MiConsulUno\app\vercaja\application\libraries\ofc-library\JSON.php

@@ -1,0 +1,54 @@
+﻿docker : [Thu Feb 26 
+17:44:06.099269 2026] 
+[core:warn] [pid 1:tid 1] 
+AH00111: Config variable 
+${MYSQL_DB_CONNECTION} is 
+not defined
+En línea: 1 Carácter: 1
++ docker logs 
+miconsuluno-php-apache-1 
+2>&1 | Out-File -Encoding 
+utf8 e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~
+    + CategoryInfo           
+   : NotSpecified: ([Thu Fe  
+  b 26 17:... is not defin   
+ ed:String) [], RemoteExc    
+eption
+    + FullyQualifiedErrorId  
+   : NativeCommandError
+ 
+[Thu Feb 26 17:44:06.102488 
+2026] [core:warn] [pid 1:tid 
+1] AH00111: Config variable 
+${MYSQL_DB_NAME} is not 
+defined
+[Thu Feb 26 17:44:06.102495 
+2026] [core:warn] [pid 1:tid 
+1] AH00111: Config variable 
+${SITE_URL} is not defined
+[Thu Feb 26 17:44:06.135735 
+2026] [core:warn] [pid 1:tid 
+1] AH00111: Config variable 
+${MYSQL_DB_CONNECTION} is 
+not defined
+[Thu Feb 26 17:44:06.135805 
+2026] [core:warn] [pid 1:tid 
+1] AH00111: Config variable 
+${MYSQL_DB_NAME} is not 
+defined
+[Thu Feb 26 17:44:06.135813 
+2026] [core:warn] [pid 1:tid 
+1] AH00111: Config variable 
+${SITE_URL} is not defined
+[Thu Feb 26 17:44:06.358736 
+2026] [mpm_prefork:notice] 
+[pid 1:tid 1] AH00163: 
+Apache/2.4.66 (Debian) 
+PHP/8.2.30 configured -- 
+resuming normal operations
+[Thu Feb 26 17:44:06.358769 
+2026] [core:notice] [pid 
+1:tid 1] AH00094: Command 
+line: 'apache2 -D FOREGROUND'

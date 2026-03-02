@@ -1,0 +1,36 @@
+{
+  "readme": "To open this file inside VSCode, you need to install VSCode extension \"Kanban atom8n\"",
+  "columns": [
+    {
+      "id": "col_9tl384_mltwvp8n",
+      "title": "To Do",
+      "order": 0,
+      "boardId": "",
+      "tasks": [
+        {
+          "id": "task_m1tape_mltwvt3c",
+          "title": "Conectar las Credenciales MySQL",
+          "description": "### **Paso 3 — Conectar la credencial MySQL**\n\nUna vez importado, en los **3 nodos MySQL** (🏷️, 📋, 💾):\n\n1. Haz clic en cada nodo\n2. En **\"Credential\"**, selecciona `MySQL MiConsulUno` de la lista",
+          "priority": "HIGH",
+          "order": 1,
+          "columnId": "col_9tl384_mltwvp8n",
+          "assigneeId": null
+        }
+      ]
+    },
+    {
+      "id": "col_028gkz_mltwvp8n",
+      "title": "In Progress",
+      "order": 1,
+      "boardId": "",
+      "tasks": []
+    },
+    {
+      "id": "col_a7z1vy_mltwvp8n",
+      "title": "Done",
+      "order": 2,
+      "boardId": "",
+      "tasks": []
+    }
+  ]
+}

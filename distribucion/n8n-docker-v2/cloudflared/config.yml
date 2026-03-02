@@ -1,0 +1,9 @@
+tunnel: 57e2eb06-5f80-4e63-8ddd-552ba0df3d0b
+credentials-file: /etc/cloudflared/credentials.json
+
+ingress:
+  - hostname: n8n.cmassalud.com
+    service: http://n8n:5678
+  - hostname: app.cmassalud.com
+    service: http://miconsul-app:80
+  - service: http_status:404

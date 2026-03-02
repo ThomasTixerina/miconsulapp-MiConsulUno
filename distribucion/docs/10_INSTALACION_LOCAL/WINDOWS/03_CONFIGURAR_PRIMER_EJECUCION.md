@@ -153,10 +153,10 @@ Son como **configuración** que MiConsulApp necesita para funcionar:
 ├─────────────────────────────────────────────────────────────┤
 │  # MiConsulApp Configuration                               │
 │                                                             │
-│  MYSQL_ROOT_PASSWORD=rootpass          ← Contraseña root  │
+│  MYSQL_ROOT_PASSWORD=RootPass2024!     ← Contraseña root  │
 │  MYSQL_DATABASE=miconsul_uno           ← Nombre de tu DB  │
 │  MYSQL_USER=miconsul_uno               ← Usuario           │
-│  MYSQL_PASSWORD=Alfonso01             ← Tu contraseña    │
+│  MYSQL_PASSWORD=MysqlPass2024!        ← Tu contraseña    │
 │                                                             │
 │  SITE_URL=http://localhost:8000       ← URL de acceso     │
 └─────────────────────────────────────────────────────────────┘
@@ -173,8 +173,8 @@ Son como **configuración** que MiConsulApp necesita para funcionar:
 | `MYSQL_USER` | Tu nombre de usuario | `admin` |
 
 ⚠️ **No uses estas contraseñas en producción:**
-- `rootpass`
-- `Alfonso01`
+- `RootPass2024!`
+- `MysqlPass2024!`
 - `password`
 - `123456`
 

@@ -1,0 +1,77 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: miconsul-app
+  namespace: miconsul
+spec:
+  selector:
+    app: miconsul-app
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: miconsul-app
+  namespace: miconsul
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: miconsul-app
+  template:
+    metadata:
+      labels:
+        app: miconsul-app
+    spec:
+      containers:
+        - name: miconsul-app
+          # Replace with your published image (GHCR/DockerHub)
+          image: miconsulapp/miconsuluno:latest
+          ports:
+            - containerPort: 80
+          env:
+            - name: MYSQL_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: MYSQL_HOST
+            - name: MYSQL_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: MYSQL_USER
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: miconsul-secrets
+                  key: MYSQL_PASSWORD
+            - name: MYSQL_DATABASE
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: MYSQL_DATABASE
+            - name: MYSQL_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: MYSQL_DATABASE
+            - name: MYSQL_DB_CONNECTION
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: MYSQL_HOST
+            - name: MYSQL_DB_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: MYSQL_DATABASE
+            - name: SITE_URL
+              value: http://localhost
+            - name: APP_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: miconsul-secrets
+                  key: APP_SECRET_KEY

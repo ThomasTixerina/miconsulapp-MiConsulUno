@@ -20,8 +20,11 @@
    ```
    APP_PORT=8001
    N8N_PORT=5679
+   MYSQL_PORT=3307
+   POSTGRES_PORT=5433
+   REDIS_PORT=6380
    ```
-2. ODetén el otro servicio que usa ese puerto
+2. O detén el otro servicio que usa ese puerto
 
 ---
 
@@ -79,10 +82,10 @@ docker compose restart
 
 **Solución**:
 1. El script de instalación crea la DB automáticamente
-2. Si no, ejecuta:
-   ```bash
-   docker exec -it miconsul-db mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS miconsul_uno;"
-   ```
+   2. Si no, ejecuta:
+    ```bash
+    docker compose exec miconsul-db mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS miconsul_uno;"
+    ```
 
 ---
 
@@ -112,6 +115,24 @@ docker compose restart
 
 ---
 
+### Exponer n8n por tunel (temporal)
+**Problema**: Necesito una URL publica para webhooks (WhatsApp, etc.)
+
+**Solucion**:
+```bash
+# Cloudflare TryCloudflare (no requiere cuenta/token; URL temporal)
+docker compose --profile cloudflare-try up -d cloudflared-try
+docker compose logs -f cloudflared-try
+
+# ngrok (requiere NGROK_AUTHTOKEN en .env)
+docker compose --profile ngrok up -d ngrok
+docker compose logs -f ngrok
+```
+
+Luego actualiza `WEBHOOK_URL` y `N8N_EDITOR_BASE_URL` con la URL publica.
+
+---
+
 ## 🤖 n8n
 
 ### No puedo acceder a n8n
@@ -120,10 +141,25 @@ docker compose restart
 **Solución**:
 ```bash
 # Ver logs de n8n
-docker logs n8n
+docker compose logs -f n8n
 
 # Reiniciar
 docker compose restart n8n
+```
+
+Si ya tienes otro n8n corriendo en el puerto 5678, cambia `N8N_PORT` en `.env`.
+
+### n8n se queda en "starting" o no escucha el puerto
+**Problema**: `docker compose ps` muestra n8n unhealthy/starting y en logs ves problemas de DB/Redis
+
+**Solución**:
+1. Asegúrate de tener un `.env` (no arranques sin variables)
+2. Verifica que existan `POSTGRES_PASSWORD` y `REDIS_PASSWORD` en `.env`
+3. Vuelve a levantar:
+```bash
+docker compose down
+docker compose up -d
+docker compose logs -f n8n
 ```
 
 ---
@@ -144,7 +180,7 @@ docker compose restart n8n
 **Solución**:
 1. Verifica API Key en `.env`
 2. Verifica número sender
-3. Revisa logs: `docker logs ycloud`
+3. Revisa logs: `docker compose logs -f`
 
 ---
 

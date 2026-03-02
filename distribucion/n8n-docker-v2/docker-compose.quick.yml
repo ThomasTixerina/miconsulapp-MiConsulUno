@@ -1,0 +1,190 @@
+##########################################################
+# MiConsulUno + n8n  —  Unified Integrated Stack (QUICK)
+# ---------------------------------------------------------
+# Usage:
+#   docker-compose -f docker-compose.quick.yml --env-file .env.integrated up -d
+#
+# Architecture:
+#   miconsul-app  (PHP 5.6 + Apache)  -> port 8001
+#   miconsul-db   (MySQL 5.7)         -> port 3306
+#   n8n           (Workflow Engine)   -> port 5678
+#   n8n-db        (PostgreSQL 15)     -> port 5432
+#   redis         (Cache/Queue)       -> port 6379
+#   cloudflared   (Tunnel HTTPS)      -> auto
+#
+# All services share the `miconsul_network` bridge.
+##########################################################
+
+services:
+
+  # ====================================================
+  # 1. MiConsulUno — Legacy PHP Application
+  # ====================================================
+  miconsul-app:
+    image: miconsul-php-apache:v0.0.22
+    container_name: miconsul-app
+    ports:
+      - "8100:80"
+    environment:
+      MYSQL_HOST: miconsul-db
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DB: ${MYSQL_DATABASE}
+      MYSQL_DB_CONNECTION: miconsul-db
+      MYSQL_DB_NAME: ${MYSQL_DATABASE}
+      SITE_URL: http://localhost:8100
+    depends_on:
+      miconsul-db:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - miconsul_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  # ====================================================
+  # 2. MiConsulUno — MySQL 5.7 Database
+  # ====================================================
+  miconsul-db:
+    image: miconsul-mysql:v0.0.21
+    container_name: miconsul-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - miconsul_mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    restart: unless-stopped
+    networks:
+      - miconsul_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # ====================================================
+  # 3. n8n — Workflow Automation Engine
+  # ====================================================
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n-integrated
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=0.0.0.0
+      - N8N_PORT=${N8N_PORT}
+      - N8N_PROTOCOL=${N8N_PROTOCOL}
+      - NODE_ENV=${NODE_ENV}
+      - WEBHOOK_URL=${WEBHOOK_URL}
+      - N8N_EDITOR_BASE_URL=${N8N_EDITOR_BASE_URL}
+      - TRUST_PROXY=true
+      # n8n -> PostgreSQL (its own metadata DB)
+      - DB_TYPE=${DB_TYPE}
+      - DB_POSTGRESDB_HOST=${DB_POSTGRESDB_HOST}
+      - DB_POSTGRESDB_PORT=${DB_POSTGRESDB_PORT}
+      - DB_POSTGRESDB_DATABASE=${DB_POSTGRESDB_DATABASE}
+      - DB_POSTGRESDB_USER=${DB_POSTGRESDB_USER}
+      - DB_POSTGRESDB_PASSWORD=${DB_POSTGRESDB_PASSWORD}
+      # Tokens
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - TENANT_ID=${TENANT_ID}
+    volumes:
+      - n8n_data:/home/node/.n8n
+    restart: always
+    networks:
+      - miconsul_network
+    depends_on:
+      n8n-db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ====================================================
+  # 4. PostgreSQL 15 — n8n Metadata Database
+  # ====================================================
+  n8n-db:
+    image: postgres:15-alpine
+    container_name: n8n-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_NON_ROOT_USER: ${POSTGRES_NON_ROOT_USER}
+      POSTGRES_NON_ROOT_PASSWORD: ${POSTGRES_NON_ROOT_PASSWORD}
+    volumes:
+      - n8n_postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: always
+    networks:
+      - miconsul_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-n8n}"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # ====================================================
+  # 5. Redis — Queue & Event Bus
+  # ====================================================
+  redis:
+    image: redis:7-alpine
+    container_name: miconsul-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: always
+    networks:
+      - miconsul_network
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # ====================================================
+  # 6. Cloudflare Tunnel — Permanent HTTPS with Token
+  # ====================================================
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: miconsul-tunnel
+    command: tunnel --config /etc/cloudflared/config.yml run
+    volumes:
+      - ./cloudflared:/etc/cloudflared
+    restart: unless-stopped
+    depends_on:
+      - n8n
+    networks:
+      - miconsul_network
+
+# ======================================================
+# Volumes — Persistent Data
+# ======================================================
+volumes:
+  miconsul_mysql_data:
+    driver: local
+  n8n_data:
+    driver: local
+  n8n_postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+# ======================================================
+# Network — Shared Bridge
+# ======================================================
+networks:
+  miconsul_network:
+    driver: bridge
+    name: miconsul_network

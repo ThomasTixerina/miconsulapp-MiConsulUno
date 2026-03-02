@@ -1,0 +1,222 @@
+{
+  "name": "Fidelizaci\u00f3n: Email + WhatsApp",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mi-consul-events",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook: Evento de Venta",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        240,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.event}}",
+              "operation": "equals",
+              "value2": "sale_created"
+            }
+          ]
+        }
+      },
+      "id": "filter-sales",
+      "name": "Es una Venta?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        464,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT COUNT(*) as venta_count FROM miconsul_uno.ospos_sales WHERE customer_id = {{$json.data.customer_id}};"
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 1,
+      "position": [
+        688,
+        208
+      ],
+      "id": "check-first-sale",
+      "name": "Verificar Primera Venta"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{$json.venta_count}}",
+              "operation": "equal",
+              "value2": 1
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        912,
+        208
+      ],
+      "id": "is-new-patient",
+      "name": "Es Paciente Nuevo?"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT p.first_name, p.last_name, p.email, p.phone_number FROM miconsul_uno.ospos_people p WHERE p.person_id = {{$json.data.customer_id}};"
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        112
+      ],
+      "id": "get-customer-data",
+      "name": "Datos del Paciente"
+    },
+    {
+      "parameters": {
+        "fromEmail": "miconsul@dental.com",
+        "toEmail": "={{$json.email}}",
+        "subject": "=\ud83e\uddb7 Bienvenido a Mi Consul, {{$json.first_name}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        64
+      ],
+      "id": "send-email",
+      "name": "Enviar Email"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$node[\"Config\"].json.whatsapp_api_url}}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "phone",
+              "value": "={{$json.phone_number}}"
+            },
+            {
+              "name": "message",
+              "value": "=\ud83e\uddb7 \u00a1Hola {{$json.first_name}}! Gracias por confiar en Mi Consul. Como bienvenida:\n\n\ud83c\udf81 Limpieza GRATIS en tu pr\u00f3xima visita\n\ud83d\udee1\ufe0f Garant\u00eda de 5 a\u00f1os + 5 a\u00f1os de regalo\n\n\u00a1Nos vemos pronto!"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        1344,
+        192
+      ],
+      "id": "send-whatsapp",
+      "name": "Enviar WhatsApp"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "whatsapp_api_url",
+              "value": "https://api.evolution-api.com/message/sendText/mi-consul-instance"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "config-node",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        304
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook: Evento de Venta": {
+      "main": [
+        [
+          {
+            "node": "Es una Venta?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Es una Venta?": {
+      "main": [
+        [
+          {
+            "node": "Verificar Primera Venta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verificar Primera Venta": {
+      "main": [
+        [
+          {
+            "node": "Es Paciente Nuevo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Es Paciente Nuevo?": {
+      "main": [
+        [
+          {
+            "node": "Datos del Paciente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Datos del Paciente": {
+      "main": [
+        [
+          {
+            "node": "Enviar Email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Enviar WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {}
+}

@@ -1,0 +1,29 @@
+# MiConsul Python - Requirements
+# Dependencias para los workflows migrados de n8n
+
+# Base
+python-dotenv>=1.0.0
+
+# Database
+mysql-connector-python>=8.0.0
+
+# HTTP Requests (WhatsApp API)
+requests>=2.31.0
+
+# Templates HTML para emails
+Jinja2>=3.1.0
+
+# Excel (para importación de pacientes/servicios)
+pandas>=2.0.0
+openpyxl>=3.1.0
+
+# Validación de datos
+pydantic>=2.0.0
+
+# Scheduling (para reportes automáticos)
+APScheduler>=3.10.0
+
+# Optional: Google Sheets integration
+# google-api-python-client>=2.0.0
+# google-auth-oauthlib>=1.0.0
+# google-auth>=2.0.0

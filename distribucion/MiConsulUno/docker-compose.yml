@@ -1,0 +1,38 @@
+services:
+  php-apache:
+    build: .
+    image: miconsul-php-apache:v1.0.0-php8
+    ports:
+      - "${APP_PORT:-8000}:80"
+    depends_on:
+      - mysql
+    environment:
+      MYSQL_HOST: ${MYSQL_HOST:-mysql}
+      MYSQL_USER: ${MYSQL_USER:-miconsul_uno}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-}
+      MYSQL_DB: ${MYSQL_DB:-miconsul_uno}
+    volumes:
+      - ./app:/var/www/html
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+
+  mysql:
+    build: ./db_build
+    image: miconsul-mysql:v1.0.0-mysql8
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-RootPass2024!}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-miconsul_uno}
+      MYSQL_USER: ${MYSQL_USER:-miconsul_uno}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-MysqlPass2024!}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # - ./db_build/mysql_data_files:/var/lib/mysql-files
+      # - ./init:/docker-entrypoint-initdb.d - remove comment if you want volume instead of bundle the scripts
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+
+volumes:
+  mysql_data:
+  mysql_data_files:

@@ -76,6 +76,16 @@ APP_PORT=${APP_PORT:-8000}
 read -p "🔢 Puerto para n8n [5678]: " N8N_PORT
 N8N_PORT=${N8N_PORT:-5678}
 
+# Puertos de base de datos / cache (para evitar conflictos)
+read -p "🗄️  Puerto para MySQL [3306]: " MYSQL_PORT
+MYSQL_PORT=${MYSQL_PORT:-3306}
+
+read -p "🗄️  Puerto para PostgreSQL [5432]: " POSTGRES_PORT
+POSTGRES_PORT=${POSTGRES_PORT:-5432}
+
+read -p "🗄️  Puerto para Redis [6379]: " REDIS_PORT
+REDIS_PORT=${REDIS_PORT:-6379}
+
 # ¿Activar WhatsApp YCloud?
 read -p "📱 ¿Activar WhatsApp YCloud? (s/n): " ENABLE_YCLOUD
 ENABLE_YCLOUD=${ENABLE_YCLOUD:-n}
@@ -136,6 +146,11 @@ EMAIL=$EMAIL
 APP_PORT=$APP_PORT
 N8N_PORT=$N8N_PORT
 
+# Si tienes otros contenedores usando estos puertos, puedes cambiarlos.
+MYSQL_PORT=$MYSQL_PORT
+POSTGRES_PORT=$POSTGRES_PORT
+REDIS_PORT=$REDIS_PORT
+
 # ----- Dominio -----
 DOMAIN=$DOMAIN
 
@@ -149,6 +164,12 @@ MYSQL_PASSWORD=$MYSQL_PASSWORD
 N8N_BASIC_AUTH_ACTIVE=true
 N8N_BASIC_AUTH_USER=$EMAIL
 N8N_BASIC_AUTH_PASSWORD=$N8N_PASSWORD
+
+# Local por defecto (cambia a https en producción)
+N8N_PROTOCOL=http
+WEBHOOK_URL=http://localhost:$N8N_PORT
+N8N_EDITOR_BASE_URL=http://localhost:$N8N_PORT
+N8N_LOG_LEVEL=info
 
 # ----- PostgreSQL (n8n) -----
 POSTGRES_DB=n8n
@@ -195,9 +216,9 @@ print_status "Iniciando contenedores..."
 echo ""
 
 if docker compose version &> /dev/null; then
-    docker compose up -d
+    docker compose up -d --remove-orphans
 else
-    docker-compose up -d
+    docker-compose up -d --remove-orphans
 fi
 
 # =============================================================================

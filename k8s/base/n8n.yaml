@@ -1,0 +1,160 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: n8n
+  namespace: miconsul
+spec:
+  selector:
+    app: n8n
+  ports:
+    - name: http
+      port: 5678
+      targetPort: 5678
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: n8n-data
+  namespace: miconsul
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: n8n
+  namespace: miconsul
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: n8n
+  template:
+    metadata:
+      labels:
+        app: n8n
+    spec:
+      containers:
+        - name: n8n
+          image: n8nio/n8n:latest
+          ports:
+            - containerPort: 5678
+          env:
+            - name: N8N_LISTEN_ADDRESS
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: N8N_LISTEN_ADDRESS
+            - name: N8N_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: N8N_HOST
+            - name: N8N_PORT
+              value: "5678"
+            - name: N8N_PROTOCOL
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: N8N_PROTOCOL
+            - name: NODE_ENV
+              value: production
+            - name: N8N_LOG_LEVEL
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: N8N_LOG_LEVEL
+            - name: WEBHOOK_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: WEBHOOK_URL
+            - name: N8N_EDITOR_BASE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: N8N_EDITOR_BASE_URL
+
+            - name: N8N_BASIC_AUTH_ACTIVE
+              value: "true"
+            - name: N8N_BASIC_AUTH_USER
+              valueFrom:
+                secretKeyRef:
+                  name: miconsul-secrets
+                  key: N8N_BASIC_AUTH_USER
+            - name: N8N_BASIC_AUTH_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: miconsul-secrets
+                  key: N8N_BASIC_AUTH_PASSWORD
+
+            - name: DB_TYPE
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: DB_TYPE
+            - name: DB_POSTGRESDB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: DB_POSTGRESDB_HOST
+            - name: DB_POSTGRESDB_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: DB_POSTGRESDB_PORT
+            - name: DB_POSTGRESDB_DATABASE
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: DB_POSTGRESDB_DATABASE
+            - name: DB_POSTGRESDB_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: DB_POSTGRESDB_USER
+            - name: DB_POSTGRESDB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: miconsul-secrets
+                  key: POSTGRES_PASSWORD
+
+            - name: REDIS_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: REDIS_HOST
+            - name: REDIS_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: miconsul-config
+                  key: REDIS_PORT
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: miconsul-secrets
+                  key: REDIS_PASSWORD
+
+          volumeMounts:
+            - name: data
+              mountPath: /home/node/.n8n
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 5678
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 5678
+            initialDelaySeconds: 60
+            periodSeconds: 20
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: n8n-data

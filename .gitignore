@@ -1,0 +1,49 @@
+# OS / Editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/opencode_mcp_settings.json
+.claude/settings.local.json
+
+# Local env/secrets
+.env
+*.env
+.env.integrated
+*.env.integrated
+token.txt
+token*.txt
+
+# Local copies / backups
+*.local
+
+# Cloudflare tunnel credentials
+**/cloudflared/credentials.json
+
+# Kubernetes secrets (never commit)
+k8s/**/secrets*.yaml
+k8s/**/secret*.yaml
+
+# Common key material
+*.pem
+*.key
+
+# n8n / runtime data
+n8n_data/
+
+# Python
+__pycache__/
+*.pyc
+
+# Legacy VCS artifacts / logs
+**/.svn/
+**/.ftpquota
+*.log
+apache_error.log
+
+# Firecrawl cache
+.firecrawl/
+
+# Local binaries
+cloudflared.exe
+
+nul

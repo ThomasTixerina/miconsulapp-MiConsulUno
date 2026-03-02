@@ -1,0 +1,110 @@
+﻿2026-02-26 19:26:45+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.45-1.el9 started.
+docker : 
+2026-02-26T19:27:25.066319Z 
+0 [Warning] [MY-011068] 
+[Server] The syntax 
+'--skip-host-cache' is 
+deprecated and will be 
+removed in a future release. 
+Please use SET GLOBAL 
+host_cache_size=0 instead.
+En línea: 1 Carácter: 1
++ docker logs miconsul-db 
+2>&1 | Out-File -Encoding 
+utf8 C:\Users\user\ ...
++ 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo           
+   : NotSpecified: (2026-02  
+  -26T19:2...size=0 instea   
+ d.:String) [], RemoteExc    
+eption
+    + FullyQualifiedErrorId  
+   : NativeCommandError
+ 
+2026-02-26 19:27:15+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+2026-02-26 19:27:15+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.45-1.el9 started.
+'/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'
+2026-02-26T19:27:25.150045Z 
+0 [Warning] [MY-010918] 
+[Server] 'default_authenticat
+ion_plugin' is deprecated 
+and will be removed in a 
+future release. Please use 
+authentication_policy 
+instead.
+2026-02-26T19:27:25.150493Z 
+0 [System] [MY-010116] 
+[Server] /usr/sbin/mysqld 
+(mysqld 8.0.45) starting as 
+process 1
+2026-02-26T19:27:25.445941Z 
+1 [System] [MY-011012] 
+[Server] Starting upgrade of 
+data directory.
+2026-02-26T19:27:25.450673Z 
+1 [System] [MY-013576] 
+[InnoDB] InnoDB 
+initialization has started.
+2026-02-26T19:27:36.413049Z 
+1 [System] [MY-013577] 
+[InnoDB] InnoDB 
+initialization has ended.
+2026-02-26T19:27:53.316535Z 
+2 [System] [MY-011003] 
+[Server] Finished populating 
+Data Dictionary tables with 
+data.
+2026-02-26T19:27:58.991863Z 
+5 [System] [MY-013381] 
+[Server] Server upgrade from 
+'50700' to '80045' started.
+2026-02-26T19:28:51.293431Z 
+5 [System] [MY-013381] 
+[Server] Server upgrade from 
+'50700' to '80045' completed.
+2026-02-26T19:28:54.636226Z 
+0 [Warning] [MY-010068] 
+[Server] CA certificate 
+ca.pem is self signed.
+2026-02-26T19:28:54.637207Z 
+0 [System] [MY-013602] 
+[Server] Channel mysql_main 
+configured to support TLS. 
+Encrypted connections are 
+now supported for this 
+channel.
+2026-02-26T19:28:54.646925Z 
+0 [Warning] [MY-011810] 
+[Server] Insecure 
+configuration for 
+--pid-file: Location 
+'/var/run/mysqld' in the 
+path is accessible to all OS 
+users. Consider choosing a 
+different directory.
+2026-02-26T19:28:54.757681Z 
+0 [System] [MY-010931] 
+[Server] /usr/sbin/mysqld: 
+ready for connections. 
+Version: '8.0.45'  socket: '/
+var/run/mysqld/mysqld.sock'  
+port: 3306  MySQL Community 
+Server - GPL.
+2026-02-26T19:28:54.768373Z 
+0 [System] [MY-011323] 
+[Server] X Plugin ready for 
+connections. Bind-address: 
+'::' port: 33060, socket: 
+/var/run/mysqld/mysqlx.sock
+2026-02-26T19:29:04.511252Z 
+11 [Warning] [MY-013360] 
+[Server] Plugin 
+mysql_native_password 
+reported: 
+''mysql_native_password' is 
+deprecated and will be 
+removed in a future release. 
+Please use 
+caching_sha2_password 
+instead'

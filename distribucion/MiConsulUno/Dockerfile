@@ -1,0 +1,25 @@
+FROM php:8.2-apache
+
+# Install dependencies and required PHP extensions
+RUN apt-get update && \
+    docker-php-ext-install mysqli pdo pdo_mysql && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# ... (el resto de tu Dockerfile sigue igual)
+ADD ./app /var/www/html
+COPY ./app/my-site.conf /etc/apache2/sites-available/my-site.conf
+# COPY ./app/zz-logging.ini /usr/local/etc/php/conf.d/
+RUN mkdir -p /etc/apache2/conf-enabled/ && \
+    echo 'SetEnv MYSQL_DB_CONNECTION ${MYSQL_DB_CONNECTION}' >> /etc/apache2/conf-enabled/environment.conf && \
+    echo 'SetEnv MYSQL_DB_NAME ${MYSQL_DB_NAME}' >> /etc/apache2/conf-enabled/environment.conf && \
+    echo 'SetEnv MYSQL_USER ${MYSQL_USER}' >> /etc/apache2/conf-enabled/environment.conf && \
+    echo 'SetEnv MYSQL_PASSWORD ${MYSQL_PASSWORD}' >> /etc/apache2/conf-enabled/environment.conf && \
+    echo 'SetEnv SITE_URL ${SITE_URL}' >> /etc/apache2/conf-enabled/environment.conf && \
+    echo "ServerName localhost" >> /etc/apache2/apache2.conf && \
+    a2enmod rewrite headers && \
+    a2dissite 000-default && \
+    a2ensite my-site
+
+EXPOSE 80
+EXPOSE 443

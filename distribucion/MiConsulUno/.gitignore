@@ -1,0 +1,4 @@
+*.tar
+backup_scripts/backups
+*.pyc
+.venv/

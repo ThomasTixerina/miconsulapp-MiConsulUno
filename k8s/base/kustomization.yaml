@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: miconsul
+
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  # Create your real secret separately from k8s/base/secrets.example.yaml
+  # - secrets.example.yaml
+  - mysql.yaml
+  - postgres.yaml
+  - redis.yaml
+  - n8n.yaml
+  - miconsul-app.yaml

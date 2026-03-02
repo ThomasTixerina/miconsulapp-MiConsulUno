@@ -1,0 +1,641 @@
+id,cat,practica_id,tipo_usuario,accesos
+1,1,1,Administrador de Sistema,15
+2,2,1,Encargado,7
+3,3,1,Recepcionista,5
+4,4,1,Doctor,3
+33,1,36,Super Administrador,15
+34,2,36,Encargado,7
+35,3,36,Recepcionista,5
+36,4,36,Doctor,3
+37,1,37,Super Administrador,15
+38,2,37,Encargado,7
+39,3,37,Recepcionista,5
+40,4,37,Doctor,3
+41,1,38,Super Administrador,15
+42,2,38,Encargado,7
+43,3,38,Recepcionista,5
+44,4,38,Doctor,3
+45,1,39,Super Administrador,15
+46,2,39,Encargado,7
+47,3,39,Recepcionista,5
+48,4,39,Doctor,3
+49,1,40,Super Administrador,15
+50,2,40,Encargado,7
+51,3,40,Recepcionista,5
+52,4,40,Doctor,3
+53,1,41,Administrador de Sistema,15
+54,2,41,Encargado,7
+55,3,41,Recepcionista,5
+56,4,41,Doctor,3
+57,1,42,Super Administrador,15
+58,2,42,Encargado,7
+59,3,42,Recepcionista,5
+60,4,42,Doctor,3
+61,1,43,Super Administrador,15
+62,2,43,Encargado,7
+63,3,43,Recepcionista,5
+64,4,43,Doctor,3
+65,1,44,Administrador de Sistema,15
+66,2,44,Encargado,7
+67,3,44,Recepcionista,5
+68,4,44,Doctor,3
+69,1,45,Administrador de Sistema,15
+70,2,45,Encargado,7
+71,3,45,Recepcionista,5
+72,4,45,Doctor,3
+73,1,16,Administrador de Sistema,15
+74,2,16,Encargado,7
+75,3,16,Recepcionista,5
+76,4,16,Doctor,3
+77,1,46,Administrador de Sistema,15
+78,2,46,Encargado,7
+79,3,46,Recepcionista,5
+80,4,46,Doctor,3
+85,1,48,Administrador de Sistema,15
+86,2,48,Encargado,7
+87,3,48,Recepcionista,5
+88,4,48,Doctor,3
+89,1,49,Administrador de Sistema,15
+90,2,49,Encargado,7
+91,3,49,Recepcionista,5
+92,4,49,Doctor,3
+93,1,50,Administrador de Sistema,15
+94,2,50,Encargado,7
+95,3,50,Recepcionista,5
+96,4,50,Doctor,3
+97,1,51,Administrador de Sistema,15
+98,2,51,Encargado,7
+99,3,51,Recepcionista,5
+100,4,51,Doctor,3
+101,1,52,Administrador de Sistema,15
+102,2,52,Encargado,7
+103,3,52,Recepcionista,5
+104,4,52,Doctor,3
+105,1,53,Administrador de Sistema,15
+106,2,53,Encargado,7
+107,3,53,Recepcionista,5
+108,4,53,Doctor,3
+109,1,54,Administrador de Sistema,15
+110,2,54,Encargado,7
+111,3,54,Recepcionista,5
+112,4,54,Doctor,3
+125,1,58,Administrador de Sistema,15
+126,2,58,Encargado,7
+127,3,58,Recepcionista,5
+128,4,58,Doctor,3
+149,1,64,Administrador de Sistema,15
+150,2,64,Encargado,7
+151,3,64,Recepcionista,5
+152,4,64,Doctor,3
+153,1,65,Administrador de Sistema,15
+154,2,65,Encargado,7
+155,3,65,Recepcionista,5
+156,4,65,Doctor,3
+157,1,66,Administrador de Sistema,15
+158,2,66,Encargado,7
+159,3,66,Recepcionista,5
+160,4,66,Doctor,3
+161,1,67,Administrador de Sistema,15
+162,2,67,Encargado,7
+163,3,67,Recepcionista,5
+164,4,67,Doctor,3
+165,1,68,Administrador de Sistema,15
+166,2,68,Encargado,7
+167,3,68,Recepcionista,5
+168,4,68,Doctor,3
+169,1,69,Administrador de Sistema,15
+170,2,69,Encargado,7
+171,3,69,Recepcionista,5
+172,4,69,Doctor,3
+177,1,71,Administrador de Sistema,15
+178,2,71,Encargado,7
+179,3,71,Recepcionista,5
+180,4,71,Doctor,3
+189,1,74,Administrador de Sistema,15
+190,2,74,Encargado,7
+191,3,74,Recepcionista,5
+192,4,74,Doctor,3
+193,1,75,Administrador de Sistema,15
+194,2,75,Encargado,7
+195,3,75,Recepcionista,5
+196,4,75,Doctor,3
+197,1,76,Administrador de Sistema,15
+198,2,76,Encargado,7
+199,3,76,Recepcionista,5
+200,4,76,Doctor,3
+205,1,78,Administrador de Sistema,15
+206,2,78,Encargado,7
+207,3,78,Recepcionista,5
+208,4,78,Doctor,3
+209,1,79,Administrador de Sistema,15
+210,2,79,Encargado,7
+211,3,79,Recepcionista,5
+212,4,79,Doctor,3
+213,1,80,Administrador de Sistema,15
+214,2,80,Encargado,7
+215,3,80,Recepcionista,5
+216,4,80,Doctor,3
+217,1,81,Administrador de Sistema,15
+218,2,81,Encargado,7
+219,3,81,Recepcionista,5
+220,4,81,Doctor,3
+221,1,82,Administrador de Sistema,15
+222,2,82,Encargado,7
+223,3,82,Recepcionista,5
+224,4,82,Doctor,3
+225,1,83,Administrador de Sistema,15
+226,2,83,Encargado,7
+227,3,83,Recepcionista,5
+228,4,83,Doctor,3
+229,1,84,Administrador de Sistema,15
+230,2,84,Encargado,7
+231,3,84,Recepcionista,5
+232,4,84,Doctor,3
+233,1,85,Administrador de Sistema,15
+234,2,85,Encargado,7
+235,3,85,Recepcionista,5
+236,4,85,Doctor,3
+241,1,87,Administrador de Sistema,15
+242,2,87,Encargado,7
+243,3,87,Recepcionista,5
+244,4,87,Doctor,3
+245,1,88,Administrador de Sistema,15
+246,2,88,Encargado,7
+247,3,88,Recepcionista,5
+248,4,88,Doctor,3
+249,1,89,Administrador de Sistema,15
+250,2,89,Encargado,7
+251,3,89,Recepcionista,5
+252,4,89,Doctor,3
+257,1,91,Administrador de Sistema,15
+258,2,91,Encargado,7
+259,3,91,Recepcionista,5
+260,4,91,Doctor,3
+261,1,92,Administrador de Sistema,15
+262,2,92,Encargado,7
+263,3,92,Recepcionista,5
+264,4,92,Doctor,3
+273,1,95,Administrador de Sistema,15
+274,2,95,Encargado,7
+275,3,95,Recepcionista,5
+276,4,95,Doctor,3
+277,1,96,Administrador de Sistema,15
+278,2,96,Encargado,7
+279,3,96,Recepcionista,5
+280,4,96,Doctor,3
+281,1,97,Administrador de Sistema,15
+282,2,97,Encargado,7
+283,3,97,Recepcionista,5
+284,4,97,Doctor,3
+285,1,98,Administrador de Sistema,15
+286,2,98,Encargado,7
+287,3,98,Recepcionista,5
+288,4,98,Doctor,3
+289,1,99,Administrador de Sistema,15
+290,2,99,Encargado,7
+291,3,99,Recepcionista,5
+292,4,99,Doctor,3
+293,1,100,Administrador de Sistema,15
+294,2,100,Encargado,7
+295,3,100,Recepcionista,5
+296,4,100,Doctor,3
+297,1,101,Administrador de Sistema,15
+298,2,101,Encargado,7
+299,3,101,Recepcionista,5
+300,4,101,Doctor,3
+313,1,105,Administrador de Sistema,15
+314,2,105,Encargado,7
+315,3,105,Recepcionista,5
+316,4,105,Doctor,3
+317,1,106,Administrador de Sistema,15
+318,2,106,Encargado,7
+319,3,106,Recepcionista,5
+320,4,106,Doctor,3
+321,1,107,Administrador de Sistema,15
+322,2,107,Encargado,7
+323,3,107,Recepcionista,5
+324,4,107,Doctor,3
+325,1,108,Administrador de Sistema,15
+326,2,108,Encargado,7
+327,3,108,Recepcionista,5
+328,4,108,Doctor,3
+329,1,109,Administrador de Sistema,15
+330,2,109,Encargado,7
+331,3,109,Recepcionista,5
+332,4,109,Doctor,3
+333,1,110,Administrador de Sistema,15
+334,2,110,Encargado,7
+335,3,110,Recepcionista,5
+336,4,110,Doctor,3
+337,1,111,Administrador de Sistema,15
+338,2,111,Encargado,7
+339,3,111,Recepcionista,5
+340,4,111,Doctor,3
+341,1,112,Administrador de Sistema,15
+342,2,112,Encargado,7
+343,3,112,Recepcionista,5
+344,4,112,Doctor,3
+345,1,113,Administrador de Sistema,15
+346,2,113,Encargado,7
+347,3,113,Recepcionista,5
+348,4,113,Doctor,3
+349,1,114,Administrador de Sistema,15
+350,2,114,Encargado,7
+351,3,114,Recepcionista,5
+352,4,114,Doctor,3
+353,1,115,Administrador de Sistema,15
+354,2,115,Encargado,7
+355,3,115,Recepcionista,5
+356,4,115,Doctor,3
+357,1,116,Administrador de Sistema,15
+358,2,116,Encargado,7
+359,3,116,Recepcionista,5
+360,4,116,Doctor,3
+361,1,117,Administrador de Sistema,15
+362,2,117,Encargado,7
+363,3,117,Recepcionista,5
+364,4,117,Doctor,3
+365,1,118,Administrador de Sistema,15
+366,2,118,Encargado,7
+367,3,118,Recepcionista,5
+368,4,118,Doctor,3
+369,1,119,Administrador de Sistema,15
+370,2,119,Encargado,7
+371,3,119,Recepcionista,5
+372,4,119,Doctor,3
+373,1,120,Administrador de Sistema,15
+374,2,120,Encargado,7
+375,3,120,Recepcionista,5
+376,4,120,Doctor,3
+377,1,121,Administrador de Sistema,15
+378,2,121,Encargado,7
+379,3,121,Recepcionista,5
+380,4,121,Doctor,3
+381,1,122,Administrador de Sistema,15
+382,2,122,Encargado,7
+383,3,122,Recepcionista,5
+384,4,122,Doctor,3
+385,1,123,Administrador de Sistema,15
+386,2,123,Encargado,7
+387,3,123,Recepcionista,5
+388,4,123,Doctor,3
+389,1,124,Administrador de Sistema,15
+390,2,124,Encargado,7
+391,3,124,Recepcionista,5
+392,4,124,Doctor,3
+393,1,125,Administrador de Sistema,15
+394,2,125,Encargado,7
+395,3,125,Recepcionista,5
+396,4,125,Doctor,3
+397,1,126,Administrador de Sistema,15
+398,2,126,Encargado,7
+399,3,126,Recepcionista,5
+400,4,126,Doctor,3
+401,1,127,Administrador de Sistema,15
+402,2,127,Encargado,7
+403,3,127,Recepcionista,5
+404,4,127,Doctor,3
+405,1,128,Administrador de Sistema,15
+406,2,128,Encargado,7
+407,3,128,Recepcionista,5
+408,4,128,Doctor,3
+409,1,129,Administrador de Sistema,15
+410,2,129,Encargado,7
+411,3,129,Recepcionista,5
+412,4,129,Doctor,3
+413,1,130,Administrador de Sistema,15
+414,2,130,Encargado,7
+415,3,130,Recepcionista,5
+416,4,130,Doctor,3
+417,1,131,Administrador de Sistema,15
+418,2,131,Encargado,7
+419,3,131,Recepcionista,5
+420,4,131,Doctor,3
+421,1,132,Administrador de Sistema,15
+422,2,132,Encargado,7
+423,3,132,Recepcionista,5
+424,4,132,Doctor,3
+425,1,133,Administrador de Sistema,15
+426,2,133,Encargado,7
+427,3,133,Recepcionista,5
+428,4,133,Doctor,3
+429,1,134,Administrador de Sistema,15
+430,2,134,Encargado,7
+431,3,134,Recepcionista,5
+432,4,134,Doctor,3
+433,1,135,Administrador de Sistema,15
+434,2,135,Encargado,7
+435,3,135,Recepcionista,5
+436,4,135,Doctor,3
+437,1,136,Administrador de Sistema,15
+438,2,136,Encargado,7
+439,3,136,Recepcionista,5
+440,4,136,Doctor,3
+441,1,137,Administrador de Sistema,15
+442,2,137,Encargado,7
+443,3,137,Recepcionista,5
+444,4,137,Doctor,3
+445,1,138,Administrador de Sistema,15
+446,2,138,Encargado,7
+447,3,138,Recepcionista,5
+448,4,138,Doctor,3
+449,1,139,Administrador de Sistema,15
+450,2,139,Encargado,7
+451,3,139,Recepcionista,5
+452,4,139,Doctor,3
+453,1,140,Administrador de Sistema,15
+454,2,140,Encargado,7
+455,3,140,Recepcionista,5
+456,4,140,Doctor,3
+457,1,141,Administrador de Sistema,15
+458,2,141,Encargado,7
+459,3,141,Recepcionista,5
+460,4,141,Doctor,3
+461,1,142,Administrador de Sistema,15
+462,2,142,Encargado,7
+463,3,142,Recepcionista,5
+464,4,142,Doctor,3
+465,1,143,Administrador de Sistema,15
+466,2,143,Encargado,7
+467,3,143,Recepcionista,5
+468,4,143,Doctor,3
+469,1,144,Administrador de Sistema,15
+470,2,144,Encargado,7
+471,3,144,Recepcionista,5
+472,4,144,Doctor,3
+473,1,145,Administrador de Sistema,15
+474,2,145,Encargado,7
+475,3,145,Recepcionista,5
+476,4,145,Doctor,3
+477,1,146,Administrador de Sistema,15
+478,2,146,Encargado,7
+479,3,146,Recepcionista,5
+480,4,146,Doctor,3
+481,1,147,Administrador de Sistema,15
+482,2,147,Encargado,7
+483,3,147,Recepcionista,5
+484,4,147,Doctor,3
+485,1,148,Administrador de Sistema,15
+486,2,148,Encargado,7
+487,3,148,Recepcionista,5
+488,4,148,Doctor,3
+489,1,149,Administrador de Sistema,15
+490,2,149,Encargado,7
+491,3,149,Recepcionista,5
+492,4,149,Doctor,3
+493,1,150,Administrador de Sistema,15
+494,2,150,Encargado,7
+495,3,150,Recepcionista,5
+496,4,150,Doctor,3
+497,1,151,Administrador de Sistema,15
+498,2,151,Encargado,7
+499,3,151,Recepcionista,5
+500,4,151,Doctor,3
+501,1,152,Administrador de Sistema,15
+502,2,152,Encargado,7
+503,3,152,Recepcionista,5
+504,4,152,Doctor,3
+505,1,153,Administrador de Sistema,15
+506,2,153,Encargado,7
+507,3,153,Recepcionista,5
+508,4,153,Doctor,3
+509,1,154,Administrador de Sistema,15
+510,2,154,Encargado,7
+511,3,154,Recepcionista,5
+512,4,154,Doctor,3
+513,1,155,Administrador de Sistema,15
+514,2,155,Encargado,7
+515,3,155,Recepcionista,5
+516,4,155,Doctor,3
+517,1,156,Administrador de Sistema,15
+518,2,156,Encargado,7
+519,3,156,Recepcionista,5
+520,4,156,Doctor,3
+521,1,157,Administrador de Sistema,15
+522,2,157,Encargado,7
+523,3,157,Recepcionista,5
+524,4,157,Doctor,3
+525,1,158,Administrador de Sistema,15
+526,2,158,Encargado,7
+527,3,158,Recepcionista,5
+528,4,158,Doctor,3
+529,1,159,Administrador de Sistema,15
+530,2,159,Encargado,7
+531,3,159,Recepcionista,5
+532,4,159,Doctor,3
+533,1,160,Administrador de Sistema,15
+534,2,160,Encargado,7
+535,3,160,Recepcionista,5
+536,4,160,Doctor,3
+537,1,161,Administrador de Sistema,15
+538,2,161,Encargado,7
+539,3,161,Recepcionista,5
+540,4,161,Doctor,3
+541,1,162,Administrador de Sistema,15
+542,2,162,Encargado,7
+543,3,162,Recepcionista,5
+544,4,162,Doctor,3
+545,1,163,Administrador de Sistema,15
+546,2,163,Encargado,7
+547,3,163,Recepcionista,5
+548,4,163,Doctor,3
+549,1,164,Administrador de Sistema,15
+550,2,164,Encargado,7
+551,3,164,Recepcionista,5
+552,4,164,Doctor,3
+553,1,165,Administrador de Sistema,15
+554,2,165,Encargado,7
+555,3,165,Recepcionista,5
+556,4,165,Doctor,3
+557,1,166,Administrador de Sistema,15
+558,2,166,Encargado,7
+559,3,166,Recepcionista,5
+560,4,166,Doctor,3
+561,1,167,Administrador de Sistema,15
+562,2,167,Encargado,7
+563,3,167,Recepcionista,5
+564,4,167,Doctor,3
+565,1,168,Administrador de Sistema,15
+566,2,168,Encargado,7
+567,3,168,Recepcionista,5
+568,4,168,Doctor,3
+569,1,169,Administrador de Sistema,15
+570,2,169,Encargado,7
+571,3,169,Recepcionista,5
+572,4,169,Doctor,3
+573,1,170,Administrador de Sistema,15
+574,2,170,Encargado,7
+575,3,170,Recepcionista,5
+576,4,170,Doctor,3
+577,1,171,Administrador de Sistema,15
+578,2,171,Encargado,7
+579,3,171,Recepcionista,5
+580,4,171,Doctor,3
+581,1,172,Administrador de Sistema,15
+582,2,172,Encargado,7
+583,3,172,Recepcionista,5
+584,4,172,Doctor,3
+585,1,173,Administrador de Sistema,15
+586,2,173,Encargado,7
+587,3,173,Recepcionista,5
+588,4,173,Doctor,3
+589,1,174,Administrador de Sistema,15
+590,2,174,Encargado,7
+591,3,174,Recepcionista,5
+592,4,174,Doctor,3
+593,1,175,Administrador de Sistema,15
+594,2,175,Encargado,7
+595,3,175,Recepcionista,5
+596,4,175,Doctor,3
+597,1,176,Administrador de Sistema,15
+598,2,176,Encargado,7
+599,3,176,Recepcionista,5
+600,4,176,Doctor,3
+601,1,177,Administrador de Sistema,15
+602,2,177,Encargado,7
+603,3,177,Recepcionista,5
+604,4,177,Doctor,3
+605,1,178,Administrador de Sistema,15
+606,2,178,Encargado,7
+607,3,178,Recepcionista,5
+608,4,178,Doctor,3
+609,1,179,Administrador de Sistema,15
+610,2,179,Encargado,7
+611,3,179,Recepcionista,5
+612,4,179,Doctor,3
+613,1,180,Administrador de Sistema,15
+614,2,180,Encargado,7
+615,3,180,Recepcionista,5
+616,4,180,Doctor,3
+617,1,181,Administrador de Sistema,15
+618,2,181,Encargado,7
+619,3,181,Recepcionista,5
+620,4,181,Doctor,3
+621,1,182,Administrador de Sistema,15
+622,2,182,Encargado,7
+623,3,182,Recepcionista,5
+624,4,182,Doctor,3
+625,1,183,Administrador de Sistema,15
+626,2,183,Encargado,7
+627,3,183,Recepcionista,5
+628,4,183,Doctor,3
+629,1,184,Administrador de Sistema,15
+630,2,184,Encargado,7
+631,3,184,Recepcionista,5
+632,4,184,Doctor,3
+633,1,185,Administrador de Sistema,15
+634,2,185,Encargado,7
+635,3,185,Recepcionista,5
+636,4,185,Doctor,3
+637,1,186,Administrador de Sistema,15
+638,2,186,Encargado,7
+639,3,186,Recepcionista,5
+640,4,186,Doctor,3
+641,1,187,Administrador de Sistema,15
+642,2,187,Encargado,7
+643,3,187,Recepcionista,5
+644,4,187,Doctor,3
+645,1,188,Administrador de Sistema,15
+646,2,188,Encargado,7
+647,3,188,Recepcionista,5
+648,4,188,Doctor,3
+649,1,189,Administrador de Sistema,15
+650,2,189,Encargado,7
+651,3,189,Recepcionista,5
+652,4,189,Doctor,3
+653,1,190,Administrador de Sistema,15
+654,2,190,Encargado,7
+655,3,190,Recepcionista,5
+656,4,190,Doctor,3
+657,1,191,Administrador de Sistema,15
+658,2,191,Encargado,7
+659,3,191,Recepcionista,5
+660,4,191,Doctor,3
+661,1,192,Administrador de Sistema,15
+662,2,192,Encargado,7
+663,3,192,Recepcionista,5
+664,4,192,Doctor,3
+665,1,193,Administrador de Sistema,15
+666,2,193,Encargado,7
+667,3,193,Recepcionista,5
+668,4,193,Doctor,3
+669,1,194,Administrador de Sistema,15
+670,2,194,Encargado,7
+671,3,194,Recepcionista,5
+672,4,194,Doctor,3
+673,1,195,Administrador de Sistema,15
+674,2,195,Encargado,7
+675,3,195,Recepcionista,5
+676,4,195,Doctor,3
+677,1,196,Administrador de Sistema,15
+678,2,196,Encargado,7
+679,3,196,Recepcionista,5
+680,4,196,Doctor,3
+681,1,197,Administrador de Sistema,15
+682,2,197,Encargado,7
+683,3,197,Recepcionista,5
+684,4,197,Doctor,3
+685,1,198,Administrador de Sistema,15
+686,2,198,Encargado,7
+687,3,198,Recepcionista,5
+688,4,198,Doctor,3
+689,1,199,Administrador de Sistema,15
+690,2,199,Encargado,7
+691,3,199,Recepcionista,5
+692,4,199,Doctor,3
+693,1,200,Administrador de Sistema,15
+694,2,200,Encargado,7
+695,3,200,Recepcionista,5
+696,4,200,Doctor,3
+697,1,201,Administrador de Sistema,15
+698,2,201,Encargado,7
+699,3,201,Recepcionista,5
+700,4,201,Doctor,3
+701,1,202,Administrador de Sistema,15
+702,2,202,Encargado,7
+703,3,202,Recepcionista,5
+704,4,202,Doctor,3
+705,1,203,Administrador de Sistema,15
+706,2,203,Encargado,7
+707,3,203,Recepcionista,5
+708,4,203,Doctor,3
+709,1,204,Administrador de Sistema,15
+710,2,204,Encargado,7
+711,3,204,Recepcionista,5
+712,4,204,Doctor,3
+713,1,205,Administrador de Sistema,15
+714,2,205,Encargado,7
+715,3,205,Recepcionista,5
+716,4,205,Doctor,3
+717,1,206,Administrador de Sistema,15
+718,2,206,Encargado,7
+719,3,206,Recepcionista,5
+720,4,206,Doctor,3
+721,1,207,Administrador de Sistema,15
+722,2,207,Encargado,7
+723,3,207,Recepcionista,5
+724,4,207,Doctor,3
+725,1,208,Administrador de Sistema,15
+726,2,208,Encargado,7
+727,3,208,Recepcionista,5
+728,4,208,Doctor,3
+729,1,209,Administrador de Sistema,15
+730,2,209,Encargado,7
+731,3,209,Recepcionista,5
+732,4,209,Doctor,3
+733,1,36,Administrador de Sistema,15
+734,2,36,Encargado,7
+735,3,36,Recepcionista,5
+736,4,36,Doctor,3
+737,1,36,Administrador de Sistema,15
+738,2,36,Encargado,7
+739,3,36,Recepcionista,5
+740,4,36,Doctor,3
+741,1,210,Administrador de Sistema,15
+742,2,210,Encargado,7
+743,3,210,Recepcionista,5
+744,4,210,Doctor,3
+745,1,211,Administrador de Sistema,15
+746,2,211,Encargado,7
+747,3,211,Recepcionista,5
+748,4,211,Doctor,3

@@ -1,0 +1,17 @@
+key,value
+address,
+company,MiConsul
+currency_symbol,
+default_tax_1_name,Comisi?n
+default_tax_1_rate,
+default_tax_2_name,Materiales
+default_tax_2_rate,
+default_tax_rate,8
+email,miconsul@miconsul.com
+fax,
+language,spanish
+phone,555-555-5555
+print_after_sale,0
+return_policy,MiConsul
+timezone,America/Monterrey
+website,

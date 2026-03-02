@@ -1,0 +1,159 @@
+{
+  "name": "Mi Consul: Hub de Eventos (Central)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mi-consul-events",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-node",
+      "name": "Webhook: Mi Consul PHP",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "dataType": "string",
+        "value1": "={{$json.event}}",
+        "rules": {
+          "rules": [
+            {
+              "value2": "sale_created",
+              "operation": "equal"
+            },
+            {
+              "value2": "appointment_created",
+              "operation": "equal"
+            }
+          ]
+        },
+        "fallbackOutput": 2
+      },
+      "id": "switch-node",
+      "name": "Tipo de Evento?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 1,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toRegister",
+        "workflow": "={{$node[\"Config\"].json.workflow_fidelizacion}}"
+      },
+      "id": "execute-fidelizacion",
+      "name": "M\u00f3dulo Fidelizaci\u00f3n",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        680,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toRegister",
+        "workflow": "={{$node[\"Config\"].json.workflow_calendario}}"
+      },
+      "id": "execute-calendario",
+      "name": "M\u00f3dulo Calendario",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        680,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "workflow_fidelizacion",
+              "value": "PONER_ID_AQU\u00cd"
+            },
+            {
+              "name": "workflow_calendario",
+              "value": "PONER_ID_AQU\u00cd"
+            },
+            {
+              "name": "workflow_ticket_caja",
+              "value": "PONER_ID_AQU\u00cd"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "config-node",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        460,
+        100
+      ],
+      "notes": "IMPORTANTE: Reemplaza 'PONER_ID_AQU\u00cd' con el ID real de cada workflow despu\u00e9s de importarlos en n8n."
+    },
+    {
+      "parameters": {
+        "operation": "toRegister",
+        "workflow": "={{$node[\"Config\"].json.workflow_ticket_caja}}"
+      },
+      "id": "execute-ticket-caja",
+      "name": "M\u00f3dulo Ticket de Caja",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        680,
+        60
+      ],
+      "notes": "Env\u00eda comprobante de pago por Email + WhatsApp al paciente al completar venta."
+    }
+  ],
+  "connections": {
+    "Webhook: Mi Consul PHP": {
+      "main": [
+        [
+          {
+            "node": "Tipo de Evento?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tipo de Evento?": {
+      "main": [
+        [
+          {
+            "node": "M\u00f3dulo Fidelizaci\u00f3n",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "M\u00f3dulo Ticket de Caja",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "M\u00f3dulo Calendario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {}
+}

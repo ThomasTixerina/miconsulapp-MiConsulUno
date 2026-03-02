@@ -1,0 +1,17 @@
+<img src="ly.png" width="41" height="248" border="0" usemap="#map" />
+
+<map name="map">
+<!-- #$-:Image map file created by GIMP Image Map plug-in -->
+<!-- #$-:GIMP Image Map plug-in by Maurits Rijk -->
+<!-- #$-:Please do not edit lines starting with "#$" -->
+<!-- #$VERSION:2.3 -->
+<!-- #$AUTHOR:Emmanuel Trevino -->
+<area shape="poly" coords="7,81,11,85,6,106,8,114,7,131,7,143,12,154,15,164,9,167,8,159,2,148,2,98"  nohref="nohref" />
+<area shape="poly" coords="13,115,19,112,29,112,31,116,31,128,25,135,16,134,12,127"  nohref="nohref" />
+<area shape="poly" coords="31,82,28,86,33,107,34,133,32,143,27,162,31,168,35,159,38,141,38,103,35,89"  nohref="nohref" />
+<area shape="poly" coords="16,139,28,138,30,147,26,156,14,156,10,146"  nohref="nohref" />
+<area shape="poly" coords="6,107,11,106,14,99,18,109,28,108,33,106,27,84,24,79,13,81,7,97"  nohref="nohref" />
+<area shape="poly" coords="9,166,16,164,19,169,24,168,27,162,33,165,27,174,23,176,13,176"  nohref="nohref" />
+<area shape="poly" coords="6,81,12,84,15,78,23,77,28,84,33,82,28,71,18,69,10,72"  nohref="nohref" />
+<area shape="poly" coords="7,76,2,98,3,149,8,160,8,168,15,175,25,175,32,168,37,150,38,109,32,82,27,73,16,69"  nohref="nohref" />
+</map>

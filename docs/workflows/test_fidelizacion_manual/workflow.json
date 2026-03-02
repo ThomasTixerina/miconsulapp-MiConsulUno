@@ -1,0 +1,48 @@
+{
+  "name": "TEST MANUAL: Fidelizaci\u00f3n",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        240
+      ],
+      "id": "manual-trigger",
+      "name": "Ejeutar Prueba"
+    },
+    {
+      "parameters": {
+        "fromEmail": "miconsul@dental.com",
+        "toEmail": "ttijerina@tuemail.com",
+        "subject": "\ud83e\uddb7 Bienvenido a Mi Consul, Tom\u00e1s - Tenemos un compromiso contigo",
+        "html": "<h2>\u00a1Hola Tom\u00e1s! Es un gusto saludarte.</h2><p>Queremos darte las gracias por elegirnos para cuidar de tu salud dental...</p><p>\ud83c\udf89 Tienes una <b>Limpieza de Regalo</b> en tu pr\u00f3xima visita.</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [
+        460,
+        240
+      ],
+      "id": "send-test-email",
+      "name": "Email: Prueba Fidelizaci\u00f3n"
+    }
+  ],
+  "connections": {
+    "Ejeutar Prueba": {
+      "main": [
+        [
+          {
+            "node": "Email: Prueba Fidelizaci\u00f3n",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {}
+}

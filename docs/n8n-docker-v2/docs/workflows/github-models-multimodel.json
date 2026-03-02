@@ -1,0 +1,84 @@
+{
+  "name": "GitHub Models - Multi Model Selector",
+  "nodes": [
+    {
+      "parameters": {
+        "prompt": "Explain what is a REST API",
+        "model": "openai/gpt-4o"
+      },
+      "id": "input",
+      "name": "Input",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const models = {\n  'gpt4o': 'openai/gpt-4o',\n  'gpt4o-mini': 'openai/gpt-4o-mini'\n};\n\nconst selectedModel = $input.item().json.model || 'gpt4o';\nreturn {\n  model: models[selectedModel] || models.gpt4o,\n  prompt: $input.item().json.prompt\n};"
+      },
+      "id": "model-selector",
+      "name": "Select Model",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://models.github.ai/inference/chat/completions",
+        "method": "POST",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "headerAuth",
+        "credential": "GitHub Models API",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "model",
+              "value": "={{ $json.model }}"
+            },
+            {
+              "name": "messages",
+              "value": "[{\"role\": \"user\", \"content\": \"{{ $json.prompt }}\"}]"
+            },
+            {
+              "name": "temperature",
+              "value": 0.7
+            },
+            {
+              "name": "max_tokens",
+              "value": 2000
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "github-models",
+      "name": "GitHub Models",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [750, 300]
+    },
+    {
+      "parameters": {
+        "data": "={{ $json.choices[0].message.content }}",
+        "options": {}
+      },
+      "id": "output",
+      "name": "Response",
+      "type": "n8n-nodes-base.notify",
+      "typeVersion": 0.2,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Input": {
+      "main": [[{"node": "Select Model", "type": "main", "index": 0}]]
+    },
+    "Select Model": {
+      "main": [[{"node": "GitHub Models", "type": "main", "index": 0}]]
+    },
+    "GitHub Models": {
+      "main": [[{"node": "Response", "type": "main", "index": 0}]]
+    }
+  }
+}

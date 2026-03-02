@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprobante de Pago - {{ clinica_nombre }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #37474f;
+            padding: 20px;
+        }
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .header .folio {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .info-section {
+            padding: 25px 30px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .info-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .info-item {
+            flex: 1;
+            min-width: 200px;
+        }
+        .info-label {
+            font-size: 12px;
+            color: #90a4ae;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .info-value {
+            font-size: 15px;
+            color: #37474f;
+            font-weight: 500;
+        }
+        .items-section {
+            padding: 25px 30px;
+        }
+        .section-title {
+            font-size: 16px;
+            color: #1a73e8;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            text-align: left;
+            padding: 12px 10px;
+            background-color: #f5f7fa;
+            color: #546e7a;
+            font-size: 12px;
+            text-transform: uppercase;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        th:last-child, td:last-child {
+            text-align: right;
+        }
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #f0f4f8;
+            font-size: 14px;
+        }
+        .item-name {
+            color: #37474f;
+        }
+        .item-qty {
+            text-align: center;
+            color: #546e7a;
+        }
+        .discount {
+            color: #e53935;
+            font-size: 11px;
+        }
+        .totals-section {
+            padding: 20px 30px;
+            background-color: #f5f7fa;
+        }
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        .total-row.grand-total {
+            border-top: 2px solid #1a73e8;
+            margin-top: 10px;
+            padding-top: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a73e8;
+        }
+        .payments-section {
+            padding: 20px 30px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .payment-method {
+            display: inline-block;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        .footer {
+            padding: 25px 30px;
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+            background-color: #fafafa;
+        }
+        .footer p {
+            color: #546e7a;
+            font-size: 13px;
+            margin: 5px 0;
+        }
+        .footer .clinic-name {
+            font-weight: 600;
+            color: #37474f;
+        }
+        .anticipo-badge {
+            background-color: #fff3e0;
+            color: #e65100;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .saldo-pendiente {
+            background-color: #fce4ec;
+            color: #c2185b;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{ clinica_nombre }}</h1>
+            <p class="folio">Folio #{{ sale_id }}</p>
+        </div>
+        
+        <div class="info-section">
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Paciente</div>
+                    <div class="info-value">{{ paciente_nombre }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Fecha</div>
+                    <div class="info-value">{{ fecha }}</div>
+                </div>
+            </div>
+            <div class="info-grid" style="margin-top: 15px;">
+                <div class="info-item">
+                    <div class="info-label">Doctor</div>
+                    <div class="info-value">{{ doctor }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Sucursal</div>
+                    <div class="info-value">{{ sucursal_nombre }}</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="items-section">
+            <h2 class="section-title">Servicios</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Servicio</th>
+                        <th style="text-align: center;">Cant.</th>
+                        <th>Precio</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td class="item-name">
+                            {{ item.servicio }}
+                            {% if item.descuento > 0 %}
+                            <span class="discount">-{{ item.descuento }}%</span>
+                            {% endif %}
+                        </td>
+                        <td class="item-qty">{{ item.cantidad }}</td>
+                        <td>${{ "%.2f"|format(item.precio) }}</td>
+                        <td>${{ "%.2f"|format(item.total_item) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="totals-section">
+            <div class="total-row">
+                <span>Subtotal</span>
+                <span>${{ "%.2f"|format(subtotal) }}</span>
+            </div>
+            {% if tax > 0 %}
+            <div class="total-row">
+                <span>IVA</span>
+                <span>${{ "%.2f"|format(tax) }}</span>
+            </div>
+            {% endif %}
+            <div class="total-row grand-total">
+                <span>Total</span>
+                <span>${{ "%.2f"|format(total) }}</span>
+            </div>
+        </div>
+        
+        <div class="payments-section">
+            <h2 class="section-title">Forma de Pago</h2>
+            {% for pago in payments %}
+            <span class="payment-method">
+                {{ pago.metodo }}: ${{ "%.2f"|format(pago.monto|abs) }}
+            </span>
+            {% endfor %}
+        </div>
+        
+        <div class="footer">
+            <p class="clinic-name">{{ clinica_nombre }}</p>
+            {% if clinica_telefono %}
+            <p>📞 {{ clinica_telefono }}</p>
+            {% endif %}
+            {% if sucursal_dir %}
+            <p>📍 {{ sucursal_dir }}</p>
+            {% endif %}
+            <p style="margin-top: 15px; font-size: 11px; color: #90a4ae;">
+                Este comprobante fue generado automáticamente. Guárdelo para futuras referencias.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

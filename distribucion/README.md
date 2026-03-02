@@ -9,7 +9,7 @@
 ### Windows
 ```powershell
 # 1. Descargar el repositorio
-git clone https://github.com/TuUsuario/MiConsulUno.git
+git clone https://github.com/MiConsulApp/MiConsulUno.git
 cd MiConsulUno
 
 # 2. Ejecutar instalación
@@ -19,7 +19,7 @@ install.bat
 ### Linux/Mac
 ```bash
 # 1. Descargar el repositorio
-git clone https://github.com/TuUsuario/MiConsulUno.git
+git clone https://github.com/MiConsulApp/MiConsulUno.git
 cd MiConsulUno
 
 # 2. Ejecutar instalación
@@ -108,6 +108,15 @@ docker compose restart
 
 # Detener
 docker compose down
+
+# Exponer n8n a internet (temporal)
+docker compose --profile cloudflare-try up -d cloudflared-try
+
+# Exponer n8n a internet (ngrok)
+docker compose --profile ngrok up -d ngrok
+
+# Exponer n8n a internet (Cloudflare Tunnel con token)
+docker compose --profile cloudflare up -d cloudflared
 
 # Actualizar
 git pull
