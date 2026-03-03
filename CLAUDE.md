@@ -23,6 +23,10 @@ You have access to:
 - **Firebase**: For secondary services or authentication.
 - **Docker**: You can inspect and interact with the local container environment.
 
+## Agentes y Skills
+
+Usa los agentes definidos en `opencode-agents-skills/AGENTS.md` cuando necesites asistencia especializada. Los skills disponibles incluyen web scraping, búsqueda y automatización del navegador.
+
 ## Interaction Style
 - Be proactive but respectful of the existing legacy codebase.
 - Provide "Thinking" steps before making large changes.
