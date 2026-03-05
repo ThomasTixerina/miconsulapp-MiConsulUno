@@ -1,4 +1,65 @@
+# ============================================
+# MiConsulUno - .gitignore
+# ============================================
+
+# ---- Archivos comprimidos / backups ----
+*.7z
+*.rar
 *.tar
-backup_scripts/backups
+*.tar.gz
+*.zip
+*.bak
+
+# ---- Dumps de base de datos ----
+# (los scripts de migración en db_build/ sí se versionan)
+app/*.sql
+
+# ---- Logs y archivos de error ----
+*.log
+*.log.gz
+error_log
+apache_error.log
+error.txt
+err.txt
+
+# ---- Archivos de debug/test temporales ----
+app/debug_output.html
+app/debug_html.php
+app/output.html
+app/phpinfo.php
+app/pruebamal.php
+app/test.php
+app/test2.php
+app/testmail.php
+
+# ---- phpMyAdmin / myAdmin (no deben estar en el repo) ----
+app/phpmyadmin/
+app/myadmin/
+
+# ---- Archivos de servidor/hosting ----
+.ftpquota
+cookies.txt
+app/cookies.txt
+
+# ---- Python ----
 *.pyc
 .venv/
+__pycache__/
+
+# ---- Composer (dependencias) ----
+vendor/
+
+# ---- Backups ----
+backup_scripts/backups/
+
+# ---- IDE / Editor ----
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ---- Docker / Runtime ----
+*.pid
