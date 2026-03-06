@@ -1,0 +1,28 @@
+includes:
+    - /app/phpstan-baseline.neon
+
+parameters:
+    level: 0
+    paths:
+        - /app
+    excludePaths:
+        analyseAndScan:
+            - /app/phpmyadmin
+            - /app/myadmin
+            - /app/dompdf
+            - /app/db_resp
+            - /app/caja
+            - /app/vercaja
+            - /app/ncaja
+            - /app/componentes
+            - /app/agenda/codebase
+            - /app/agenda/mobile
+            - /app/agenda/data
+            - /app/a_reportes
+            - /app/b_reportes
+            - /app/files
+            - /app/js
+            - /app/css
+            - /app/themes
+            - /app/images
+            - /app/test

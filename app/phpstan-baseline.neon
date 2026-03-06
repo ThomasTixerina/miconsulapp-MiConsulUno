@@ -1,0 +1,163 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Function listsucursales invoked with 0 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: administracion/administracion.php
+
+		-
+			message: '#^Function listsucursales invoked with 0 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: administracion/administracion_1.php
+
+		-
+			message: '#^Function listsucursales invoked with 0 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: administracion/udem.php
+
+		-
+			message: '#^Instantiated class ComboConnector not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: agenda/pacientes.php
+
+		-
+			message: '#^Path in include\(\) "partes/footer\.php" is not a file or it does not exist\.$#'
+			identifier: include.fileNotFound
+			count: 3
+			path: codigos.php
+
+		-
+			message: '#^Path in include\(\) "partes/footer_excel\.php" is not a file or it does not exist\.$#'
+			identifier: include.fileNotFound
+			count: 3
+			path: codigos.php
+
+		-
+			message: '#^Path in include\(\) "partes/header\.php" is not a file or it does not exist\.$#'
+			identifier: include.fileNotFound
+			count: 4
+			path: codigos.php
+
+		-
+			message: '#^Path in include\(\) "partes/header_excel\.php" is not a file or it does not exist\.$#'
+			identifier: include.fileNotFound
+			count: 3
+			path: codigos.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''doc'' \(''doc'', ''doc''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: correo1.php
+
+		-
+			message: '#^Function each not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: correo1.php
+
+		-
+			message: '#^Function eregi not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: correo1.php
+
+		-
+			message: '#^Function set_magic_quotes_runtime not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: correo1.php
+
+		-
+			message: '#^Function split not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: correo1.php
+
+		-
+			message: '#^Inner named functions are not supported by PHPStan\. Consider refactoring to an anonymous function, class method, or a top\-level\-defined function\. See issue \#165 \(https\://github\.com/phpstan/phpstan/issues/165\) for more details\.$#'
+			identifier: function.inner
+			count: 1
+			path: correo1.php
+
+		-
+			message: '#^Regex pattern is invalid\: Unknown modifier ''e'' in pattern\: /\(\[\\\(\\\)"\]\)/e$#'
+			identifier: regexp.pattern
+			count: 1
+			path: correo1.php
+
+		-
+			message: '#^Regex pattern is invalid\: Unknown modifier ''e'' in pattern\: /\(\[\\000\-\\011\\013\\014\\016\-\\037\\075\\077\\137\\177\-\\377\]\)/e$#'
+			identifier: regexp.pattern
+			count: 1
+			path: correo1.php
+
+		-
+			message: '#^Regex pattern is invalid\: Unknown modifier ''e'' in pattern\: /\(\[\^A\-Za\-z0\-9\!\*\+\\/ \-\]\)/e$#'
+			identifier: regexp.pattern
+			count: 1
+			path: correo1.php
+
+		-
+			message: '#^Function each not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: correo2.php
+
+		-
+			message: '#^Deprecated in PHP 8\.0\: Required parameter \$password follows optional parameter \$tval\.$#'
+			identifier: parameter.requiredAfterOptional
+			count: 1
+			path: correo3.php
+
+		-
+			message: '#^Deprecated in PHP 8\.0\: Required parameter \$username follows optional parameter \$tval\.$#'
+			identifier: parameter.requiredAfterOptional
+			count: 1
+			path: correo3.php
+
+		-
+			message: '#^Method POP3\:\:Connect\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: correo3.php
+
+		-
+			message: '#^Instantiated class DOMPDF not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: expediente/descarga.php
+
+		-
+			message: '#^Function get_magic_quotes_gpc not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: m_admin_a.php
+
+		-
+			message: '#^Function mysql_fetch_field not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: m_admin_a.php
+
+		-
+			message: '#^Function mysql_num_fields not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: m_admin_a.php
+
+		-
+			message: '#^Function mysql_ping not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: m_admin_a.php
+
+		-
+			message: '#^Undefined variable\: \$x$#'
+			identifier: variable.undefined
+			count: 5
+			path: m_admin_a.php
