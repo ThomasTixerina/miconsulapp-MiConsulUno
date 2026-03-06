@@ -1,5 +1,5 @@
 <?php
-define(PW_SALT, '(+3%_');
+define('PW_SALT', '(+3%_');
 
 function checkUNEmail($uname, $email)
 {
@@ -8,10 +8,12 @@ function checkUNEmail($uname, $email)
 	if (isset($email) && trim($email) != '') {
 		//email was entered
 		if ($SQL = $mySQL->prepare("SELECT `ID` FROM `users` WHERE `email` = ? LIMIT 1")) {
-			$SQL->bind_param('s', trim($email));
+			$trimmedEmail = trim($email);
+			$SQL->bind_param('s', $trimmedEmail);
 			$SQL->execute();
 			$SQL->store_result();
 			$numRows = $SQL->num_rows();
+			$userID = 0;
 			$SQL->bind_result($userID);
 			$SQL->fetch();
 			$SQL->close();
@@ -23,10 +25,12 @@ function checkUNEmail($uname, $email)
 	} elseif (isset($uname) && trim($uname) != '') {
 		//username was entered
 		if ($SQL = $mySQL->prepare("SELECT `ID` FROM `users` WHERE username = ? LIMIT 1")) {
-			$SQL->bind_param('s', trim($uname));
+			$trimmedUname = trim($uname);
+			$SQL->bind_param('s', $trimmedUname);
 			$SQL->execute();
 			$SQL->store_result();
 			$numRows = $SQL->num_rows();
+			$userID = 0;
 			$SQL->bind_result($userID);
 			$SQL->fetch();
 			$SQL->close();
@@ -54,6 +58,7 @@ function getSecurityQuestion($userID)
 		$SQL->bind_param('i', $userID);
 		$SQL->execute();
 		$SQL->store_result();
+		$secQ = 0;
 		$SQL->bind_result($secQ);
 		$SQL->fetch();
 		$SQL->close();
@@ -88,6 +93,9 @@ function sendPasswordEmail($userID)
 		$SQL->bind_param('i', $userID);
 		$SQL->execute();
 		$SQL->store_result();
+		$uname = '';
+		$email = '';
+		$pword = '';
 		$SQL->bind_result($uname, $email, $pword);
 		$SQL->fetch();
 		$SQL->close();

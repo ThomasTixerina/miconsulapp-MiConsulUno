@@ -1,6 +1,6 @@
 <?php
 
-include ("../db.php");
+include("../db.php");
 mysql_query("INSERT INTO logging(log_text, error_type) VALUES('IN pacientes2.php','info')");
 
 $name = $_POST["name"];
@@ -26,8 +26,8 @@ $query = "SELECT * FROM ospos_people
 
 $expendientes_result = mysql_query($query);
 
-if ($expendientes_result === false){
-    echo_json("error","Error llamando a pacientes2.php | DB Error: " . mysql_error());
+if ($expendientes_result === false) {
+    echo_json("error", "Error llamando a pacientes2.php | DB Error: " . mysql_error());
     $safe_log_text = mysql_real_escape_string(mysql_error());
     mysql_query("INSERT INTO logging(log_text, error_type) VALUES('$safe_log_text', 'error')");
     die();
@@ -36,11 +36,10 @@ if ($expendientes_result === false){
 }
 
 $suggestions = array();
-while ( $row = mysql_fetch_array($expendientes_result) ){
+while ($row = mysql_fetch_array($expendientes_result)) {
     $suggestions[] = $row;
 }
 
 echo json_encode($suggestions);
 
 ?>
-
