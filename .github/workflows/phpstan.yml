@@ -1,0 +1,32 @@
+name: PHPStan Analysis
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - "app/**/*.php"
+      - "phpstan.neon"
+      - "app/phpstan-baseline.neon"
+  pull_request:
+    branches: [main]
+    paths:
+      - "app/**/*.php"
+      - "phpstan.neon"
+      - "app/phpstan-baseline.neon"
+
+jobs:
+  phpstan:
+    name: PHPStan Static Analysis
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run PHPStan
+        run: |
+          docker run --rm \
+            -v ${{ github.workspace }}/app:/app \
+            -v ${{ github.workspace }}/phpstan.neon:/phpstan.neon \
+            ghcr.io/phpstan/phpstan:2 \
+            analyse --configuration=/phpstan.neon --no-progress --error-format=github
